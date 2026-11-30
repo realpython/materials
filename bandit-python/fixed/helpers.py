@@ -4,7 +4,6 @@ import json
 import logging
 import os
 import secrets
-import sqlite3
 import subprocess
 import tempfile
 
@@ -66,7 +65,7 @@ def write_cache(data):
     return f.name
 
 
-def find_user(conn: sqlite3.Connection, name: str):
+def find_user(conn, name):
     query = "SELECT * FROM users WHERE name = ?"
     return conn.execute(query, (name,)).fetchall()
 
