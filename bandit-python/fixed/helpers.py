@@ -66,7 +66,7 @@ def write_cache(data):
     return f.name
 
 
-def find_user(conn: sqlite3.Connection, name):
+def find_user(conn: sqlite3.Connection, name: str):
     query = "SELECT * FROM users WHERE name = ?"
     return conn.execute(query, (name,)).fetchall()
 
