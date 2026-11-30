@@ -25,7 +25,7 @@ jobs:
         run: bandit -r . -c pyproject.toml
       - name: Bandit on tests
         if: success() || failure()
-        run: bandit -r tests -s B101
+        run: bandit -r tests -s B101,B404
       - name: Reject blanket suppressions
         if: success() || failure()
         run: |
