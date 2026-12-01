@@ -113,7 +113,7 @@ giant
 learned
 itchy
 smoke
-likeable
+likable
 station
 jaded
 innocent
@@ -197,4 +197,4 @@ bustling
 nail
 sneeze
 bellicose
-overdose
+love
