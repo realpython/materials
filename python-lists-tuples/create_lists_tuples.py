@@ -7,7 +7,7 @@ print(person)
 digits = list(range(10))
 print(digits)
 
-even_digits = [number for number in range(1, 10) if not number % 2]
+even_digits = [number for number in range(1, 10) if number % 2 == 0]
 print(even_digits)
 
 print(["Pythonista", 7, False, 3.14159])
