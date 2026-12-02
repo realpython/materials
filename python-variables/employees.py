@@ -13,10 +13,11 @@ class Employee:
         print(f"Salary: ${self.salary}")
 
 
-jane = Employee("Jane Doe", "Software Engineer", 90000)
-jane.display_profile()
+if __name__ == "__main__":
+    jane = Employee("Jane Doe", "Software Engineer", 90000)
+    jane.display_profile()
 
-john = Employee("John Doe", "Product Manager", 120000)
-john.display_profile()
+    john = Employee("John Doe", "Product Manager", 120000)
+    john.display_profile()
 
-print(f"Total employees: {Employee.count}")
+    print(f"Total employees: {Employee.count}")
