@@ -1,7 +1,7 @@
 import requests
 
 # First, make sure to follow the steps to create your own GitHub application:
-# https://docs.github.com/en/free-pro-team@latest/developers/apps/creating-an-oauth-app
+# https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
 
 
 # REPLACE the following variables with your Client ID and Client Secret
@@ -24,7 +24,7 @@ def create_oauth_link():
     }
 
     # This endpoint is defined in the GitHub documentation:
-    # https://docs.github.com/en/free-pro-team@latest/developers/apps/authorizing-oauth-apps#1-request-a-users-github-identity
+    # https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#1-request-a-users-github-identity
     endpoint = "https://github.com/login/oauth/authorize"
 
     response = requests.get(endpoint, params=params)
@@ -51,7 +51,7 @@ def exchange_code_for_access_token(code=None):
     headers = {"Accept": "application/json"}
 
     # This endpoint is defined in the GitHub documentation:
-    # https://docs.github.com/en/free-pro-team@latest/developers/apps/authorizing-oauth-apps#2-users-are-redirected-back-to-your-site-by-github
+    # https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#2-users-are-redirected-back-to-your-site-by-github
     endpoint = "https://github.com/login/oauth/access_token"
 
     response = requests.post(endpoint, params=params, headers=headers).json()
@@ -66,7 +66,7 @@ def print_user_info(access_token=None):
     headers = {"Authorization": f"token {access_token}"}
 
     # This endpoint is defined in the GitHub documentation:
-    # https://docs.github.com/en/free-pro-team@latest/rest/reference/users#get-the-authenticated-user
+    # https://docs.github.com/en/rest/users#get-the-authenticated-user
     endpoint = "https://api.github.com/user"
 
     response = requests.get(endpoint, headers=headers).json()
@@ -76,9 +76,7 @@ def print_user_info(access_token=None):
     name = response["name"]
     username = response["login"]
     private_repos_count = response["total_private_repos"]
-    print(
-        f"{name} ({username}) | number of private repositories: {private_repos_count}"
-    )
+    print(f"{name} ({username}) | private repositories: {private_repos_count}")
 
 
 # So, one last time, step by step:
