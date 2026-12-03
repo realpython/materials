@@ -125,7 +125,7 @@ def main():
     apply_tariff_iterrows(df)
     apply_tariff_withapply(df)
 
-    df.set_index("date_time", inplace=True)
+    df = df.set_index("date_time")
 
     apply_tariff_isin(df)
     apply_tariff_cut(df)
