@@ -1,10 +1,24 @@
-# Getting Started with Interactive Visualization Using Bokeh
+# Interactive Data Visualization in Python With Bokeh
 
-Data and code snippets from https://realpython.com/python-data-visualization-bokeh/
+Data and code snippets for the Real Python tutorial [Interactive Data Visualization in Python With Bokeh](https://realpython.com/python-data-visualization-bokeh/).
+
+## Setup
+
+You need Python 3.12 or later. Create and activate a virtual environment, then install the pinned dependencies:
+
+```console
+$ python -m pip install -r requirements.txt
+```
+
+To render the plots inside a notebook, also install Jupyter with `python -m pip install jupyterlab==4.6.7`.
+
+## Usage
+
+The snippets mirror the tutorial's code blocks and build on each other the same way. Run them in order in one Python session or Jupyter Notebook, started from the `data/` directory so that pandas finds the CSV files. Start with `read-nba-data.py`, which loads the data and prepares the DataFrames that later snippets use, and run `east-west-layout-prep.py` before each `east-west-*-layout.py` snippet.
 
 ## Data
 
-Found in the [`data\`](https://github.com/realpython/materials/tree/master/intro-to-bokeh/data) directory.
+Found in the [`data/`](https://github.com/realpython/materials/tree/master/intro-to-bokeh/data) directory.
 
 The tutorial utilizes the following three files:
 
@@ -24,6 +38,6 @@ This data is licensed under [**CC BY-SA 4.0**](https://creativecommons.org/licen
 
 ## Code Snippets
 
-Found in the [`code-snippets\`](https://github.com/realpython/materials/tree/master/intro-to-bokeh/code-snippets) directory.
+Found in the [`code-snippets/`](https://github.com/realpython/materials/tree/master/intro-to-bokeh/code-snippets) directory.
 
 The code snippets found in the tutorial can be found here in individual files.

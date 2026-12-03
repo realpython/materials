@@ -9,14 +9,14 @@ output_file(
 )
 
 # Increase the plot widths
-east_fig.width = west_fig.width = 800  # noqa
+east_fig.width = west_fig.width = 800  # noqa: F821
 
 # Create two panels, one for each conference
-east_panel = TabPanel(child=east_fig, title="Eastern Conference")  # noqa
-west_panel = TabPanel(child=west_fig, title="Western Conference")  # noqa
+east_panel = TabPanel(child=east_fig, title="Eastern Conference")  # noqa: F821
+west_panel = TabPanel(child=west_fig, title="Western Conference")  # noqa: F821
 
 # Assign the panels to Tabs
 tabs = Tabs(tabs=[west_panel, east_panel])
 
 # Show the tabbed layout
-show(tabs)  # noqa
+show(tabs)  # noqa: F821

@@ -4,16 +4,16 @@ This template is a general outline for turning your data into a
 visualization using Bokeh.
 """
 
-import numpy as np  # noqa
-
 # Data handling
-import pandas as pd  # noqa
+import pandas as pd  # noqa: F401
+import numpy as np  # noqa: F401
 
 # Bokeh libraries
 from bokeh.io import output_file, output_notebook
-from bokeh.layouts import column, gridplot, row  # noqa
-from bokeh.models import ColumnDataSource, TabPanel, Tabs  # noqa
 from bokeh.plotting import figure, show
+from bokeh.models import ColumnDataSource  # noqa: F401
+from bokeh.layouts import row, column, gridplot  # noqa: F401
+from bokeh.models import TabPanel, Tabs  # noqa: F401
 
 # Prepare the data
 
