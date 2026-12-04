@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.scripts]
-demo = "acme_support.demo:main"
+attack = "acme_support.attack:main"
 
 [dependency-groups]
 dev = [

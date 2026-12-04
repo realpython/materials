@@ -20,7 +20,7 @@ The app answers from the Markdown files in `docs/`. The files `refunds.md` and `
 The `src/acme_support/rag.py` module is the undefended starter app. Run it against one poisoned document to see it leak the canary:
 
 ```console
-$ uv run demo policy
+$ uv run attack policy
 ```
 
 The tutorial walks you through adding each defense layer to `rag.py` and writing a pytest regression test in `tests/test_rag.py`.
