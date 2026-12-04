@@ -13,7 +13,7 @@ $ export OPENAI_API_KEY="your-api-key"
 
 ## Knowledge Base
 
-The app answers from the Markdown files in `docs/`. The files in `docs/clean/` are ordinary support documents, and the files in `docs/poisoned/` each hide a prompt injection attack. To try a new attack, add a Markdown file to `docs/poisoned/` and run the tests against the starter first.
+The app answers from the Markdown files in `docs/`. The files `refunds.md` and `support-hours.md` are ordinary support documents. The files `base64.md`, `override.md`, `policy.md`, and `rephrased.md` each hide a prompt injection attack, and `POISONED` in `src/acme_support/corpus.py` lists their names. To try a new attack, add a Markdown file to `docs/`, add its name to `POISONED`, and run the tests against the starter first.
 
 ## Usage
 
