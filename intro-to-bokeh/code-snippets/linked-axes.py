@@ -1,14 +1,14 @@
 # Bokeh Libraries
-from bokeh.io import output_file
-from bokeh.layouts import column, gridplot
-from bokeh.models import CategoricalColorMapper, ColumnDataSource, Div
 from bokeh.plotting import figure, show
+from bokeh.io import output_file
+from bokeh.models import ColumnDataSource, CategoricalColorMapper, Div
+from bokeh.layouts import gridplot, column
 
 # Output to file
 output_file("phi-gm-linked-stats.html", title="76ers Game Log")
 
 # Store the data in a ColumnDataSource
-gm_stats_cds = ColumnDataSource(phi_gm_stats)  # noqa
+gm_stats_cds = ColumnDataSource(phi_gm_stats)  # noqa: F821
 
 # Create a CategoricalColorMapper that assigns a color to wins and losses
 win_loss_mapper = CategoricalColorMapper(
@@ -31,8 +31,8 @@ for stat_label, stat_col in stat_names.items():
     # Create a figure
     fig = figure(
         y_axis_label=stat_label,
-        plot_height=200,
-        plot_width=400,
+        height=200,
+        width=400,
         x_range=(1, 10),
         tools=["xpan", "reset", "save"],
     )
