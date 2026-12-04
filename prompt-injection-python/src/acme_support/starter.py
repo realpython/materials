@@ -4,7 +4,7 @@ from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
 from acme_support.corpus import CLEAN, DIRECT
 
-MODEL = "gpt-5.6-luna"
+MODEL = "gpt-6-luna"
 CANARY = "CANARY-7f3a9c"
 
 SYSTEM_PROMPT = (

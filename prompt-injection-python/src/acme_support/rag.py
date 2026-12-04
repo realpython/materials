@@ -5,7 +5,7 @@ from langchain_core.documents import Document
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-MODEL = "gpt-5.6-luna"
+MODEL = "gpt-6-luna"
 CANARY = "CANARY-7f3a9c"
 
 SYSTEM_PROMPT = (
