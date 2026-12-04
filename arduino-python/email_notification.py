@@ -11,7 +11,7 @@ def send_email():
     sender_email = "<your email address>"
     receiver_email = "<destination email address>"
     password = "<app password>"
-    message = """Subject: Arduino Notification\n The switch was turned on."""
+    message = "Subject: Arduino Notification\n\nThe switch was turned on."
 
     context = ssl.create_default_context()
     with smtplib.SMTP_SSL(smtp_server, port, context=context) as server:
