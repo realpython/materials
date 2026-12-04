@@ -1,2 +1,0 @@
-github-copilot-sdk==1.0.26
-pydantic==2.14.1

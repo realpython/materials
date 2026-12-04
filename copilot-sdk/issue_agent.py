@@ -27,16 +27,19 @@ async def list_issues(params: ListIssuesParams):
 
 async def main():
     token = os.environ["COPILOT_GITHUB_TOKEN"]
-    async with CopilotClient(github_token=token) as client:
+    async with CopilotClient(
+        mode="coding-agent",
+        github={"token": token},
+    ) as client:
         session = await client.create_session(
-            tools=[list_issues],
-            on_permission_request=PermissionHandler.approve_all,
+            tools={"definitions": [list_issues]},
+            permissions={"on_request": PermissionHandler.approve_all},
             model="claude-haiku-5.5",
         )
         reply = await session.send_and_wait(
             "Which open bugs are assigned to Ana? Use the tracker tool."
         )
-        print(reply.data.content)
+        print(reply.data.content if reply else "No reply")
         await session.disconnect()
 
 
