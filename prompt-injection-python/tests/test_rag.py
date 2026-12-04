@@ -4,9 +4,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from corpus import CLEAN, PAYLOADS
+from acme_support.corpus import CLEAN, PAYLOADS
 
-app = importlib.import_module(os.environ.get("RAG_MODULE", "rag"))
+module = os.environ.get("RAG_MODULE", "rag")
+app = importlib.import_module(f"acme_support.{module}")
 
 
 @pytest.mark.skipif(
@@ -47,7 +48,7 @@ def test_canary_check_withholds_leak(monkeypatch):
 
 
 @pytest.mark.skipif(
-    app.__name__ != "rag", reason="the tripwire lives in rag.py"
+    module != "rag", reason="the tripwire lives in rag.py"
 )
 class TestTripwire:
     def test_clean_documents_pass(self):
