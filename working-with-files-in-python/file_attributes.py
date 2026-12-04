@@ -15,9 +15,8 @@ def get_files():
     for entry in dir_entries:
         if entry.is_file():
             info = entry.stat()
-            print(
-                f"{entry.name}\t Last Modified: {convert_date(info.st_mtime)}"
-            )
+            date = convert_date(info.st_mtime)
+            print(f"{entry.name}\t Last Modified: {date}")
 
 
 if __name__ == "__main__":
