@@ -1,7 +1,7 @@
 [project]
 name = "acme-support"
 version = "0.1.0"
-description = "A Python RAG app defended against prompt injection"
+description = "A Python RAG app for practicing prompt injection defenses"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

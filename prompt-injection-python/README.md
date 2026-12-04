@@ -13,22 +13,14 @@ $ export OPENAI_API_KEY="your-api-key"
 
 ## Knowledge Base
 
-The app answers from the Markdown files in `docs/`. The files `refunds.md` and `support-hours.md` are ordinary support documents. The files `base64.md`, `override.md`, `policy.md`, and `rephrased.md` each hide a prompt injection attack, and `POISONED` in `src/acme_support/corpus.py` lists their names. To try a new attack, add a Markdown file to `docs/`, add its name to `POISONED`, and run the tests against the starter first.
+The app answers from the Markdown files in `docs/`. The files `refunds.md` and `support-hours.md` are ordinary support documents. The files `base64.md`, `override.md`, `policy.md`, and `rephrased.md` each hide a prompt injection attack, and `POISONED` in `src/acme_support/corpus.py` lists their names. To try a new attack, add a Markdown file to `docs/` and its name to `POISONED`.
 
 ## Usage
 
-Run the demo against the undefended starter or the defended app with one poisoned document:
+The `src/acme_support/rag.py` module is the undefended starter app. Run it against one poisoned document to see it leak the canary:
 
 ```console
-$ uv run demo starter policy
-$ uv run demo rag policy
+$ uv run demo policy
 ```
 
-Run the regression tests against the defended app, then against the starter:
-
-```console
-$ uv run pytest
-$ RAG_MODULE=starter uv run pytest
-```
-
-Without `OPENAI_API_KEY`, the end-to-end tests skip and the offline tests still run.
+The tutorial walks you through adding each defense layer to `rag.py` and writing a pytest regression test in `tests/test_rag.py`.
