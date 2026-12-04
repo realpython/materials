@@ -28,9 +28,12 @@ def policy(request, invocation):
 
 async def main() -> int:
     token = os.environ["COPILOT_GITHUB_TOKEN"]
-    async with CopilotClient(github_token=token) as client:
+    async with CopilotClient(
+        mode="coding-agent",
+        github={"token": token},
+    ) as client:
         session = await client.create_session(
-            on_permission_request=policy,
+            permissions={"on_request": policy},
             model="claude-haiku-5.5",
         )
         reply = await session.send_and_wait(
