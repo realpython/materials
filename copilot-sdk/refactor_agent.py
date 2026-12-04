@@ -27,11 +27,14 @@ async def main():
         shutil.copytree(PROJECT, workdir)
         print(f"Working in {workdir}")
         token = os.environ["COPILOT_GITHUB_TOKEN"]
-        async with CopilotClient(github_token=token) as client:
+        async with CopilotClient(
+            mode="coding-agent",
+            github={"token": token},
+        ) as client:
             session = await client.create_session(
-                streaming=True,
+                events={"streaming": True},
                 working_directory=str(workdir),
-                on_permission_request=PermissionHandler.approve_all,
+                permissions={"on_request": PermissionHandler.approve_all},
                 model="claude-haiku-5.5",
             )
             session.on(on_event)
