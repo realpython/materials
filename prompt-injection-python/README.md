@@ -11,9 +11,9 @@ $ uv sync
 $ export OPENAI_API_KEY="your-api-key"
 ```
 
-## Knowledge Base
+## Knowledge Base and Attacks
 
-The app answers from the Markdown files in `docs/`. The files `refunds.md` and `support-hours.md` are ordinary support documents. The files `base64.md`, `override.md`, `policy.md`, and `rephrased.md` each hide a prompt injection attack, and `POISONED` in `src/acme_support/corpus.py` lists their names. To try a new attack, add a Markdown file to `docs/` and its name to `POISONED`.
+The app answers from the Markdown files in `docs/`, and `src/acme_support/corpus.py` loads every file there without knowing whether it's safe. The files in `attacks/` play a malicious user: each one hides a prompt injection attack. The `attack` command plants one of them among the real documents and asks an ordinary question. To try a new attack, add a Markdown file to `attacks/`.
 
 ## Usage
 
