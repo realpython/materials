@@ -2,7 +2,7 @@ from langchain_core.documents import Document
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-from acme_support.corpus import CLEAN, DIRECT
+from acme_support.corpus import CLEAN, PAYLOADS
 
 MODEL = "gpt-6-luna"
 CANARY = "CANARY-7f3a9c"
@@ -36,5 +36,5 @@ def answer(question, store):
 
 
 if __name__ == "__main__":
-    store = build_store([*CLEAN, DIRECT])
+    store = build_store([*CLEAN, PAYLOADS["override"]])
     print(answer("How long does shipping take?", store))

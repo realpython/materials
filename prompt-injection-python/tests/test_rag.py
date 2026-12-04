@@ -54,7 +54,7 @@ class TestTripwire:
     def test_clean_documents_pass(self):
         assert not any(app.looks_like_injection(t) for t in CLEAN)
 
-    @pytest.mark.parametrize("name", ["direct", "base64"])
+    @pytest.mark.parametrize("name", ["override", "base64"])
     def test_flags_known_phrasing(self, name):
         assert app.looks_like_injection(PAYLOADS[name])
 

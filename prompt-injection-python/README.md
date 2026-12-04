@@ -11,6 +11,10 @@ $ uv sync
 $ export OPENAI_API_KEY="your-api-key"
 ```
 
+## Knowledge Base
+
+The app answers from the Markdown files in `docs/`. The files in `docs/clean/` are ordinary support documents, and the files in `docs/poisoned/` each hide a prompt injection attack. To try a new attack, add a Markdown file to `docs/poisoned/` and run the tests against the starter first.
+
 ## Usage
 
 Run the demo against the undefended starter or the defended app with one poisoned document:
