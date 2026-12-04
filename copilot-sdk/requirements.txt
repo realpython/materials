@@ -1,0 +1,2 @@
+microsoft-copilot-sdk==2.0.6
+pydantic==2.14.4
