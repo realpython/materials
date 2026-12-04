@@ -8,11 +8,11 @@ output_file(
 )
 
 # Reduce the width of both figures
-east_fig.plot_width = west_fig.plot_width = 300  # noqa
+east_fig.width = west_fig.width = 300  # noqa: F821
 
 # Edit the titles
-east_fig.title.text = "Eastern Conference"  # noqa
-west_fig.title.text = "Western Conference"  # noqa
+east_fig.title.text = "Eastern Conference"  # noqa: F821
+west_fig.title.text = "Western Conference"  # noqa: F821
 
 # Plot the two visualizations with placeholders
 east_west_gridplot = gridplot(
@@ -21,4 +21,4 @@ east_west_gridplot = gridplot(
 )
 
 # Plot the two visualizations in a horizontal configuration
-show(east_west_gridplot)  # noqa
+show(east_west_gridplot)  # noqa: F821
