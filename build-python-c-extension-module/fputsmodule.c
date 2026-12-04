@@ -53,7 +53,8 @@ PyMODINIT_FUNC PyInit_fputs(void) {
                                              NULL, NULL);
 
     /* Add exception object to your module */
-    PyModule_AddObjectRef(module, "StringTooShortError", StringTooShortError);
+    PyModule_AddObjectRef(module, "StringTooShortError",
+                          StringTooShortError);
 
     /* Add int constant by name */
     PyModule_AddIntConstant(module, "FPUTS_FLAG", 64);
