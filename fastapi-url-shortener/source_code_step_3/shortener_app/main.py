@@ -35,7 +35,10 @@ def read_root():
 
 
 @app.post("/url", response_model=schemas.URLInfo)
-def create_url(url: schemas.URLBase, db: Annotated[Session, Depends(get_db)]):
+def create_url(
+    url: schemas.URLBase,
+    db: Annotated[Session, Depends(get_db)],
+):
     if not validators.url(url.target_url):
         raise_bad_request(message="Your provided URL is not valid")
 
