@@ -2,6 +2,8 @@
 
 ## Install the Project
 
+This project requires Python 3.11 or later.
+
 1. Create a Python virtual environment
 
 ```sh
@@ -24,7 +26,7 @@ You can run the project with this command in your terminal:
 (venv) $ uvicorn shortener_app.main:app --reload
 ```
 
-Your server will reload automacially when you change a file.
+Your server will reload automatically when you change a file.
 
 ## Verify Your Environment Variables
 
@@ -43,7 +45,7 @@ With an `.env` file that contains the `ENV_NAME` variable with the value `"Devel
 ```pycon
 >>> from shortener_app.config import get_settings
 >>> get_settings().env_name
-... loading Settings
+Loading settings for: Development
 'Development'
 ```
 

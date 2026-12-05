@@ -1,10 +1,11 @@
 import secrets
+from typing import Annotated
 
 import validators
-from sqlalchemy.orm import Session
-
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import RedirectResponse
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from . import models, schemas
 from .database import SessionLocal, engine
@@ -36,7 +37,7 @@ def read_root():
 
 
 @app.post("/url", response_model=schemas.URLInfo)
-def create_url(url: schemas.URLBase, db: Session = Depends(get_db)):
+def create_url(url: schemas.URLBase, db: Annotated[Session, Depends(get_db)]):
     if not validators.url(url.target_url):
         raise_bad_request(message="Your provided URL is not valid")
 
@@ -57,13 +58,14 @@ def create_url(url: schemas.URLBase, db: Session = Depends(get_db)):
 
 @app.get("/{url_key}")
 def forward_to_target_url(
-    url_key: str, request: Request, db: Session = Depends(get_db)
+    url_key: str,
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
 ):
-    db_url = (
-        db.query(models.URL)
-        .filter(models.URL.key == url_key, models.URL.is_active)
-        .first()
+    query = select(models.URL).where(
+        models.URL.key == url_key, models.URL.is_active
     )
+    db_url = db.scalars(query).first()
     if db_url:
         return RedirectResponse(db_url.target_url)
     else:
