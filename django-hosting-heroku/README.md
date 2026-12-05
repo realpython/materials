@@ -1,6 +1,8 @@
 # Hosting a Django Project on Heroku
 
-This is a companion project to a Real Python tutorial about [hosting a Django project on Heroku](https://realpython.com/django-hosting-on-heroku/). It's a bare-bones Django project without any views.
+This is a companion project to a Real Python tutorial about [hosting a Django project on Heroku](https://realpython.com/django-hosting-on-heroku/). It's a bare-bones Django project without any views, configured for Heroku with Gunicorn, WhiteNoise, dj-database-url, and psycopg.
+
+You'll need Python 3.12 or later, Git, and the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli). The project pins Python 3.15 for Heroku in its `.python-version` file.
 
 ## Instructions
 
@@ -27,7 +29,7 @@ Deploy the code to Heroku:
 $ heroku login
 $ heroku create
 $ heroku addons:create heroku-postgresql:essential-0
-$ heroku config:set DEBUG=True SECRET_KEY=$(head -c 32 /dev/urandom | base64)
+$ heroku config:set SECRET_KEY=$(head -c 32 /dev/urandom | base64)
 $ git push heroku master
 $ heroku open
 ```
@@ -43,11 +45,4 @@ $ source venv/bin/activate
 (portfolio) $ heroku local
 ```
 
-Navigate your web browser to <http://0.0.0.0:5000/>
-
-**Note:** If you're on a Mac, then you may run into issues with the `heroku local` command above. To mitigate it, try commenting out the line with your `DATABASE_URL` variable from the `.env` file. Alternatively, you can uninstall the `psycopg2` driver and install its binary counterpart:
-
-```console
-$ pip uninstall psycopg2
-$ pip install psycopg2-binary
-```
+Navigate your web browser to <http://0.0.0.0:5006/>
