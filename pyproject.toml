@@ -6,6 +6,7 @@ exclude = [
     ".github",
     "migrations",
     "how-to-indent-in-python/sample_code.py",
+    "cpython-source-code-guide/test_tokens.py",
     "agents-md/run1_main.py",
     "python315-frozendict/",
     "python315-lazy-imports",
