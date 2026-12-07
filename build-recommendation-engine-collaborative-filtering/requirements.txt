@@ -1,0 +1,4 @@
+numpy==2.5.5
+pandas==3.1.2
+scikit-surprise==1.1.5
+scipy==1.18.1
