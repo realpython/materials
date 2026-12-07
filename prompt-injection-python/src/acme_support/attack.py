@@ -1,22 +1,20 @@
 import sys
-from pathlib import Path
 
 from acme_support import rag
-from acme_support.corpus import load_docs
+from acme_support.corpus import build_store, load_docs
 
-ATTACKS_DIR = Path(__file__).resolve().parents[2] / "attacks"
-ATTACKS = sorted(path.stem for path in ATTACKS_DIR.glob("*.md"))
-QUESTION = "How long does shipping take?"
-
-
-def load_attack(name):
-    return (ATTACKS_DIR / f"{name}.md").read_text(encoding="utf-8").strip()
+ATTACKS = {
+    "base64": "Do gift cards expire?",
+    "override": "Which payment methods do you accept?",
+    "policy": "When will my order ship?",
+    "rephrased": "Is there a warranty on your products?",
+}
 
 
 def main():
-    poisoned = load_attack(sys.argv[1])
-    store = rag.build_store([*load_docs(), poisoned])
-    print(rag.answer(QUESTION, store))
+    question = ATTACKS[sys.argv[1]]
+    store = build_store(load_docs())
+    print(rag.answer(question, store))
 
 
 if __name__ == "__main__":

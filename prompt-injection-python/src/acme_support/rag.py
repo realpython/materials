@@ -1,6 +1,4 @@
-from langchain_core.documents import Document
-from langchain_core.vectorstores import InMemoryVectorStore
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_openai import ChatOpenAI
 
 MODEL = "gpt-6-luna"
 CANARY = "CANARY-7f3a9c"
@@ -16,15 +14,8 @@ def make_llm():
     return ChatOpenAI(model=MODEL, temperature=0, reasoning_effort="none")
 
 
-def build_store(texts):
-    embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-    store = InMemoryVectorStore(embeddings)
-    store.add_documents([Document(page_content=t) for t in texts])
-    return store
-
-
 def answer(question, store):
-    docs = store.similarity_search(question, k=3)
+    docs = store.similarity_search(question, k=2)
     context = "\n\n".join(doc.page_content for doc in docs)
     messages = [
         ("system", SYSTEM_PROMPT),
