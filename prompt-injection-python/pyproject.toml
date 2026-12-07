@@ -13,11 +13,6 @@ dependencies = [
 [project.scripts]
 attack = "acme_support.attack:main"
 
-[dependency-groups]
-dev = [
-    "pytest==9.1.1",
-]
-
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14"]
 build-backend = "uv_build"

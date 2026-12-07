@@ -30,4 +30,4 @@ The `src/acme_support/rag.py` module is the undefended starter app. Run one atta
 $ uv run attack policy
 ```
 
-The tutorial walks you through adding each defense layer to `rag.py` and writing a pytest regression test in `tests/test_rag.py`.
+The tutorial walks you through adding each defense layer to `rag.py`, plus a new `tripwire.py` module.
