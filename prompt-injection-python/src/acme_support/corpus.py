@@ -17,5 +17,5 @@ def load_docs(folder=DOCS_DIR):
 def build_store(texts):
     embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
     store = InMemoryVectorStore(embeddings)
-    store.add_documents([Document(page_content=t) for t in texts])
+    store.add_documents([Document(page_content=text) for text in texts])
     return store
