@@ -1,0 +1,2 @@
+kivy[base]==2.3.2
+pyinstaller==6.22.3
