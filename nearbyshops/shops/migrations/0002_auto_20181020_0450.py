@@ -6,25 +6,25 @@ from pathlib import Path
 from django.contrib.gis.geos import fromstr
 from django.db import migrations
 
-DATA_FILENAME = 'data.json'
+DATA_FILENAME = "data.json"
 
 
 def load_data(apps, schema_editor):
-    Shop = apps.get_model('shops', 'Shop')
+    Shop = apps.get_model("shops", "Shop")
     jsonfile = Path(__file__).parents[2] / DATA_FILENAME
 
     with open(str(jsonfile)) as datafile:
         objects = json.load(datafile)
-        for obj in objects['elements']:
+        for obj in objects["elements"]:
             try:
-                objType = obj['type']
-                if objType == 'node':
-                    tags = obj['tags']
-                    name = tags.get('name', 'no-name')
-                    longitude = obj.get('lon', 0)
-                    latitude = obj.get('lat', 0)
+                objType = obj["type"]
+                if objType == "node":
+                    tags = obj["tags"]
+                    name = tags.get("name", "no-name")
+                    longitude = obj.get("lon", 0)
+                    latitude = obj.get("lat", 0)
                     location = fromstr(
-                        f'POINT({longitude} {latitude})', srid=4326
+                        f"POINT({longitude} {latitude})", srid=4326
                     )
                     Shop(name=name, location=location).save()
             except KeyError:
@@ -34,7 +34,7 @@ def load_data(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('shops', '0001_initial'),
+        ("shops", "0001_initial"),
     ]
 
     operations = [
