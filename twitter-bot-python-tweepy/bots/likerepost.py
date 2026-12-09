@@ -17,7 +17,7 @@ def like_and_repost(client, me, query, since_id):
     new_since_id = since_id
     for post in response.data or []:
         logger.info(f"Processing post id {post.id}")
-        new_since_id = max(post.id, new_since_id)
+        new_since_id = max(post.id, new_since_id or 0)
         try:
             client.like(post.id, user_auth=False)
             client.retweet(post.id, user_auth=False)
@@ -32,7 +32,7 @@ def main(keywords):
         f"({' OR '.join(keywords)}) lang:en"
         f" -is:reply -is:retweet -from:{me.username}"
     )
-    since_id = 1
+    since_id = None
     while True:
         since_id = like_and_repost(client, me, query, since_id)
         logger.info("Waiting...")
