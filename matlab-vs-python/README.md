@@ -4,7 +4,7 @@ This folder contains the sample code for the Real Python tutorial [MATLAB vs Pyt
 
 ## Setup
 
-The tutorial recommends the Anaconda distribution, which already includes NumPy and SciPy. If you use Python from python.org instead, then create and activate a virtual environment and install the pinned requirements:
+The tutorial recommends the Anaconda distribution, which already includes NumPy, SciPy, and Matplotlib. If you use Python from python.org instead, then create and activate a virtual environment and install the pinned requirements:
 
 ```console
 $ python -m venv venv
@@ -12,7 +12,7 @@ $ source venv/bin/activate
 (venv) $ python -m pip install -r requirements.txt
 ```
 
-The code was tested on Python 3.15 with NumPy 2.5.5 and SciPy 1.18.1. Python 3.12 or later is required.
+The code was tested on Python 3.15 with NumPy 2.5.5, SciPy 1.18.1, and Matplotlib 3.11.2. Python 3.12 or later is required.
 
 ## Usage
 
