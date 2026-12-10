@@ -52,7 +52,7 @@ def max_drawdown(returns):
 def sharpe_ratio(returns, risk_free_rate=0.0):
     daily_risk_free = (1 + risk_free_rate) ** (1 / TRADING_DAYS) - 1
     excess = returns - daily_risk_free
-    if excess.std() == 0:
+    if excess.nunique() <= 1:
         return float("nan")
     return excess.mean() / excess.std() * TRADING_DAYS**0.5
 
@@ -79,6 +79,7 @@ def plot_growth(returns, filename="growth.png"):
     bottom.yaxis.set_major_formatter("{x:.0%}")
     fig.tight_layout()
     fig.savefig(filename)
+    plt.close(fig)
 
 
 if __name__ == "__main__":
