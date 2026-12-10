@@ -14,7 +14,8 @@ exclude = [
     "python315-new-features",
     "hashtable",
     "ai-benchmark",
-    "python-debugging-pdb"
+    "python-debugging-pdb",
+    "pycharm-guide/example.py"
 ]
 
 [tool.ruff.lint]
