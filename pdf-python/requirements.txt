@@ -1,0 +1,2 @@
+pypdf==7.3.0
+cryptography==51.0.1

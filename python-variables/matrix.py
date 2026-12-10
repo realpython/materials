@@ -4,6 +4,6 @@ matrix = [
     [6, 4, 3],
 ]
 
-for i in matrix:
-    for j in i:
-        print(j)
+for i, row in enumerate(matrix):
+    for j, value in enumerate(row):
+        print(f"matrix[{i}][{j}] = {value}")
