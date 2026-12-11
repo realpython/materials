@@ -24,6 +24,13 @@ class TagType(DjangoObjectType):
         model = models.Tag
 
 
+def _post_queryset():
+    """Preload tags and author on Post queries to avoid N+1 lookups."""
+    return (
+        models.Post.objects.prefetch_related("tags").select_related("author")
+    )
+
+
 class Query(graphene.ObjectType):
     all_posts = graphene.List(PostType)
     author_by_username = graphene.Field(AuthorType, username=graphene.String())
@@ -32,11 +39,7 @@ class Query(graphene.ObjectType):
     posts_by_tag = graphene.List(PostType, tag=graphene.String())
 
     def resolve_all_posts(root, info):
-        return (
-            models.Post.objects.prefetch_related("tags")
-            .select_related("author")
-            .all()
-        )
+        return _post_queryset().all()
 
     def resolve_author_by_username(root, info, username):
         return models.Profile.objects.select_related("user").get(
@@ -44,25 +47,13 @@ class Query(graphene.ObjectType):
         )
 
     def resolve_post_by_slug(root, info, slug):
-        return (
-            models.Post.objects.prefetch_related("tags")
-            .select_related("author")
-            .get(slug=slug)
-        )
+        return _post_queryset().get(slug=slug)
 
     def resolve_posts_by_author(root, info, username):
-        return (
-            models.Post.objects.prefetch_related("tags")
-            .select_related("author")
-            .filter(author__user__username=username)
-        )
+        return _post_queryset().filter(author__user__username=username)
 
     def resolve_posts_by_tag(root, info, tag):
-        return (
-            models.Post.objects.prefetch_related("tags")
-            .select_related("author")
-            .filter(tags__name__iexact=tag)
-        )
+        return _post_queryset().filter(tags__name__iexact=tag)
 
 
 schema = graphene.Schema(query=Query)
