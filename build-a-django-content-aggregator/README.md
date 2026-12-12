@@ -1,6 +1,6 @@
 # Django Podcast Content Aggregator
 
-> **Note:** The project is built with `Python 3.9.1`, but should work with any version of Python higher than 3.6.
+> **Note:** The project is built with `Python 3.14` and Django 6.1. It requires Python 3.12 or later.
 
 ## About This Repository
 
