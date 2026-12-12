@@ -9,7 +9,7 @@ To run this application, you need to [install `PyQt6`](https://realpython.com/py
 ```sh
 $ python3 -m venv ./venv
 $ source venv/bin/activate
-(venv) $ pip install PyQt6
+(venv) $ python -m pip install PyQt6==6.11.0
 ```
 
 Once you have [PyQt](https://www.riverbankcomputing.com/static/Docs/PyQt6/) installed, you can run the application by executing the following command:
