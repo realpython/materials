@@ -25,7 +25,7 @@ $ python custom_metaclass.py
 | `dynamic_class_example_1.py` to `dynamic_class_example_4.py` | Examples 1 to 4 |
 | `custom_new_method.py`, `reassigning_type_new.py`, `custom_metaclass.py` | Custom Metaclasses |
 | `object_factory.py`, `class_factory.py` | Custom Metaclasses |
-| `metaclass_call.py`, `singleton_metaclass.py` | Hooking Into Instance Creation With `.__call__()` |
+| `metaclass_call.py`, `singleton_metaclass.py` | Hooking Into Instance Creation |
 | `stdlib_metaclasses.py` | Metaclasses in the Standard Library |
 | `simple_inheritance.py`, `class_decorator.py` | Is This Really Necessary? |
 | `init_subclass_hook.py`, `set_name_hook.py` | Is This Really Necessary? |
