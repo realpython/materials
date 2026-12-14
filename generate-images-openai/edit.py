@@ -7,7 +7,7 @@ from openai import OpenAI
 client = OpenAI()
 
 DATA_DIR = Path.cwd() / "responses"
-SOURCE_FILE = DATA_DIR / "An ec-1789379975.json"
+SOURCE_FILE = DATA_DIR / "An ec-1797235900.json"
 EDIT_PROMPT = "Add a large potted plant growing out of the computer"
 
 with open(SOURCE_FILE, mode="r", encoding="utf-8") as json_file:
