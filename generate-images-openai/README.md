@@ -8,7 +8,7 @@ Create and activate a virtual environment, then install the `openai` package:
 
 ```console
 $ python --version
-Python 3.15.2
+Python 3.15.3
 $ python -m venv venv
 $ source venv/bin/activate
 (venv) $ python -m pip install openai==3.68.0
