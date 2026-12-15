@@ -19,7 +19,7 @@ class Migration(migrations.Migration):
                                         primary_key=True,
                                         serialize=False,
                                         verbose_name='ID')),
-                ('name', models.CharField(max_length=70)),
+                ('name', models.CharField(max_length=100)),
                 ('location',
                     django.contrib.gis.db.models.fields.PointField(srid=4326)),
                 ('address', models.CharField(max_length=100)),

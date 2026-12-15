@@ -1,9 +1,10 @@
-import validators
-from sqlalchemy.orm import Session
-from starlette.datastructures import URL
+from typing import Annotated
 
+import validators
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import RedirectResponse
+from sqlalchemy.orm import Session
+from starlette.datastructures import URL
 
 from . import crud, models, schemas
 from .config import get_settings
@@ -46,17 +47,21 @@ def read_root():
 
 
 @app.post("/url", response_model=schemas.URLInfo)
-def create_url(url: schemas.URLBase, db: Session = Depends(get_db)):
+def create_url(
+    url: schemas.URLBase,
+    db: Annotated[Session, Depends(get_db)],
+):
     if not validators.url(url.target_url):
         raise_bad_request(message="Your provided URL is not valid")
-
     db_url = crud.create_db_url(db=db, url=url)
     return get_admin_info(db_url)
 
 
 @app.get("/{url_key}")
 def forward_to_target_url(
-    url_key: str, request: Request, db: Session = Depends(get_db)
+    url_key: str,
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
 ):
     if db_url := crud.get_db_url_by_key(db=db, url_key=url_key):
         crud.update_db_clicks(db=db, db_url=db_url)
@@ -71,7 +76,9 @@ def forward_to_target_url(
     response_model=schemas.URLInfo,
 )
 def get_url_info(
-    secret_key: str, request: Request, db: Session = Depends(get_db)
+    secret_key: str,
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
 ):
     if db_url := crud.get_db_url_by_secret_key(db, secret_key=secret_key):
         return get_admin_info(db_url)
@@ -81,7 +88,9 @@ def get_url_info(
 
 @app.delete("/admin/{secret_key}")
 def delete_url(
-    secret_key: str, request: Request, db: Session = Depends(get_db)
+    secret_key: str,
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
 ):
     if db_url := crud.deactivate_db_url_by_secret_key(
         db, secret_key=secret_key

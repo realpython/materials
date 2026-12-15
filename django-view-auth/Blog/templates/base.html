@@ -1,6 +1,13 @@
 <html>
 <body>
 
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button type="submit">Log out</button>
+</form>
+{% endif %}
+
 {% block content %}
 {% endblock content %}
 

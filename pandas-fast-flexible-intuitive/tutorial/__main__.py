@@ -12,7 +12,7 @@ import pandas as pd
 from .timer import timeit
 
 
-# Two functions for conversion of object dtype to datetime
+# Two functions for conversion of str dtype to datetime
 # Note that you could also specify `parse_dates` within `pd.read_csv()`
 @timeit(repeat=3, number=10)
 def convert(df, column_name):
@@ -98,7 +98,9 @@ def apply_tariff_cut(df):
     cents_per_kwh = pd.cut(
         x=df.index.hour,
         bins=[0, 7, 17, 24],
-        include_lowest=True,
+        # Close bins on the left, [0, 7), [7, 17), [17, 24), so that
+        # hours 7 and 17 land in the same tariff as the other functions.
+        right=False,
         labels=[12, 20, 28],
     ).astype(int)
     df["cost_cents"] = cents_per_kwh * df["energy_kwh"]
@@ -123,7 +125,7 @@ def main():
     apply_tariff_iterrows(df)
     apply_tariff_withapply(df)
 
-    df.set_index("date_time", inplace=True)
+    df = df.set_index("date_time")
 
     apply_tariff_isin(df)
     apply_tariff_cut(df)
@@ -141,7 +143,6 @@ if __name__ == "__main__":
     import platform
     import sys
 
-    pd.set_option("mode.chained_assignment", None)
     pd.set_option("compute.use_bottleneck", True)
     pd.set_option("compute.use_numexpr", True)
 

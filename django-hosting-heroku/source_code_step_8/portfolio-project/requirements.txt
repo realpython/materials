@@ -1,8 +1,8 @@
-asgiref==3.4.1
-dj-database-url==0.5.0
-Django==3.2.5
-django-heroku==0.3.1
-psycopg2==2.9.1
-pytz==2021.1
-sqlparse==0.4.1
-whitenoise==5.2.0
+asgiref==3.13.0
+dj-database-url==3.1.2
+Django==6.1.4
+gunicorn==27.0.1
+psycopg==3.3.9
+psycopg-binary==3.3.9
+sqlparse==0.6.1
+whitenoise==6.12.0
