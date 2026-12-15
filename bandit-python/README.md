@@ -1,32 +1,28 @@
 # Hardening AI-Generated Python Code With Bandit and Ruff
 
-Sample code for the Real Python guide on hardening AI-generated Python with Bandit and Ruff.
+Starter code for the Real Python guide [Hardening AI-Generated Python Code With Bandit and Ruff](https://realpython.com/bandit-python/).
 
-- `insecure/helpers.py`: realistic "AI-generated" helpers with typical security issues
-- `fixed/helpers.py`: the same helpers after fixes
-- `pyproject.toml`: Bandit and Ruff settings (`bandit -c pyproject.toml`)
+- `helpers.py`: the starter module, a set of AI-written helpers with common security issues
+- `pyproject.toml`: the project, its pinned dependencies, and the finished Bandit and Ruff settings
 - `.pre-commit-config.yaml`: pre-commit hooks for Bandit and Ruff
 - `.github/workflows/security.yml`: GitHub Actions workflow for your own repository
 
 ## Setup
 
-Requires Python 3.11 or later.
+Install [uv](https://docs.astral.sh/uv/), then create the virtual environment:
 
 ```sh
-$ python -m venv venv
-$ source venv/bin/activate
-(venv) $ python -m pip install -r requirements.txt
+$ uv sync
+$ source .venv/bin/activate
 ```
 
 ## Run
 
 ```sh
-(venv) $ bandit -r insecure
-(venv) $ ruff check --select S insecure
-(venv) $ bandit -r fixed -c pyproject.toml
-(venv) $ ruff check fixed
+(.venv) $ bandit helpers.py
+(.venv) $ ruff check --select S helpers.py
 ```
 
-The `pyproject.toml` here has one extra line that the guide's file doesn't: `extend-exclude = ["insecure"]`. It keeps the `realpython/materials` lint from failing on the deliberately insecure module. Remove that line to see the `ruff-check` pre-commit hook fail on `insecure/helpers.py`, as in Step 4.
+The guide has you copy `helpers.py` to `helpers_fixed.py` and fix the copy as you go. The `extend-exclude` line in `pyproject.toml` keeps Ruff from checking the starter module, so `ruff check .` covers only your own code.
 
 The workflow in `.github/workflows/` runs only after you copy it into your own repository.

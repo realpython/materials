@@ -1,12 +1,27 @@
+[project]
+name = "bandit-python"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml==6.0.3",
+    "requests==2.34.2",
+]
+
+[dependency-groups]
+dev = [
+    "bandit==1.9.4",
+    "pre-commit==4.7.0",
+    "ruff==0.17.7",
+]
+
 [tool.bandit]
-exclude_dirs = ["venv", ".venv", "tests"]
+exclude_dirs = [".venv", "tests"]
 skips = ["B404"]
 
 [tool.ruff]
 line-length = 79
-# Keeps the repo-wide CI lint from failing on the deliberately insecure
-# module. Remove this line to see Ruff reject it in the pre-commit hook.
-extend-exclude = ["insecure"]
+# Keeps the starter module out of Ruff, as the guide's Step 2 explains.
+extend-exclude = ["helpers.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "S", "BLE"]

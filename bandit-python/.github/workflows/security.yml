@@ -13,19 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.14"
+      - uses: astral-sh/setup-uv@v10
       - name: Install scanners
-        run: python -m pip install "bandit[toml]==1.9.4" ruff==0.17.7
+        run: uv sync --locked
       - name: Bandit
-        run: bandit -r . -c pyproject.toml
+        run: uv run bandit -r . -c pyproject.toml
       - name: Bandit on tests
         if: success() || failure()
-        run: bandit -r tests -s B101,B404
+        run: uv run bandit -r tests -s B101,B404
       - name: Ruff
         if: success() || failure()
-        run: ruff check .
+        run: uv run ruff check .
       - name: Reject blanket suppressions
         if: success() || failure()
         run: |
