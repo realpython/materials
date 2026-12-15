@@ -14,17 +14,8 @@ dev = [
     "ruff==0.17.7",
 ]
 
-[tool.bandit]
-exclude_dirs = [".venv", "tests"]
-skips = ["B404"]
-
+# Keeps the realpython/materials repository's linter off the deliberately
+# insecure starter code. In Step 1, the guide replaces everything from here
+# down with the Ruff settings that you'll use.
 [tool.ruff]
-line-length = 79
-# Keeps the starter module out of Ruff, as the guide's Step 2 explains.
 extend-exclude = ["helpers.py"]
-
-[tool.ruff.lint]
-select = ["E", "F", "S", "BLE"]
-
-[tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]
