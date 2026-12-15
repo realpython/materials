@@ -1,2 +1,2 @@
-matplotlib==3.10.1
-numpy==2.2.4
+matplotlib==3.11.2
+numpy==2.5.5
