@@ -5,7 +5,7 @@ Sample code for the Real Python guide on hardening AI-generated Python with Band
 - `insecure/helpers.py`: realistic "AI-generated" helpers with typical security issues
 - `fixed/helpers.py`: the same helpers after fixes
 - `pyproject.toml`: Bandit and Ruff settings (`bandit -c pyproject.toml`)
-- `.pre-commit-config.yaml`: pre-commit hooks for Ruff and Bandit
+- `.pre-commit-config.yaml`: pre-commit hooks for Bandit and Ruff
 - `.github/workflows/security.yml`: GitHub Actions workflow for your own repository
 
 ## Setup
