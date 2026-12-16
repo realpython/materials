@@ -1,0 +1,5 @@
+matplotlib==3.11.1
+numpy==2.5.3
+numpy-financial==1.0.0
+pandas==3.0.5
+scikit-image==0.26.0

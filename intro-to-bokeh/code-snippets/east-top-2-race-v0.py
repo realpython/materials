@@ -1,7 +1,7 @@
 # Bokeh libraries
-from bokeh.io import output_file
-from bokeh.models import CDSView, ColumnDataSource, GroupFilter
 from bokeh.plotting import figure, show
+from bokeh.io import output_file
+from bokeh.models import ColumnDataSource
 
 # Output to file
 output_file(
@@ -9,24 +9,15 @@ output_file(
     title="Eastern Conference Top 2 Teams Wins Race",
 )
 
-# Create a ColumnDataSource
-standings_cds = ColumnDataSource(standings)  # noqa
-
-# Create views for each team
-celtics_view = CDSView(
-    source=standings_cds,
-    filters=[GroupFilter(column_name="teamAbbr", group="BOS")],
-)
-raptors_view = CDSView(
-    source=standings_cds,
-    filters=[GroupFilter(column_name="teamAbbr", group="TOR")],
-)
+# Create a ColumnDataSource for each team
+celtics_cds = ColumnDataSource(standings[standings["teamAbbr"] == "BOS"])  # noqa: F821
+raptors_cds = ColumnDataSource(standings[standings["teamAbbr"] == "TOR"])  # noqa: F821
 
 # Create and configure the figure
 east_fig = figure(
     x_axis_type="datetime",
-    plot_height=300,
-    plot_width=600,
+    height=300,
+    width=600,
     title="Eastern Conference Top 2 Teams Wins Race, 2017-18",
     x_axis_label="Date",
     y_axis_label="Wins",
@@ -38,17 +29,15 @@ east_fig.step(
     "stDate",
     "gameWon",
     color="#007A33",
-    legend="Celtics",
-    source=standings_cds,
-    view=celtics_view,
+    legend_label="Celtics",
+    source=celtics_cds,
 )
 east_fig.step(
     "stDate",
     "gameWon",
     color="#CE1141",
-    legend="Raptors",
-    source=standings_cds,
-    view=raptors_view,
+    legend_label="Raptors",
+    source=raptors_cds,
 )
 
 # Move the legend to the upper left corner

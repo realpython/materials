@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+  <head><title>Contact</title></head>
+  <body>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Send</button>
+    </form>
+  </body>
+</html>

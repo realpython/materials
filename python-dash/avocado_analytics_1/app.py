@@ -28,7 +28,7 @@ app.layout = html.Div(
                         "type": "lines",
                     },
                 ],
-                "layout": {"title": "Average Price of Avocados"},
+                "layout": {"title": {"text": "Average Price of Avocados"}},
             },
         ),
         dcc.Graph(
@@ -40,11 +40,11 @@ app.layout = html.Div(
                         "type": "lines",
                     },
                 ],
-                "layout": {"title": "Avocados Sold"},
+                "layout": {"title": {"text": "Avocados Sold"}},
             },
         ),
     ]
 )
 
 if __name__ == "__main__":
-    app.run_server(debug=True)
+    app.run(debug=True)
