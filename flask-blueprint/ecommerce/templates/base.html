@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}E-Commerce{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('general_bp.index') }}">Home</a>
+    <a href="{{ url_for('products_bp.list_products') }}">Products</a>
+    <a href="{{ url_for('cart_bp.view_cart') }}">Cart</a>
+    <a href="{{ url_for('auth_bp.login') }}">Log in</a>
+    <a href="{{ url_for('auth_bp.signup') }}">Sign up</a>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
