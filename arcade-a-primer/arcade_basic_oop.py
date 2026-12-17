@@ -33,7 +33,10 @@ class Welcome(arcade.Window):
 
         # Draw a blue circle
         arcade.draw_circle_filled(
-            SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, RADIUS, arcade.color.BLUE
+            SCREEN_WIDTH / 2,
+            SCREEN_HEIGHT / 2,
+            RADIUS,
+            arcade.color.BLUE,
         )
 
 
