@@ -12,7 +12,7 @@ $ source venv/bin/activate
 (venv) $ python -m pip install -r requirements.txt
 ```
 
-The code requires Python 3.11 or later. It was tested with Python 3.15, MongoDB 8.0, Redis 7.0, and the versions pinned in `requirements.txt`.
+The code requires Python 3.11 or later. It was tested with Python 3.15, MongoDB 9.0, Redis 7.0, and the versions pinned in `requirements.txt`.
 
 ## Usage
 
