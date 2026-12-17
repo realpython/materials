@@ -1,5 +1,4 @@
 # Basic arcade shooter
-#
 
 # Imports
 import random
@@ -28,7 +27,7 @@ class FlyingSprite(arcade.Sprite):
         # Move the sprite
         super().update(delta_time)
 
-        # Remove us if we're off screen
+        # Remove if off the screen
         if self.right < 0:
             self.remove_from_sprite_lists()
 
@@ -41,11 +40,11 @@ class SpaceShooter(arcade.Window):
     Collisions end the game
     """
 
-    def __init__(self, width: int, height: int, title: str):
+    def __init__(self, width, height, title):
         """Initialize the game"""
         super().__init__(width, height, title)
 
-        # Setup the empty sprite lists
+        # Set up the empty sprite lists
         self.enemies_list = arcade.SpriteList()
         self.clouds_list = arcade.SpriteList()
         self.all_sprites = arcade.SpriteList()
@@ -56,55 +55,53 @@ class SpaceShooter(arcade.Window):
         # Set the background color
         arcade.set_background_color(arcade.color.SKY_BLUE)
 
-        # Setup the player
+        # Set up the player
         self.player = arcade.Sprite("images/jet.png", SCALING)
         self.player.center_y = self.height / 2
         self.player.left = 10
         self.all_sprites.append(self.player)
 
-        # Spawn a new enemy every second
-        arcade.schedule(self.add_enemy, 1.0)
+        # Spawn a new enemy every 0.25 seconds
+        arcade.schedule(self.add_enemy, 0.25)
 
-        # Spawn a new cloud every 3 seconds
-        arcade.schedule(self.add_cloud, 3.0)
+        # Spawn a new cloud every second
+        arcade.schedule(self.add_cloud, 1.0)
 
-        # Load our background music
+        # Load your background music
         # Sound source: http://ccmixter.org/files/Apoxode/59262
         # License: https://creativecommons.org/licenses/by/3.0/
         self.background_music = arcade.load_sound(
             "sounds/Apoxode_-_Electric_1.wav"
         )
 
-        # Load our other sounds
+        # Load your sounds
         # Sound sources: Jon Fincher
         self.collision_sound = arcade.load_sound("sounds/Collision.wav")
         self.move_up_sound = arcade.load_sound("sounds/Rising_putter.wav")
         self.move_down_sound = arcade.load_sound("sounds/Falling_putter.wav")
 
         # Start the background music
-        arcade.play_sound(self.background_music)
+        arcade.play_sound(self.background_music, loop=True)
 
-        # Unpause everything and reset the collision timer
+        # Unpause everything
         self.paused = False
-        self.collided = False
-        self.collision_timer = 0.0
 
     def add_enemy(self, delta_time: float):
         """Adds a new enemy to the screen
 
         Arguments:
-            delta_time {float} -- How much time has passed since the last call
+            delta_time {float} -- Time since the last call
         """
 
         # First, create the new enemy sprite
         enemy = FlyingSprite("images/missile.png", SCALING)
 
         # Set its position to a random height and off screen right
-        enemy.left = random.randint(self.width, self.width + 10)
+        enemy.left = random.randint(self.width, self.width + 80)
         enemy.top = random.randint(10, self.height - 10)
 
         # Set its speed to a random speed heading left
-        enemy.velocity = (random.randint(-200, -50), 0)
+        enemy.velocity = (random.randint(-20, -5), 0)
 
         # Add it to the enemies list
         self.enemies_list.append(enemy)
@@ -114,26 +111,27 @@ class SpaceShooter(arcade.Window):
         """Adds a new cloud to the screen
 
         Arguments:
-            delta_time {float} -- How much time has passed since the last call
+            delta_time {float} -- Time since the last call
         """
+
         # First, create the new cloud sprite
         cloud = FlyingSprite("images/cloud.png", SCALING)
 
         # Set its position to a random height and off screen right
-        cloud.left = random.randint(self.width, self.width + 10)
+        cloud.left = random.randint(self.width, self.width + 80)
         cloud.top = random.randint(10, self.height - 10)
 
         # Set its speed to a random speed heading left
-        cloud.velocity = (random.randint(-50, -20), 0)
+        cloud.velocity = (random.randint(-5, -2), 0)
 
         # Add it to the enemies list
         self.clouds_list.append(cloud)
         self.all_sprites.append(cloud)
 
-    def on_key_press(self, symbol: int, modifiers: int):
+    def on_key_press(self, symbol, modifiers):
         """Handle user keyboard input
         Q: Quit the game
-        P: Pause the game
+        P: Pause/Unpause the game
         I/J/K/L: Move Up, Left, Down, Right
         Arrows: Move Up, Left, Down, Right
 
@@ -149,18 +147,18 @@ class SpaceShooter(arcade.Window):
             self.paused = not self.paused
 
         if symbol == arcade.key.I or symbol == arcade.key.UP:
-            self.player.change_y = 250
+            self.player.change_y = 5
             arcade.play_sound(self.move_up_sound)
 
         if symbol == arcade.key.K or symbol == arcade.key.DOWN:
-            self.player.change_y = -250
+            self.player.change_y = -5
             arcade.play_sound(self.move_down_sound)
 
         if symbol == arcade.key.J or symbol == arcade.key.LEFT:
-            self.player.change_x = -250
+            self.player.change_x = -5
 
         if symbol == arcade.key.L or symbol == arcade.key.RIGHT:
-            self.player.change_x = 250
+            self.player.change_x = 5
 
     def on_key_release(self, symbol: int, modifiers: int):
         """Undo movement vectors when movement keys are released
@@ -187,42 +185,23 @@ class SpaceShooter(arcade.Window):
 
     def on_update(self, delta_time: float):
         """Update the positions and statuses of all game objects
-        If we're paused, do nothing
-        Once everything has moved, check for collisions between
-        the player and the list of enemies
+        If paused, do nothing
 
         Arguments:
             delta_time {float} -- Time since the last update
         """
 
-        # Did we collide with something earlier? If so, update our timer
-        if self.collided:
-            self.collision_timer += delta_time
-            # If we've paused for two seconds, we can quit
-            if self.collision_timer > 2.0:
-                arcade.close_window()
-            # Stop updating things as well
-            return
-
-        # If we're paused, don't update anything
+        # If paused, don't update anything
         if self.paused:
             return
 
-        # Did we hit anything? If so, end the game
+        # Did you hit anything? If so, end the game
         if self.player.collides_with_list(self.enemies_list):
-            self.collided = True
-            self.collision_timer = 0.0
             arcade.play_sound(self.collision_sound)
+            arcade.close_window()
 
         # Update everything
-        for sprite in self.all_sprites:
-            sprite.center_x = int(
-                sprite.center_x + sprite.change_x * delta_time
-            )
-            sprite.center_y = int(
-                sprite.center_y + sprite.change_y * delta_time
-            )
-        # self.all_sprites.update()
+        self.all_sprites.update(delta_time)
 
         # Keep the player on screen
         if self.player.top > self.height:
@@ -236,7 +215,6 @@ class SpaceShooter(arcade.Window):
 
     def on_draw(self):
         """Draw all game objects"""
-
         self.clear()
         self.all_sprites.draw()
 
@@ -244,9 +222,11 @@ class SpaceShooter(arcade.Window):
 if __name__ == "__main__":
     # Create a new Space Shooter window
     space_game = SpaceShooter(
-        int(SCREEN_WIDTH * SCALING), int(SCREEN_HEIGHT * SCALING), SCREEN_TITLE
+        int(SCREEN_WIDTH * SCALING),
+        int(SCREEN_HEIGHT * SCALING),
+        SCREEN_TITLE,
     )
-    # Setup to play
+    # Set up to play
     space_game.setup()
     # Run the game
     arcade.run()
