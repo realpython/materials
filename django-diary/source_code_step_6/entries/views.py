@@ -1,4 +1,3 @@
-from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
 from django.urls import reverse_lazy
 from django.views.generic import (
@@ -37,11 +36,7 @@ class EntryUpdateView(SuccessMessageMixin, UpdateView):
         return reverse_lazy("entry-detail", kwargs={"pk": self.object.pk})
 
 
-class EntryDeleteView(DeleteView):
+class EntryDeleteView(SuccessMessageMixin, DeleteView):
     model = Entry
     success_url = reverse_lazy("entry-list")
     success_message = "Your entry was deleted!"
-
-    def delete(self, request, *args, **kwargs):
-        messages.success(self.request, self.success_message)
-        return super().delete(request, *args, **kwargs)
