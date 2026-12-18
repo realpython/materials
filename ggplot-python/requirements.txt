@@ -1,0 +1,2 @@
+plotnine==0.15.9
+jupyter==1.1.1

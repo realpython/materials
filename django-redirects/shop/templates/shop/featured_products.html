@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+  <head><title>Featured Products</title></head>
+  <body>
+    <ul>
+      {% for item in product %}
+        <li>{{ item.name }}</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

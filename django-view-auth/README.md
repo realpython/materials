@@ -2,7 +2,7 @@
 
 This folder contains the sample code for [Get Started With Django Part 3: Django View Authorization](https://realpython.com/django-view-authorization/).
 
-The code was tested with Python 3.8 and Django 3.0.7. To install the same version, use:
+The code was tested with Python 3.14 and Django 5.2.20, and it requires Python 3.10 or later. To install the same version, use:
 
     python -m pip install -r requirements.txt
 

@@ -23,7 +23,7 @@ print(f"One tutorial: {result.inserted_id}")
 
 # Insert several documents
 tutorial2 = {
-    "title": "Python’s Requests Library (Guide)",
+    "title": "Python's Requests Library (Guide)",
     "author": "Alex",
     "contributors": ["Aldren", "Brad", "Joanna"],
     "url": "https://realpython.com/python-requests/",
