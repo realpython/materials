@@ -13,7 +13,7 @@ SCREEN_TITLE = "Draw Shapes"
 
 
 class Welcome(arcade.Window):
-    """Our main welcome window"""
+    """Main welcome window"""
 
     def __init__(self):
         """Initialize the window"""
@@ -25,10 +25,10 @@ class Welcome(arcade.Window):
         arcade.set_background_color(arcade.color.WHITE)
 
     def on_draw(self):
-        """Called whenever we need to draw our window"""
+        """Called whenever you need to draw your window"""
 
         # Clear the screen and start drawing
-        arcade.start_render()
+        self.clear()
 
         # Draw a blue arc
         arcade.draw_arc_filled(100, 100, 40, 40, arcade.color.BLUE, 0, 125)
@@ -62,11 +62,13 @@ class Welcome(arcade.Window):
         )
 
         # Draw some rectangles
-        arcade.draw_rectangle_filled(100, 500, 150, 75, arcade.color.AZURE)
-        arcade.draw_lrtb_rectangle_filled(
-            150, 250, 575, 525, arcade.color.AMARANTH_PINK
+        arcade.draw_rect_filled(
+            arcade.XYWH(100, 500, 150, 75), arcade.color.AZURE
         )
-        arcade.draw_xywh_rectangle_filled(
+        arcade.draw_lrbt_rectangle_filled(
+            150, 250, 525, 575, arcade.color.AMARANTH_PINK
+        )
+        arcade.draw_lbwh_rectangle_filled(
             200, 550, 150, 75, arcade.color.ASPARAGUS
         )
 
