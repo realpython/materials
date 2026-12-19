@@ -12,7 +12,7 @@ $ source venv/bin/activate
 (venv) $ python -m pip install -r requirements.txt
 ```
 
-The tutorial was tested with Python 3.14. The `unittest` examples only need the standard library, while `black` and `bandit` need Python 3.10 or later, and `tox` and `flake8` need Python 3.11 or later.
+The tutorial was tested with Python 3.14. The `unittest` examples only need the standard library, while `bandit` needs Python 3.10 or later, and `black`, `tox`, and `flake8` need Python 3.11 or later.
 
 ## Usage
 
