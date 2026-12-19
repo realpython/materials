@@ -1,9 +1,9 @@
 import asyncio
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from transactional_db import CUSTOMERS_TABLE, ORDERS_TABLE, PRODUCTS_TABLE
 
-mcp = FastMCP("ecommerce_tools")
+mcp = MCPServer("ecommerce_tools")
 
 
 @mcp.tool()
@@ -68,7 +68,7 @@ async def get_customer_ids_by_name(customer_name: str) -> list[str]:
 @mcp.tool()
 async def get_orders_by_customer_id(
     customer_id: str,
-) -> dict[str, dict[str, str]]:
+) -> dict[str, dict]:
     """Get orders by customer ID"""
     await asyncio.sleep(1)
     return {
