@@ -4,7 +4,7 @@ This folder provides the code examples for the Real Python tutorial [Python's Ch
 
 ## Setup
 
-The code requires Python 3.8 or later. The examples only use the standard library, so there's nothing to install.
+The code requires Python 3.6 or later. The examples only use the standard library, so there's nothing to install.
 
 ## Usage
 
