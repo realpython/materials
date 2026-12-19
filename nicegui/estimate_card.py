@@ -16,7 +16,7 @@ with ui.card().classes("w-80 shadow-2"):
     ui.label("Line item").classes("text-subtitle2 text-weight-medium")
     quantity = ui.number("Quantity", value=2, min=1).classes("w-full")
     unit_price = ui.number(
-        "Unit price", value=40.0, min=0, format="%.2f"
+        "Unit price", value=40.0, min=0, format="%.2f", precision=2
     ).classes("w-full")
     taxed = ui.checkbox("Add 20% tax")
     ui.separator()
