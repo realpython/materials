@@ -9,3 +9,11 @@ This folder contains the downloadable code from the Real Python tutorial: [Writi
 | `authors.parquet`         | Data for the self study section of the tutorial     |
 | `books.parquet`           | Data for the self study section of the tutorial     |
 | `exercise_solution.py`    | A possible solution to the self study exercise      |
+
+## Setup
+
+Create and activate a virtual environment, then install the pinned dependencies:
+
+```sh
+$ python -m pip install -r requirements.txt
+```

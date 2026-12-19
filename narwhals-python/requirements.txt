@@ -1,0 +1,4 @@
+narwhals==2.31.0
+pandas==3.1.2
+polars==2.2.0
+pyarrow==26.0.1
