@@ -19,7 +19,7 @@ $ conda activate linalg
 Install packages into your environment:
 
 ```console
-(linalg) $ conda install numpy scipy matplotlib pandas jupyter
+(linalg) $ conda install numpy=2.5 scipy=1.18 matplotlib=3.11 pandas=3.1 jupyter
 ```
 
 ## Code
@@ -31,7 +31,7 @@ The code from the tutorials is available as notebooks that you can open with [Ju
 
 ## Data
 
-You can find [`vehicles_cleaned.csv`](vehicles_cleaned.csv) in this directory. The dataset is adapted from https://www.kaggle.com/austinreese/craigslist-carstrucks-data and used in Linear Algebra in Python: Matrix Inverses and Least Squares. The [vehicles-data-preparation](vehicles-data-preparation.ipynb) notebook shows how the dataset was cleaned and prepared.
+You can find [`vehicles_cleaned.csv`](vehicles_cleaned.csv) in this directory. The dataset is adapted from https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data and used in Linear Algebra in Python: Matrix Inverses and Least Squares. The [vehicles-data-preparation](vehicles-data-preparation.ipynb) notebook shows how the dataset was cleaned and prepared.
 
 ## About the Author
 
