@@ -30,6 +30,6 @@ for key in ["a", "b", "c"]:
 
 # Python 3.15 adds a built-in sentinel type
 if sys.version_info >= (3, 15):
-    Missing = sentinel("Missing")  # noqa: F821
-    print(repr(Missing))
-    print(Missing is None)
+    DontAppend = sentinel("DontAppend")  # noqa: F821
+    print(repr(DontAppend))
+    print(DontAppend is None)
