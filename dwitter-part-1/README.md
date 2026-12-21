@@ -1,6 +1,6 @@
 # Dwitter - Your tiny social network built with Django
 
-This web app models the basic functionality of Twitter.
+This web app models the basic functionality of X, formerly known as Twitter.
 
 You can:
 
