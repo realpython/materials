@@ -10,10 +10,10 @@ class Node:
 class LinkedList:
     def __init__(self, nodes=None):
         self.head = None
-        if nodes is not None:
-            node = Node(data=nodes.pop(0))
+        if nodes:
+            node = Node(data=nodes[0])
             self.head = node
-            for elem in nodes:
+            for elem in nodes[1:]:
                 node.next = Node(data=elem)
                 node = node.next
 
