@@ -23,7 +23,7 @@ class ClassificationError(Exception):
 
 def find_refusal(response):
     for item in response.output:
-        for content in getattr(item, "content", []):
+        for content in getattr(item, "content", None) or []:
             if content.type == "refusal":
                 return content.refusal
     return None
