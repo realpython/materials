@@ -1,9 +1,10 @@
 # hearts.py
 
+from collections import Counter
+from collections.abc import Sequence
 import random
 import sys
-from collections import Counter
-from typing import Any, Dict, List, Optional, Sequence, Tuple, Union, overload
+from typing import Any, overload
 
 
 class Card:
@@ -39,7 +40,7 @@ class Card:
 
 
 class Deck(Sequence[Card]):
-    def __init__(self, cards: List[Card]) -> None:
+    def __init__(self, cards: list[Card]) -> None:
         self.cards = cards
 
     @classmethod
@@ -54,11 +55,11 @@ class Deck(Sequence[Card]):
         """Play one card by removing it from the deck"""
         self.cards.remove(card)
 
-    def deal(self, num_hands: int) -> Tuple["Deck", ...]:
+    def deal(self, num_hands: int) -> tuple["Deck", ...]:
         """Deal the cards in the deck into a number of hands"""
         return tuple(self[i::num_hands] for i in range(num_hands))
 
-    def add_cards(self, cards: List[Card]) -> None:
+    def add_cards(self, cards: list[Card]) -> None:
         """Add a list of cards to the deck"""
         self.cards += cards
 
@@ -71,7 +72,7 @@ class Deck(Sequence[Card]):
     @overload
     def __getitem__(self, key: slice) -> "Deck": ...
 
-    def __getitem__(self, key: Union[int, slice]) -> Union[Card, "Deck"]:
+    def __getitem__(self, key: int | slice) -> "Card | Deck":
         if isinstance(key, int):
             return self.cards[key]
         elif isinstance(key, slice):
@@ -85,11 +86,11 @@ class Deck(Sequence[Card]):
 
 
 class Player:
-    def __init__(self, name: str, hand: Optional[Deck] = None) -> None:
+    def __init__(self, name: str, hand: Deck | None = None) -> None:
         self.name = name
         self.hand = Deck([]) if hand is None else hand
 
-    def playable_cards(self, played: List[Card], hearts_broken: bool) -> Deck:
+    def playable_cards(self, played: list[Card], hearts_broken: bool) -> Deck:
         """List which cards in hand are playable this round"""
         if Card("♣", "2") in self.hand:
             return Deck([Card("♣", "2")])
@@ -100,7 +101,7 @@ class Player:
             playable = Deck([c for c in playable if c.suit != "♡"])
         return playable or Deck(self.hand.cards)
 
-    def non_winning_cards(self, played: List[Card], playable: Deck) -> Deck:
+    def non_winning_cards(self, played: list[Card], playable: Deck) -> Deck:
         """List playable cards that are guaranteed to not win the trick"""
         if not played:
             return Deck([])
@@ -109,7 +110,7 @@ class Player:
         best_card = max(c for c in played if c.suit == lead)
         return Deck([c for c in playable if c < best_card or c.suit != lead])
 
-    def play_card(self, played: List[Card], hearts_broken: bool) -> Card:
+    def play_card(self, played: list[Card], hearts_broken: bool) -> Card:
         """Play a card from a cpu player's hand"""
         playable = self.playable_cards(played, hearts_broken)
         non_winning = self.non_winning_cards(played, playable)
@@ -136,7 +137,7 @@ class Player:
 
 
 class HumanPlayer(Player):
-    def play_card(self, played: List[Card], hearts_broken: bool) -> Card:
+    def play_card(self, played: list[Card], hearts_broken: bool) -> Card:
         """Play a card from a human player's hand"""
         playable = sorted(self.playable_cards(played, hearts_broken))
         p_str = "  ".join(f"{n}: {c}" for n, c in enumerate(playable))
@@ -175,10 +176,10 @@ class HeartsGame:
         winners = [n for n in self.names if score[n] == min(score.values())]
         print(f"\n{' and '.join(winners)} won the game")
 
-    def play_round(self) -> Dict[str, int]:
+    def play_round(self) -> dict[str, int]:
         """Play a round of the Hearts card game"""
         deck = Deck.create(shuffle=True)
-        for player, hand in zip(self.players, deck.deal(4), strict=False):
+        for player, hand in zip(self.players, deck.deal(4)):
             player.hand.add_cards(hand.cards)
         start_player = next(
             p for p in self.players if p.has_card(Card("♣", "2"))
@@ -188,7 +189,7 @@ class HeartsGame:
 
         # Play cards from each player's hand until empty
         while start_player.hand:
-            played: List[Card] = []
+            played: list[Card] = []
             turn_order = self.player_order(start=start_player)
             for player in turn_order:
                 card = player.play_card(played, hearts_broken=hearts)
@@ -199,7 +200,7 @@ class HeartsGame:
             hearts = hearts or any(c.suit == "♡" for c in played)
         return self.count_points(tricks)
 
-    def player_order(self, start: Optional[Player] = None) -> List[Player]:
+    def player_order(self, start: Player | None = None) -> list[Player]:
         """Rotate player order so that start goes first"""
         if start is None:
             start = random.choice(self.players)
@@ -207,17 +208,15 @@ class HeartsGame:
         return self.players[start_idx:] + self.players[:start_idx]
 
     @staticmethod
-    def trick_winner(trick: List[Card], players: List[Player]) -> Player:
+    def trick_winner(trick: list[Card], players: list[Player]) -> Player:
         lead = trick[0].suit
         valid = [
-            (c.value, p)
-            for c, p in zip(trick, players, strict=False)
-            if c.suit == lead
+            (c.value, p) for c, p in zip(trick, players) if c.suit == lead
         ]
         return max(valid)[1]
 
     @staticmethod
-    def count_points(tricks: Dict[str, Deck]) -> Dict[str, int]:
+    def count_points(tricks: dict[str, Deck]) -> dict[str, int]:
         return {n: sum(c.points for c in cards) for n, cards in tricks.items()}
 
 

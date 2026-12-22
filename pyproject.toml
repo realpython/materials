@@ -6,11 +6,16 @@ exclude = [
     ".github",
     "migrations",
     "how-to-indent-in-python/sample_code.py",
+    "python-lambda/car.py",
+    "cpython-source-code-guide/test_tokens.py",
     "agents-md/run1_main.py",
     "python315-frozendict/",
     "python315-lazy-imports",
     "python315-new-features",
-    "ai-benchmark"
+    "hashtable",
+    "ai-benchmark",
+    "python-debugging-pdb",
+    "pycharm-guide/example.py"
 ]
 
 [tool.ruff.lint]

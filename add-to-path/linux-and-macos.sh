@@ -10,7 +10,7 @@ $ export PATH="<PATH_TO_PYTHON>:$PATH"
 # ------------------------------------
 
 # Make sure you use the right profile for your system
-$ echo export PATH="<PATH_TO_PYTHON>:$PATH" >> ~/.profile
+$ echo 'export PATH="<PATH_TO_PYTHON>:$PATH"' >> ~/.profile
 # Reread profile to see effect in same session
 $ source ~/.profile
 
@@ -49,11 +49,12 @@ $ echo $PATH | tr ":" "\n" | grep -v 'badpython'
 # /usr/games
 # /usr/local/games
 
-# Replace newlines with colons
-$ echo $PATH | tr ":" "\n" | grep -v 'badpython' | tr "\n" ":"
+# Join the lines back together with colons
+$ echo "$PATH" | tr ":" "\n" | grep -v 'badpython' | paste -s -d ":" -
 # Output:
 # /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:
 # /usr/local/games
 
 # Assign to PATH
-$ export PATH=`echo $PATH | tr ":" "\n" | grep -v 'badpython' | tr "\n" ":"`
+$ export PATH="$(echo "$PATH" | tr ":" "\n" | grep -v 'badpython' |
+    paste -s -d ":" -)"

@@ -1,7 +1,7 @@
 # Bokeh Libraries
+from bokeh.plotting import figure, show
 from bokeh.io import output_file
 from bokeh.models import ColumnDataSource, NumeralTickFormatter
-from bokeh.plotting import figure, show
 
 # Output to file
 output_file(
@@ -9,15 +9,15 @@ output_file(
 )
 
 # Store the data in a ColumnDataSource
-three_takers_cds = ColumnDataSource(three_takers)  # noqa
+three_takers_cds = ColumnDataSource(three_takers)  # noqa: F821
 
 # Specify the selection tools to be made available
 select_tools = ["box_select", "lasso_select", "poly_select", "tap", "reset"]
 
 # Create the figure
 fig = figure(
-    plot_height=400,
-    plot_width=600,
+    height=400,
+    width=600,
     x_axis_label="Three-Point Shots Attempted",
     y_axis_label="Percentage Made",
     title="3PT Shots Attempted vs. Percentage Made (min. 100 3PA), 2017-18",
@@ -29,10 +29,11 @@ fig = figure(
 fig.yaxis[0].formatter = NumeralTickFormatter(format="00.0%")
 
 # Add square representing each player
-fig.square(
+fig.scatter(
     x="play3PA",
     y="pct3PM",
     source=three_takers_cds,
+    marker="square",
     color="royalblue",
     selection_color="deepskyblue",
     nonselection_color="lightgray",

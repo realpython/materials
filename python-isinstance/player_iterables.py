@@ -23,7 +23,7 @@ class PlayersVersionThree:
 
     def __getitem__(self, index):
         if index >= len(self.players):
-            raise IndexError
+            raise IndexError("Invalid Index")
         return self.players[index]
 
 

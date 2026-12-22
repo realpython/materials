@@ -1,13 +1,12 @@
 # game.py
 
 import random
-from typing import List, Tuple
 
 SUITS = "♠ ♡ ♢ ♣".split()
 RANKS = "2 3 4 5 6 7 8 9 10 J Q K A".split()
 
-Card = Tuple[str, str]
-Deck = List[Card]
+Card = tuple[str, str]
+Deck = list[Card]
 
 
 def create_deck(shuffle: bool = False) -> Deck:
@@ -18,7 +17,7 @@ def create_deck(shuffle: bool = False) -> Deck:
     return deck
 
 
-def deal_hands(deck: Deck) -> Tuple[Deck, Deck, Deck, Deck]:
+def deal_hands(deck: Deck) -> tuple[Deck, Deck, Deck, Deck]:
     """Deal the cards in the deck into four hands"""
     return (deck[0::4], deck[1::4], deck[2::4], deck[3::4])
 
@@ -40,7 +39,7 @@ def play() -> None:
     """Play a 4-player card game"""
     deck = create_deck(shuffle=True)
     names = "P1 P2 P3 P4".split()
-    hands = {n: h for n, h in zip(names, deal_hands(deck), strict=False)}
+    hands = {n: h for n, h in zip(names, deal_hands(deck))}
     start_player = choose(names)
     turn_order = player_order(names, start=start_player)
 

@@ -1,0 +1,7 @@
+attrs==26.1.0
+jmespath==1.1.0
+pre-commit==4.7.0
+pylint==4.1.5
+radon==5.1.0
+rope==1.16.0
+wily==1.25.0

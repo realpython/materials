@@ -14,13 +14,13 @@ $ source venv/bin/activate
 You can then install `pytest` with `pip`:
 
 ```console
-(venv) $ python -m pip install pytest
+(venv) $ python -m pip install pytest==9.2.0
 ```
 
 The [aoc_grid.py](aoc_grid.py) example uses [Colorama](https://pypi.org/project/colorama/) and [NumPy](https://realpython.com/numpy-tutorial/). To run that example, you should also install those packages into your environment:
 
 ```console
-(venv) $ python -m pip install colorama numpy
+(venv) $ python -m pip install colorama==0.4.6 numpy==2.5.5
 ```
 
 The puzzle solutions only use Python's standard library. Note that the solution to [Day 5, 2021](solutions/2021/05_hydrothermal_venture/) uses [structural pattern matching](https://realpython.com/python310-new-features/#structural-pattern-matching) which is only available in [Python 3.10](https://realpython.com/python310-new-features/) and later.

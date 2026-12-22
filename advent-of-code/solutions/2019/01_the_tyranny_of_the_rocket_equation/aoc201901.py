@@ -6,17 +6,17 @@ import sys
 
 
 def parse(puzzle_input):
-    """Parse input"""
+    """Parse input."""
     return [int(line) for line in puzzle_input.split("\n")]
 
 
 def part1(module_masses):
-    """Solve part 1"""
+    """Solve part 1."""
     return sum(mass // 3 - 2 for mass in module_masses)
 
 
 def part2(module_masses):
-    """Solve part 2"""
+    """Solve part 2."""
     return sum(all_fuel(mass) for mass in module_masses)
 
 
@@ -36,7 +36,7 @@ def all_fuel(mass):
 
 
 def solve(puzzle_input):
-    """Solve the puzzle for the given input"""
+    """Solve the puzzle for the given input."""
     data = parse(puzzle_input)
     solution1 = part1(data)
     solution2 = part2(data)
