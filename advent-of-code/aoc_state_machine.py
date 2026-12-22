@@ -7,7 +7,7 @@ class StateMachine:
     program: list[str]
 
     def run(self):
-        """Run the program"""
+        """Run the program."""
         current_line = 0
         while current_line < len(self.program):
             instruction = self.program[current_line]
