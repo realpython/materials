@@ -4,10 +4,11 @@ Arcade Platformer
 Demonstrating the capabilities of arcade in a platformer game
 Supporting the Arcade Platformer article on https://realpython.com
 
-All game artwork from www.kenney.nl
+All game artwork from kenney.nl
 Game sounds and tile maps by author
 """
 
+import math
 import pathlib
 
 import arcade
@@ -17,48 +18,138 @@ import constants as game
 ASSETS_PATH = pathlib.Path(__file__).resolve().parent.parent / "assets"
 
 
-class Enemy(arcade.AnimatedWalkingSprite):
+class WalkingSprite(arcade.Sprite):
+    """A sprite that animates as it walks and climbs"""
+
+    def __init__(self, center_x: float = 0, center_y: float = 0) -> None:
+        super().__init__(center_x=center_x, center_y=center_y)
+
+        # Which way is the sprite facing?
+        self.state = arcade.FACE_RIGHT
+
+        # The textures for each activity
+        self.stand_right_texture = None
+        self.stand_left_texture = None
+        self.walk_right_textures = []
+        self.walk_left_textures = []
+        self.climb_textures = []
+
+        # Track the animation
+        self.cur_texture_index = 0
+        self.texture_change_distance = 20
+        self.last_texture_change_position = (center_x, center_y)
+
+    def update_animation(self, delta_time: float = 1 / 60) -> None:
+        """Picks the next texture based on how the sprite is moving"""
+
+        # Figure out which way the sprite is facing
+        if self.change_x > 0:
+            self.state = arcade.FACE_RIGHT
+        elif self.change_x < 0:
+            self.state = arcade.FACE_LEFT
+
+        # A sprite that isn't moving just stands there
+        if self.change_x == 0 and self.change_y == 0:
+            if self.state == arcade.FACE_RIGHT:
+                self.texture = self.stand_right_texture
+            else:
+                self.texture = self.stand_left_texture
+            return
+
+        # Pick the texture list for the current activity
+        if self.change_x == 0 and self.climb_textures:
+            textures = self.climb_textures
+        elif self.state == arcade.FACE_RIGHT:
+            textures = self.walk_right_textures
+        else:
+            textures = self.walk_left_textures
+
+        # Only switch textures after the sprite has moved far enough
+        distance = math.dist(self.position, self.last_texture_change_position)
+        if distance >= self.texture_change_distance:
+            self.last_texture_change_position = self.position
+            self.cur_texture_index += 1
+
+        self.texture = textures[self.cur_texture_index % len(textures)]
+
+
+class Enemy(WalkingSprite):
     """An enemy sprite with basic walking movement"""
 
     def __init__(self, pos_x: int, pos_y: int) -> None:
         super().__init__(center_x=pos_x, center_y=pos_y)
 
-        # Where are the player images stored?
+        # Where are the enemy images stored?
         texture_path = ASSETS_PATH / "images" / "enemies"
 
-        # Setup the appropriate textures
-        walking_texture_path = [
+        # Set up the appropriate textures
+        walking_texture_paths = [
             texture_path / "slimePurple.png",
             texture_path / "slimePurple_move.png",
         ]
-        standing_texture_path = texture_path / "slimePurple.png"
 
         # Load them all now
         self.walk_left_textures = [
-            arcade.load_texture(texture) for texture in walking_texture_path
+            arcade.load_texture(texture) for texture in walking_texture_paths
         ]
-
         self.walk_right_textures = [
-            arcade.load_texture(texture, mirrored=True)
-            for texture in walking_texture_path
+            texture.flip_left_right() for texture in self.walk_left_textures
         ]
-
-        self.stand_left_textures = [
-            arcade.load_texture(standing_texture_path, mirrored=True)
-        ]
-        self.stand_right_textures = [
-            arcade.load_texture(standing_texture_path)
-        ]
+        self.stand_left_texture = self.walk_left_textures[0]
+        self.stand_right_texture = self.walk_right_textures[0]
 
         # Set the enemy defaults
         self.state = arcade.FACE_LEFT
         self.change_x = -game.PLAYER_MOVE_SPEED // 2
 
         # Set the initial texture
-        self.texture = self.stand_right_textures[0]
+        self.texture = self.stand_left_texture
 
 
-# Title view
+class OverlayView(arcade.View):
+    """Shows the game view underneath a translucent layer with a message"""
+
+    def __init__(self, game_view: arcade.View, *messages: str) -> None:
+        # Initialize the parent
+        super().__init__()
+
+        # Store a reference to the underlying view
+        self.game_view = game_view
+
+        # Store a semitransparent color to use as an overlay
+        self.fill_color = arcade.color.WHITE.replace(a=150)
+
+        # Center each line of the message on the screen
+        self.messages = [
+            arcade.Text(
+                message,
+                x=game.SCREEN_WIDTH / 2,
+                y=330 - 50 * index,
+                color=arcade.color.INDIGO,
+                font_size=40,
+                anchor_x="center",
+            )
+            for index, message in enumerate(messages)
+        ]
+
+    def on_draw(self) -> None:
+        """Draw the underlying screen, then the overlay and the messages"""
+
+        # First, draw the underlying view
+        # This also clears the screen, so no need to do it again
+        self.game_view.on_draw()
+
+        # Switch back to window coordinates for the overlay
+        self.window.default_camera.use()
+
+        # Now cover the whole window with the semitransparent color
+        arcade.draw_rect_filled(self.window.rect, self.fill_color)
+
+        # Now show the messages
+        for message in self.messages:
+            message.draw()
+
+
 class TitleView(arcade.View):
     """Displays a title screen and prompts the user to begin the game.
     Provides a way to show instructions and start the game.
@@ -72,6 +163,15 @@ class TitleView(arcade.View):
 
         # Load our title image
         self.title_image = arcade.load_texture(title_image_path)
+
+        # The instructions to flash on the screen
+        self.instructions = arcade.Text(
+            "Enter to Start | I for Instructions",
+            x=100,
+            y=220,
+            color=arcade.color.INDIGO,
+            font_size=40,
+        )
 
         # Set our display timer
         self.display_timer = 3.0
@@ -98,30 +198,18 @@ class TitleView(arcade.View):
             self.display_timer = 1.0
 
     def on_draw(self) -> None:
-        # Start the rendering loop
-        arcade.start_render()
+        # Clear the screen
+        self.clear()
 
-        # Draw a rectangle filled with our title image
-        arcade.draw_texture_rectangle(
-            center_x=game.SCREEN_WIDTH / 2,
-            center_y=game.SCREEN_HEIGHT / 2,
-            width=game.SCREEN_WIDTH,
-            height=game.SCREEN_HEIGHT,
-            texture=self.title_image,
-        )
+        # Draw the title image so it fills the window
+        arcade.draw_texture_rect(self.title_image, self.window.rect)
 
         # Should we show our instructions?
         if self.show_instructions:
-            arcade.draw_text(
-                "Enter to Start | I for Instructions",
-                start_x=100,
-                start_y=220,
-                color=arcade.color.INDIGO,
-                font_size=40,
-            )
+            self.instructions.draw()
 
     def on_key_press(self, key: int, modifiers: int) -> None:
-        """Resume the game when the user presses ESC again
+        """Start the game or show the instructions
 
         Arguments:
             key -- Which key was pressed
@@ -136,7 +224,6 @@ class TitleView(arcade.View):
             self.window.show_view(instructions_view)
 
 
-# Instructions view
 class InstructionsView(arcade.View):
     """Show instructions to the player"""
 
@@ -149,21 +236,15 @@ class InstructionsView(arcade.View):
             ASSETS_PATH / "images" / "instructions_image.png"
         )
 
-        # Load our title image
+        # Load our instructions image
         self.instructions_image = arcade.load_texture(instructions_image_path)
 
     def on_draw(self) -> None:
-        # Start the rendering loop
-        arcade.start_render()
+        # Clear the screen
+        self.clear()
 
-        # Draw a rectangle filled with the instructions image
-        arcade.draw_texture_rectangle(
-            center_x=game.SCREEN_WIDTH / 2,
-            center_y=game.SCREEN_HEIGHT / 2,
-            width=game.SCREEN_WIDTH,
-            height=game.SCREEN_HEIGHT,
-            texture=self.instructions_image,
-        )
+        # Draw the instructions image so it fills the window
+        arcade.draw_texture_rect(self.instructions_image, self.window.rect)
 
     def on_key_press(self, key: int, modifiers: int) -> None:
         """Start the game when the user presses Enter
@@ -182,48 +263,12 @@ class InstructionsView(arcade.View):
             self.window.show_view(title_view)
 
 
-# Pause view, used when the player pauses the game
-class PauseView(arcade.View):
+class PauseView(OverlayView):
     """Shown when the game is paused"""
 
     def __init__(self, game_view: arcade.View) -> None:
         """Create the pause screen"""
-        # Initialize the parent
-        super().__init__()
-
-        # Store a reference to the underlying view
-        self.game_view = game_view
-
-        # Store a semi-transparent color to use as an overlay
-        self.fill_color = arcade.make_transparent_color(
-            arcade.color.WHITE, transparency=150
-        )
-
-    def on_draw(self) -> None:
-        """Draw the underlying screen, blurred, then the Paused text"""
-
-        # First, draw the underlying view
-        # This also calls start_render(), so no need to do it again
-        self.game_view.on_draw()
-
-        # Now create a filled rect that covers the current viewport
-        # We get the viewport size from the game view
-        arcade.draw_lrtb_rectangle_filled(
-            left=self.game_view.view_left,
-            right=self.game_view.view_left + game.SCREEN_WIDTH,
-            top=self.game_view.view_bottom + game.SCREEN_HEIGHT,
-            bottom=self.game_view.view_bottom,
-            color=self.fill_color,
-        )
-
-        # Now show the Pause text
-        arcade.draw_text(
-            "PAUSED - ESC TO CONTINUE",
-            start_x=self.game_view.view_left + 180,
-            start_y=self.game_view.view_bottom + 300,
-            color=arcade.color.INDIGO,
-            font_size=40,
-        )
+        super().__init__(game_view, "PAUSED - ESC TO CONTINUE")
 
     def on_key_press(self, key: int, modifiers: int) -> None:
         """Resume the game when the user presses ESC again
@@ -236,51 +281,16 @@ class PauseView(arcade.View):
             self.window.show_view(self.game_view)
 
 
-# Victory View, shown when the player completes a level successfully
-class VictoryView(arcade.View):
+class VictoryView(OverlayView):
     """Shown when a level is completed"""
 
     def __init__(
         self, game_view: arcade.View, victory_sound: arcade.Sound
     ) -> None:
-        super().__init__()
-
-        # Store a reference to the underlying view
-        self.game_view = game_view
+        super().__init__(game_view, "SUCCESS! Press Enter for next level...")
 
         # Play the victory sound
         arcade.play_sound(victory_sound)
-
-        # Store a semi-transparent color to use as an overlay
-        self.fill_color = arcade.make_transparent_color(
-            arcade.color.WHITE, transparency=150
-        )
-
-    def on_draw(self) -> None:
-        """Draw the underlying screen, blurred, then the victory text"""
-
-        # First, draw the underlying view
-        # This also calls start_render(), so no need to do it again
-        self.game_view.on_draw()
-
-        # Now create a filled rect that covers the current viewport
-        # We get the viewport size from the game view
-        arcade.draw_lrtb_rectangle_filled(
-            left=self.game_view.view_left,
-            right=self.game_view.view_left + game.SCREEN_WIDTH,
-            top=self.game_view.view_bottom + game.SCREEN_HEIGHT,
-            bottom=self.game_view.view_bottom,
-            color=self.fill_color,
-        )
-
-        # Now show the victory text
-        arcade.draw_text(
-            "SUCCESS! Press Enter for next level...",
-            start_x=self.game_view.view_left + 90,
-            start_y=self.game_view.view_bottom + 300,
-            color=arcade.color.INDIGO,
-            font_size=40,
-        )
 
     def on_key_press(self, key: int, modifiers: int) -> None:
         """Start the next level when the user presses Enter
@@ -295,54 +305,13 @@ class VictoryView(arcade.View):
             self.window.show_view(self.game_view)
 
 
-# Game Over View, shown when the game is over
-class GameOverView(arcade.View):
+class GameOverView(OverlayView):
     """Shown when the player loses the game"""
 
     def __init__(self, game_view: arcade.View) -> None:
         """Create the game over screen"""
-        # Initialize the parent
-        super().__init__()
-
-        # Store a reference to the underlying view
-        self.game_view = game_view
-
-        # Store a semi-transparent color to use as an overlay
-        self.fill_color = arcade.make_transparent_color(
-            arcade.color.WHITE, transparency=150
-        )
-
-    def on_draw(self) -> None:
-        """Draw the underlying screen, blurred, then the game over text"""
-
-        # First, draw the underlying view
-        # This also calls start_render(), so no need to do it again
-        self.game_view.on_draw()
-
-        # Now create a filled rect that covers the current viewport
-        # We get the viewport size from the game view
-        arcade.draw_lrtb_rectangle_filled(
-            left=self.game_view.view_left,
-            right=self.game_view.view_left + game.SCREEN_WIDTH,
-            top=self.game_view.view_bottom + game.SCREEN_HEIGHT,
-            bottom=self.game_view.view_bottom,
-            color=self.fill_color,
-        )
-
-        # Now show the game over text
-        arcade.draw_text(
-            "Game Over!",
-            start_x=self.game_view.view_left + 360,
-            start_y=self.game_view.view_bottom + 330,
-            color=arcade.color.INDIGO,
-            font_size=40,
-        )
-        arcade.draw_text(
-            "Enter to restart, ESC to exit",
-            start_x=self.game_view.view_left + 190,
-            start_y=self.game_view.view_bottom + 280,
-            color=arcade.color.INDIGO,
-            font_size=40,
+        super().__init__(
+            game_view, "Game Over!", "Enter to restart, ESC to exit"
         )
 
     def on_key_press(self, key: int, modifiers: int) -> None:
@@ -358,7 +327,7 @@ class GameOverView(arcade.View):
             self.window.show_view(self.game_view)
 
         elif key == arcade.key.ESCAPE:
-            raise SystemExit(0)
+            arcade.exit()
 
 
 class PlatformerView(arcade.View):
@@ -372,6 +341,7 @@ class PlatformerView(arcade.View):
         self.ladders = None
         self.goals = None
         self.enemies = None
+        self.moving_platforms = None
 
         # One sprite for the player, no more is needed
         self.player = None
@@ -387,30 +357,44 @@ class PlatformerView(arcade.View):
 
         # Load up our sounds here
         self.coin_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "coin.wav")
+            ASSETS_PATH / "sounds" / "coin.wav"
         )
         self.jump_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "jump.wav")
+            ASSETS_PATH / "sounds" / "jump.wav"
         )
         self.victory_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "victory.wav")
+            ASSETS_PATH / "sounds" / "victory.wav"
         )
 
-        # Track the bottom left corner of the current viewport
+        # A camera that scrolls around the game world
+        self.camera = arcade.Camera2D()
+
+        # Track the bottom left corner of the camera
         self.view_left = 0
         self.view_bottom = 0
 
-        # Check if a joystick is connected
-        joysticks = arcade.get_joysticks()
+        # A second camera that stays fixed, for the score
+        self.gui_camera = arcade.Camera2D()
 
-        if joysticks:
+        # The score, drawn twice for a shadow effect
+        self.score_shadow = arcade.Text(
+            "Score: 0", x=10, y=10, color=arcade.csscolor.BLACK, font_size=40
+        )
+        self.score_text = arcade.Text(
+            "Score: 0", x=15, y=15, color=arcade.csscolor.WHITE, font_size=40
+        )
+
+        # Check if a game controller is connected
+        controllers = arcade.get_controllers()
+
+        if controllers:
             # If so, get the first one
-            self.joystick = joysticks[0]
-            self.joystick.open()
+            self.controller = controllers[0]
+            self.controller.open()
         else:
             # If not, flag it so we won't use it
-            print("There are no Joysticks")
-            self.joystick = None
+            print("There are no game controllers")
+            self.controller = None
 
         # Flag for entering view mode - allows super-user to skim around
         self.view_mode = False
@@ -428,58 +412,47 @@ class PlatformerView(arcade.View):
         goal_layer = "goal"
         background_layer = "background"
         ladders_layer = "ladders"
+        moving_platforms_layer = "moving_platforms"
+        synchronized_platforms_layer = "synch_platforms"
 
         # Load the current map
-        map = arcade.tilemap.read_tmx(str(map_path))
+        game_map = arcade.load_tilemap(
+            map_path,
+            scaling=game.MAP_SCALING,
+            layer_options={
+                moving_platforms_layer: {"use_spatial_hash": False},
+                synchronized_platforms_layer: {"use_spatial_hash": False},
+            },
+        )
 
         # Load the layers
-        self.background = arcade.tilemap.process_layer(
-            map, layer_name=background_layer, scaling=game.MAP_SCALING
-        )
-        self.goals = arcade.tilemap.process_layer(
-            map, layer_name=goal_layer, scaling=game.MAP_SCALING
-        )
-        self.walls = arcade.tilemap.process_layer(
-            map, layer_name=wall_layer, scaling=game.MAP_SCALING
-        )
-        self.ladders = arcade.tilemap.process_layer(
-            map, layer_name=ladders_layer, scaling=game.MAP_SCALING
-        )
-        self.coins = arcade.tilemap.process_layer(
-            map, layer_name=coin_layer, scaling=game.MAP_SCALING
+        self.background = game_map.sprite_lists[background_layer]
+        self.goals = game_map.sprite_lists[goal_layer]
+        self.walls = game_map.sprite_lists[wall_layer]
+        self.coins = game_map.sprite_lists[coin_layer]
+
+        # Not every level has ladders, so use an empty list if there are none
+        self.ladders = game_map.sprite_lists.get(
+            ladders_layer, arcade.SpriteList()
         )
 
-        # Process moving platforms
-        moving_platforms_layer_name = "moving_platforms"
-        moving_platforms = arcade.tilemap.process_layer(
-            map,
-            layer_name=moving_platforms_layer_name,
-            scaling=game.MAP_SCALING,
+        # Moving platforms are optional as well
+        self.moving_platforms = game_map.sprite_lists.get(
+            moving_platforms_layer, arcade.SpriteList()
         )
-        for sprite in moving_platforms:
-            # Set the initial position of each moving platform
-            if "boundary_left" in sprite.properties:
-                sprite.left = sprite.properties["boundary_left"]
-            if "boundary_bottom" in sprite.properties:
-                sprite.bottom = sprite.properties["boundary_bottom"]
-
-            self.walls.append(sprite)
 
         # Process synchronized platforms
-        synchronized_platforms_layer_name = "synch_platforms"
-        synchronized_platforms_list = arcade.tilemap.process_layer(
-            map,
-            layer_name=synchronized_platforms_layer_name,
-            scaling=game.MAP_SCALING,
+        synchronized_platforms = game_map.sprite_lists.get(
+            synchronized_platforms_layer, arcade.SpriteList()
         )
 
         # Create a dict of grouped sprites
         self.synchronized_groups = {}
-        for sprite in synchronized_platforms_list:
+        for sprite in synchronized_platforms:
             # Get the current group number
             current_group = sprite.properties["group"]
             # If this group number isn't in the dict, create a new list
-            if current_group not in self.synchronized_groups.keys():
+            if current_group not in self.synchronized_groups:
                 self.synchronized_groups[current_group] = []
             # Append the sprite to the given list
             self.synchronized_groups[current_group].append(sprite)
@@ -490,20 +463,20 @@ class PlatformerView(arcade.View):
             if "boundary_bottom" in sprite.properties:
                 sprite.bottom = sprite.properties["boundary_bottom"]
 
-            # Add each sprite to the walls list so collision works
-            self.walls.append(sprite)
+            # Add each sprite to the moving platforms so collision works
+            self.moving_platforms.append(sprite)
 
         # Set the background color
         background_color = arcade.color.FRESH_AIR
-        if map.background_color:
-            background_color = map.background_color
-        arcade.set_background_color(background_color)
+        if game_map.background_color:
+            background_color = game_map.background_color
+        self.background_color = background_color
 
-        # Find the edge of the map to control viewport scrolling
-        self.map_width = (map.map_size.width - 1) * map.tile_size.width
+        # Find the edge of the map to control camera scrolling
+        self.map_width = game_map.width * game_map.tile_width
 
-        # Create the player sprite, if they're not already setup
-        if not self.player:
+        # Create the player sprite if they're not already set up
+        if self.player is None:
             self.player = self.create_player_sprite()
 
         # Move the player sprite back to the beginning
@@ -512,26 +485,28 @@ class PlatformerView(arcade.View):
         self.player.change_x = 0
         self.player.change_y = 0
 
-        # Setup our enemies
+        # Set up our enemies
         self.enemies = self.create_enemy_sprites()
 
-        # Reset the viewport
+        # Reset the camera
         self.view_left = 0
         self.view_bottom = 0
 
         # Load the physics engine for this map
         self.physics_engine = arcade.PhysicsEnginePlatformer(
             player_sprite=self.player,
-            platforms=self.walls,
+            walls=self.walls,
             gravity_constant=game.GRAVITY,
             ladders=self.ladders,
+            platforms=self.moving_platforms,
         )
 
     def create_enemy_sprites(self) -> arcade.SpriteList:
         """Creates enemy sprites appropriate for the current level
 
         Returns:
-            A Sprite List of enemies"""
+            A Sprite List of enemies
+        """
         enemies = arcade.SpriteList()
 
         # Only enemies on level 2
@@ -540,11 +515,16 @@ class PlatformerView(arcade.View):
 
         return enemies
 
-    def create_player_sprite(self) -> arcade.AnimatedWalkingSprite:
+    def create_player_sprite(self) -> WalkingSprite:
+        """Creates the animated player sprite
+
+        Returns:
+            The properly set up player sprite
+        """
         # Where are the player images stored?
         texture_path = ASSETS_PATH / "images" / "player"
 
-        # Setup the appropriate textures
+        # Set up the appropriate textures
         walking_paths = [
             texture_path / f"alienGreen_walk{x}.png" for x in (1, 2)
         ]
@@ -558,42 +538,31 @@ class PlatformerView(arcade.View):
             arcade.load_texture(texture) for texture in walking_paths
         ]
         walking_left_textures = [
-            arcade.load_texture(texture, mirrored=True)
-            for texture in walking_paths
+            texture.flip_left_right() for texture in walking_right_textures
         ]
-
-        walking_up_textures = [
+        climbing_textures = [
             arcade.load_texture(texture) for texture in climbing_paths
         ]
-        walking_down_textures = [
-            arcade.load_texture(texture) for texture in climbing_paths
-        ]
-
-        standing_right_textures = [arcade.load_texture(standing_path)]
-
-        standing_left_textures = [
-            arcade.load_texture(standing_path, mirrored=True)
-        ]
+        standing_right_texture = arcade.load_texture(standing_path)
+        standing_left_texture = standing_right_texture.flip_left_right()
 
         # Create the sprite
-        player = arcade.AnimatedWalkingSprite()
+        player = WalkingSprite(
+            center_x=game.PLAYER_START_X, center_y=game.PLAYER_START_Y
+        )
 
         # Add the proper textures
-        player.stand_left_textures = standing_left_textures
-        player.stand_right_textures = standing_right_textures
-        player.walk_left_textures = walking_left_textures
+        player.stand_right_texture = standing_right_texture
+        player.stand_left_texture = standing_left_texture
         player.walk_right_textures = walking_right_textures
-        player.walk_up_textures = walking_up_textures
-        player.walk_down_textures = walking_down_textures
+        player.walk_left_textures = walking_left_textures
+        player.climb_textures = climbing_textures
 
         # Set the player defaults
-        player.center_x = game.PLAYER_START_X
-        player.center_y = game.PLAYER_START_Y
-        player.state = arcade.FACE_RIGHT
         player.lives = game.PLAYER_LIVES
 
         # Set the initial texture
-        player.texture = player.stand_right_textures[0]
+        player.texture = standing_right_texture
 
         return player
 
@@ -603,7 +572,7 @@ class PlatformerView(arcade.View):
         modifiers -- Which modifiers were down at the time
         """
 
-        # Check for player left/right movement
+        # Check for player left or right movement
         if key in [arcade.key.LEFT, arcade.key.J]:
             if self.view_mode:
                 self.view_left -= 20
@@ -619,17 +588,15 @@ class PlatformerView(arcade.View):
         elif key in [arcade.key.UP, arcade.key.I]:
             if self.view_mode:
                 self.view_bottom += 20
-            else:
-                if self.physics_engine.is_on_ladder():
-                    self.player.change_y = game.PLAYER_MOVE_SPEED
+            elif self.physics_engine.is_on_ladder():
+                self.player.change_y = game.PLAYER_MOVE_SPEED
         elif key in [arcade.key.DOWN, arcade.key.K]:
             if self.view_mode:
                 self.view_bottom -= 20
-            else:
-                if self.physics_engine.is_on_ladder():
-                    self.player.change_y = -game.PLAYER_MOVE_SPEED
+            elif self.physics_engine.is_on_ladder():
+                self.player.change_y = -game.PLAYER_MOVE_SPEED
 
-        # Check if we can jump
+        # Check if player can jump
         elif key == arcade.key.SPACE:
             if self.physics_engine.can_jump():
                 self.player.change_y = game.PLAYER_JUMP_SPEED
@@ -667,7 +634,7 @@ class PlatformerView(arcade.View):
         modifiers -- Which modifiers were down at the time
         """
 
-        # Check for player left/right movement
+        # Check for player left or right movement
         if key in [
             arcade.key.LEFT,
             arcade.key.J,
@@ -686,6 +653,52 @@ class PlatformerView(arcade.View):
             if self.physics_engine.is_on_ladder():
                 self.player.change_y = 0
 
+    def scroll_camera(self) -> None:
+        """Scrolls the camera when the player gets close to the edges"""
+        # Scroll left
+        # Find the current left boundary
+        left_boundary = self.view_left + game.LEFT_CAMERA_MARGIN
+
+        # Are we to the left of this boundary? Then we should scroll left.
+        if self.player.left < left_boundary:
+            self.view_left -= left_boundary - self.player.left
+            # But don't scroll past the left edge of the map
+            if self.view_left < 0:
+                self.view_left = 0
+
+        # Scroll right
+        # Find the current right boundary
+        right_boundary = (
+            self.view_left + game.SCREEN_WIDTH - game.RIGHT_CAMERA_MARGIN
+        )
+
+        # Are we to the right of this boundary? Then we should scroll right.
+        if self.player.right > right_boundary:
+            self.view_left += self.player.right - right_boundary
+            # Don't scroll past the right edge of the map
+            if self.view_left > self.map_width - game.SCREEN_WIDTH:
+                self.view_left = self.map_width - game.SCREEN_WIDTH
+
+        # Scroll up
+        top_boundary = (
+            self.view_bottom + game.SCREEN_HEIGHT - game.TOP_CAMERA_MARGIN
+        )
+        if self.player.top > top_boundary:
+            self.view_bottom += self.player.top - top_boundary
+
+        # Scroll down
+        bottom_boundary = self.view_bottom + game.BOTTOM_CAMERA_MARGIN
+        if self.player.bottom < bottom_boundary:
+            self.view_bottom -= bottom_boundary - self.player.bottom
+
+        # Only scroll to integers. Otherwise we end up with pixels that
+        # don't line up on the screen.
+        self.view_bottom = int(self.view_bottom)
+        self.view_left = int(self.view_left)
+
+        # Do the scrolling
+        self.camera.bottom_left = (self.view_left, self.view_bottom)
+
     def on_update(self, delta_time: float) -> None:
         """Updates the position of all screen objects
 
@@ -695,37 +708,30 @@ class PlatformerView(arcade.View):
 
         # Are we in view mode? If so, update nothing, but skew the view
         if self.view_mode:
-            # Scroll the viewport
-            self.view_bottom = int(self.view_bottom)
-            self.view_left = int(self.view_left)
-
-            # Do the scrolling
-            arcade.set_viewport(
-                left=self.view_left,
-                right=game.SCREEN_WIDTH + self.view_left,
-                bottom=self.view_bottom,
-                top=game.SCREEN_HEIGHT + self.view_bottom,
-            )
+            self.camera.bottom_left = (self.view_left, self.view_bottom)
             return
 
-        # First, check for joystick movement
-        if self.joystick:
+        # First, check for controller movement
+        if self.controller:
             # Check if we're in the dead zone
-            if abs(self.joystick.x) > game.DEAD_ZONE:
-                self.player.change_x = self.joystick.x * game.PLAYER_MOVE_SPEED
+            if abs(self.controller.leftx) > game.DEAD_ZONE:
+                self.player.change_x = (
+                    self.controller.leftx * game.PLAYER_MOVE_SPEED
+                )
             else:
                 self.player.change_x = 0
 
-            if abs(self.joystick.y) > game.DEAD_ZONE:
-                if self.physics_engine.is_on_ladder():
+            # Pushing the stick up gives a negative value, so flip the sign
+            if self.physics_engine.is_on_ladder():
+                if abs(self.controller.lefty) > game.DEAD_ZONE:
                     self.player.change_y = (
-                        self.joystick.y * game.PLAYER_MOVE_SPEED
+                        -self.controller.lefty * game.PLAYER_MOVE_SPEED
                     )
                 else:
                     self.player.change_y = 0
 
             # Did the user press the jump button?
-            if self.joystick.buttons[0]:
+            if self.controller.a:
                 if self.physics_engine.can_jump():
                     self.player.change_y = game.PLAYER_JUMP_SPEED
                     # Play the jump sound
@@ -756,16 +762,20 @@ class PlatformerView(arcade.View):
 
         # Update the synchronized platforms
         for synch_group in self.synchronized_groups.values():
-            # Find the master
+            # Check if any platform in the group hit a boundary
+            reverse = False
             for sprite in synch_group:
-                if sprite.properties["order"] == 0:
-                    master = sprite
+                if sprite.boundary_left is not None:
+                    if sprite.left <= sprite.boundary_left:
+                        reverse = True
+                if sprite.boundary_right is not None:
+                    if sprite.right >= sprite.boundary_right:
+                        reverse = True
 
-            # Update the rest based on the master
-            for sprite in synch_group:
-                if sprite.properties["order"] != 0:
-                    sprite.left = master.left + sprite.properties["diff_x"]
-                    sprite.bottom = master.bottom + sprite.properties["diff_y"]
+            # If so, reverse the whole group
+            if reverse:
+                for sprite in synch_group:
+                    sprite.change_x *= -1
 
         # Check if we've picked up a coin
         coins_hit = arcade.check_for_collision_with_list(
@@ -782,14 +792,23 @@ class PlatformerView(arcade.View):
             # Remove the coin
             coin.remove_from_sprite_lists()
 
+            # Show the new score
+            self.score_shadow.text = f"Score: {self.score}"
+            self.score_text.text = f"Score: {self.score}"
+
         # Has Roz collided with an enemy?
         enemies_hit = arcade.check_for_collision_with_list(
             sprite=self.player, sprite_list=self.enemies
         )
 
         if enemies_hit:
-            game_over = GameOverView(self)
-            self.window.show_view(game_over)
+            # Take away a life, and end the game if there are none left
+            self.player.lives -= 1
+            if self.player.lives <= 0:
+                game_over = GameOverView(self)
+                self.window.show_view(game_over)
+            else:
+                self.setup()
 
         # Now check if we're at the ending goal
         goals_hit = arcade.check_for_collision_with_list(
@@ -797,66 +816,18 @@ class PlatformerView(arcade.View):
         )
 
         if goals_hit:
-            # Switch to the victory view
+            # Show the victory screen, which plays the victory sound
             victory_view = VictoryView(self, self.victory_sound)
             self.window.show_view(victory_view)
 
-        # Set the viewport, scrolling if necessary
-        self.scroll_viewport()
-
-    def scroll_viewport(self) -> None:
-        """Scrolls the viewport when the player gets close to the edges"""
-        # Scroll left
-        # Find the current left boundary
-        left_boundary = self.view_left + game.LEFT_VIEWPORT_MARGIN
-
-        # Are we to the left of this boundary? Then we should scroll left
-        if self.player.left < left_boundary:
-            self.view_left -= left_boundary - self.player.left
-            # But don't scroll past the left edge of the map
-            if self.view_left < 0:
-                self.view_left = 0
-
-        # Scroll right
-        # Find the current right boundary
-        right_boundary = (
-            self.view_left + game.SCREEN_WIDTH - game.RIGHT_VIEWPORT_MARGIN
-        )
-
-        # Are we right of this boundary? Then we should scroll right
-        if self.player.right > right_boundary:
-            self.view_left += self.player.right - right_boundary
-            # Don't scroll past the right edge of the map
-            if self.view_left > self.map_width - game.SCREEN_WIDTH:
-                self.view_left = self.map_width - game.SCREEN_WIDTH
-
-        # Scroll up
-        top_boundary = (
-            self.view_bottom + game.SCREEN_HEIGHT - game.TOP_VIEWPORT_MARGIN
-        )
-        if self.player.top > top_boundary:
-            self.view_bottom += self.player.top - top_boundary
-
-        # Scroll down
-        bottom_boundary = self.view_bottom + game.BOTTOM_VIEWPORT_MARGIN
-        if self.player.bottom < bottom_boundary:
-            self.view_bottom -= bottom_boundary - self.player.bottom
-
-        # Only scroll to integers. Otherwise we end up with pixels that
-        # don't line up on the screen
-        self.view_bottom = int(self.view_bottom)
-        self.view_left = int(self.view_left)
-
-        # Do the scrolling
-        arcade.set_viewport(
-            left=self.view_left,
-            right=game.SCREEN_WIDTH + self.view_left,
-            bottom=self.view_bottom,
-            top=game.SCREEN_HEIGHT + self.view_bottom,
-        )
+        # Set the camera, scrolling if necessary
+        self.scroll_camera()
 
     def on_draw(self) -> None:
-        arcade.start_render()
+        self.clear()
+
+        # Draw the game world through the scrolling camera
+        self.camera.use()
 
         # Draw all the sprites
         self.background.draw()
@@ -864,28 +835,14 @@ class PlatformerView(arcade.View):
         self.coins.draw()
         self.goals.draw()
         self.ladders.draw()
+        self.moving_platforms.draw()
         self.enemies.draw()
-        self.player.draw()
+        arcade.draw_sprite(self.player)
 
-        # Draw the score in the lower left
-        score_text = f"Score: {self.score}"
-
-        # First a black background for a shadow effect
-        arcade.draw_text(
-            score_text,
-            start_x=10 + self.view_left,
-            start_y=10 + self.view_bottom,
-            color=arcade.csscolor.BLACK,
-            font_size=40,
-        )
-        # Now in white slightly shifted
-        arcade.draw_text(
-            score_text,
-            start_x=15 + self.view_left,
-            start_y=15 + self.view_bottom,
-            color=arcade.csscolor.WHITE,
-            font_size=40,
-        )
+        # Draw the score on top of everything, fixed to the window
+        self.gui_camera.use()
+        self.score_shadow.draw()
+        self.score_text.draw()
 
 
 if __name__ == "__main__":
