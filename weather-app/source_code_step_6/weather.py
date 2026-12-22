@@ -9,7 +9,7 @@ import style
 BASE_WEATHER_API_URL = "http://api.openweathermap.org/data/2.5/weather"
 
 # Weather Condition Codes
-# https://openweathermap.org/weather-conditions#Weather-Condition-Codes-2
+# https://openweathermap.org/api/weather-conditions#Weather-Condition-Codes-2
 THUNDERSTORM = range(200, 300)
 DRIZZLE = range(300, 400)
 RAIN = range(500, 600)
@@ -41,14 +41,14 @@ def read_user_cli_args():
 
 
 def build_weather_query(city_input, imperial=False):
-    """Builds the URL for an API request to OpenWeather's Weather API.
+    """Builds the URL for an API request to OpenWeather's weather API.
 
     Args:
         city_input (List[str]): Name of a city as collected by argparse
-        imperial (bool): Whether or not to use imperial units for temperature
+        imperial (bool): Whether to use imperial units for temperature
 
     Returns:
-        str: URL formatted for a call to OpenWeather's city name endpoint
+        str: URL formatted for OpenWeather's city name endpoint
     """
     api_key = _get_api_key()
     city_name = " ".join(city_input)
@@ -75,10 +75,10 @@ def _get_api_key():
 
 
 def get_weather_data(query_url):
-    """Makes an API request to a URL and returns the data as a Python object.
+    """Makes an API request and returns the data as a Python object.
 
     Args:
-        query_url (str): URL formatted for OpenWeather's city name endpoint
+        query_url (str): URL for OpenWeather's city name endpoint
 
     Returns:
         dict: Weather information for a specific city
@@ -106,9 +106,9 @@ def display_weather_info(weather_data, imperial=False):
 
     Args:
         weather_data (dict): API response from OpenWeather by city name
-        imperial (bool): Whether or not to use imperial units for temperature
+        imperial (bool): Whether to use imperial units for temperature
 
-    More information at https://openweathermap.org/current#name
+    More information at https://openweathermap.org/api/current#name
     """
     city = weather_data["name"]
     weather_id = weather_data["weather"][0]["id"]
@@ -124,7 +124,7 @@ def display_weather_info(weather_data, imperial=False):
 
     print(f"\t{weather_symbol}", end=" ")
     print(
-        f"\t{weather_description.capitalize():^{style.PADDING}}",
+        f"{weather_description.capitalize():^{style.PADDING}}",
         end=" ",
     )
     style.change_color(style.RESET)

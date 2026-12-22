@@ -1,10 +1,10 @@
 """
 Arcade Platformer
 
-Demonstrating the capbilities of arcade in a platformer game
+Demonstrating the capabilities of arcade in a platformer game
 Supporting the Arcade Platformer article on https://realpython.com
 
-All game artwork from www.kenney.nl
+All game artwork from kenney.nl
 Game sounds and tile maps by author
 """
 
@@ -18,7 +18,7 @@ SCREEN_WIDTH = 1000
 SCREEN_HEIGHT = 650
 SCREEN_TITLE = "Arcade Platformer"
 
-# Scaling Constants
+# Scaling constants
 MAP_SCALING = 1.0
 
 # Player constants
@@ -56,13 +56,13 @@ class Platformer(arcade.Window):
 
         # Load up our sounds here
         self.coin_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "coin.wav")
+            ASSETS_PATH / "sounds" / "coin.wav"
         )
         self.jump_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "jump.wav")
+            ASSETS_PATH / "sounds" / "jump.wav"
         )
         self.victory_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "victory.wav")
+            ASSETS_PATH / "sounds" / "victory.wav"
         )
 
     def setup(self) -> None:
@@ -80,33 +80,27 @@ class Platformer(arcade.Window):
         ladders_layer = "ladders"
 
         # Load the current map
-        game_map = arcade.tilemap.read_tmx(str(map_path))
+        game_map = arcade.load_tilemap(map_path, scaling=MAP_SCALING)
 
         # Load the layers
-        self.background = arcade.tilemap.process_layer(
-            game_map, layer_name=background_layer, scaling=MAP_SCALING
-        )
-        self.goals = arcade.tilemap.process_layer(
-            game_map, layer_name=goal_layer, scaling=MAP_SCALING
-        )
-        self.walls = arcade.tilemap.process_layer(
-            game_map, layer_name=wall_layer, scaling=MAP_SCALING
-        )
-        self.ladders = arcade.tilemap.process_layer(
-            game_map, layer_name=ladders_layer, scaling=MAP_SCALING
-        )
-        self.coins = arcade.tilemap.process_layer(
-            game_map, layer_name=coin_layer, scaling=MAP_SCALING
+        self.background = game_map.sprite_lists[background_layer]
+        self.goals = game_map.sprite_lists[goal_layer]
+        self.walls = game_map.sprite_lists[wall_layer]
+        self.coins = game_map.sprite_lists[coin_layer]
+
+        # Not every level has ladders, so use an empty list if there are none
+        self.ladders = game_map.sprite_lists.get(
+            ladders_layer, arcade.SpriteList()
         )
 
         # Set the background color
         background_color = arcade.color.FRESH_AIR
         if game_map.background_color:
             background_color = game_map.background_color
-        arcade.set_background_color(background_color)
+        self.background_color = background_color
 
-        # Create the player sprite, if they're not already setup
-        if not self.player:
+        # Create the player sprite if they're not already set up
+        if self.player is None:
             self.player = self.create_player_sprite()
 
         # Move the player sprite back to the beginning
@@ -118,21 +112,25 @@ class Platformer(arcade.Window):
         # Load the physics engine for this map
         self.physics_engine = arcade.PhysicsEnginePlatformer(
             player_sprite=self.player,
-            platforms=self.walls,
+            walls=self.walls,
             gravity_constant=GRAVITY,
             ladders=self.ladders,
         )
 
     def on_key_press(self, key: int, modifiers: int):
-        """Arguments:
-        key {int} -- Which key was pressed
-        modifiers {int} -- Which modifiers were down at the time
+        """Processes key presses
+
+        Arguments:
+            key {int} -- Which key was pressed
+            modifiers {int} -- Which modifiers were down at the time
         """
 
     def on_key_release(self, key: int, modifiers: int):
-        """Arguments:
-        key {int} -- Which key was released
-        modifiers {int} -- Which modifiers were down at the time
+        """Processes key releases
+
+        Arguments:
+            key {int} -- Which key was released
+            modifiers {int} -- Which modifiers were down at the time
         """
 
     def on_update(self, delta_time: float):
