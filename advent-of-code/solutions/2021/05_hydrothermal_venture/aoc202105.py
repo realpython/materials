@@ -7,7 +7,7 @@ import sys
 
 
 def parse(puzzle_input):
-    """Parse input"""
+    """Parse input."""
     lines = []
     for line in puzzle_input.split("\n"):
         point1, point2 = line.split(" -> ")
@@ -18,19 +18,19 @@ def parse(puzzle_input):
 
 
 def part1(lines):
-    """Solve part 1"""
+    """Solve part 1."""
     vertical = [(x1, y1, x2, y2) for x1, y1, x2, y2 in lines if x1 == x2]
     horizontal = [(x1, y1, x2, y2) for x1, y1, x2, y2 in lines if y1 == y2]
     return count_overlaps(vertical + horizontal)
 
 
 def part2(lines):
-    """Solve part 2"""
+    """Solve part 2."""
     return count_overlaps(lines)
 
 
 def count_overlaps(lines):
-    """Count overlapping points between a list of lines
+    """Count overlapping points between a list of lines.
 
     ## Example:
 
@@ -46,14 +46,14 @@ def count_overlaps(lines):
 
 
 def points(line):
-    """List all points making up a line
+    """List all points making up a line.
 
     ## Examples:
 
     >>> points((0, 3, 3, 3))  # Horizontal line
     [(0, 3), (1, 3), (2, 3), (3, 3)]
-    >>> points((3, 3, 3, 0))  # Vertical line
-    [(3, 3), (3, 2), (3, 1), (3, 0)]
+    >>> points((3, 4, 3, 0))  # Vertical line
+    [(3, 4), (3, 3), (3, 2), (3, 1), (3, 0)]
     >>> points((1, 2, 3, 4))  # Diagonal line
     [(1, 2), (2, 3), (3, 4)]
     """
@@ -84,7 +84,7 @@ def coords(start, stop):
 
 
 def solve(puzzle_input):
-    """Solve the puzzle for the given input"""
+    """Solve the puzzle for the given input."""
     data = parse(puzzle_input)
     solution1 = part1(data)
     solution2 = part2(data)
