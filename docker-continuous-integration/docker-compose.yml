@@ -1,6 +1,6 @@
 services:
   redis-service:
-    image: "redis:7.0.10-bullseye"
+    image: "redis:8.2.13-bookworm"
     networks:
       - backend-network
     volumes:
