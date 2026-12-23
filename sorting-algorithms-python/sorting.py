@@ -74,7 +74,7 @@ def insertion_sort(array, left=0, right=None):
         # of the element referenced by `key_item`. Do this only
         # if the `key_item` is smaller than its adjacent values.
         while j >= left and array[j] > key_item:
-            # Shift the value one position to the left
+            # Shift the value one position to the right
             # and reposition `j` to point to the next element
             # (from right to left)
             array[j + 1] = array[j]
@@ -220,7 +220,7 @@ ARRAY_LENGTH = 10000
 
 if __name__ == "__main__":
     # Generate an array of `ARRAY_LENGTH` items consisting
-    # of random integer values between 0 and 999
+    # of random integer values between 0 and 1000
     array = [randint(0, 1000) for i in range(ARRAY_LENGTH)]
 
     # Call the function using the name of the sorting algorithm
