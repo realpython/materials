@@ -1,1 +1,1 @@
-pyinstrument==4.5.0
+pyinstrument==5.1.4
