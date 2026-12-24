@@ -48,10 +48,11 @@ def describe_shape(shape: Shape) -> None:
     print(f" Perimeter: {shape.perimeter():.2f}")
 
 
-circle = Circle(3)
-square = Square(5)
-rectangle = Rectangle(4, 5)
+if __name__ == "__main__":
+    circle = Circle(3)
+    square = Square(5)
+    rectangle = Rectangle(4, 5)
 
-describe_shape(circle)
-describe_shape(square)
-describe_shape(rectangle)
+    describe_shape(circle)
+    describe_shape(square)
+    describe_shape(rectangle)
