@@ -9,15 +9,15 @@ class Vehicle(ABC):
 
     @abstractmethod
     def start(self):
-        raise NotImplementedError("This method must be implemented")
+        raise NotImplementedError("start() must be implemented")
 
     @abstractmethod
     def stop(self):
-        raise NotImplementedError("This method must be implemented")
+        raise NotImplementedError("stop() must be implemented")
 
     @abstractmethod
     def drive(self):
-        raise NotImplementedError("This method must be implemented")
+        raise NotImplementedError("drive() must be implemented")
 
 
 class Car(Vehicle):
