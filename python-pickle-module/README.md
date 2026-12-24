@@ -4,7 +4,7 @@ This folder contains the sample code for the Real Python tutorial [The Python pi
 
 ## Setup
 
-Create and activate a virtual environment, then install the requirements. You'll need Python 3.9 or later:
+Create and activate a virtual environment, then install the requirements. You'll need Python 3.9 or later. Use Python 3.14 or earlier for `pickling_dill.py`, because `dill` 0.4.1 can't serialize functions on Python 3.15:
 
 ```console
 $ python -m venv venv/
