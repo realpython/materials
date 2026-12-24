@@ -14,8 +14,8 @@ class YamlSerializer:
 
 
 class DataSerializer:
-    def __init__(self, serializer_strategy):
-        self.serializer_strategy = serializer_strategy
+    def __init__(self, serializing_strategy):
+        self.serializing_strategy = serializing_strategy
 
     def serialize(self, data):
-        return self.serializer_strategy(data)
+        return self.serializing_strategy(data)
