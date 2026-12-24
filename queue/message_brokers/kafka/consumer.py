@@ -1,6 +1,6 @@
 # consumer.py
 
-from kafka3 import KafkaConsumer
+from kafka import KafkaConsumer
 
 consumer = KafkaConsumer("datascience")
 for record in consumer:

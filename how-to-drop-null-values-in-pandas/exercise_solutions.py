@@ -5,7 +5,7 @@ grades = pd.read_csv(
 ).convert_dtypes(dtype_backend="pyarrow")
 
 # 1. Use `.dropna()` in such a way that it permanently drops the row in the dataframe containing only null values.
-grades.dropna(how="all", inplace=True)
+grades = grades.dropna(how="all")
 
 # 2. Display the rows for the exams that all students have completed.
 grades.dropna()
