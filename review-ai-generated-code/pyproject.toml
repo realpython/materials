@@ -1,0 +1,13 @@
+# The deliberately flawed files in examples/ are excluded, so Ruff only checks
+# them when you pass them explicitly: ruff check examples/*.py
+[tool.ruff]
+extend-exclude = ["examples"]
+
+[tool.ruff.lint]
+select = ["F", "E", "B", "S", "UP", "DTZ", "ASYNC"]
+
+[tool.mypy]
+strict = true
+
+[tool.coverage.run]
+branch = true
