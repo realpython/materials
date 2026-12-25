@@ -3,8 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 
 class BankAccount:
-    def __init__(self):
-        self.balance = 1000
+    def __init__(self, balance=0):
+        self.balance = balance
 
     def withdraw(self, amount):
         if self.balance >= amount:
@@ -15,7 +15,7 @@ class BankAccount:
             raise ValueError("Insufficient balance")
 
 
-account = BankAccount()
+account = BankAccount(1000)
 
 with ThreadPoolExecutor(max_workers=2) as executor:
     executor.submit(account.withdraw, 500)
