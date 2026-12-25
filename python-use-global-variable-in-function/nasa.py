@@ -2,28 +2,21 @@ import webbrowser
 
 import requests
 
-API_KEY = "DEMO_KEY"
-BASE_URL = "https://api.nasa.gov/planetary"
+BASE_URL = "https://science.nasa.gov/wp-json/wp/v2"
 TIMEOUT = 3
 
 
 def load_earth_image(date):
-    endpoint = f"{BASE_URL}/apod"
+    day = date.replace("-", "")[2:]
+    endpoint = f"{BASE_URL}/apod-basic/{day}"
     try:
-        response = requests.get(
-            endpoint,
-            params={
-                "api_key": API_KEY,
-                "date": date,
-            },
-            timeout=TIMEOUT,
-        )
+        response = requests.get(endpoint, timeout=TIMEOUT)
     except requests.exceptions.RequestException as e:
         print(f"Error connecting to API: {e}")
         return
 
     try:
-        url = response.json()["url"]
+        url = response.json()["hdurl"]
     except KeyError:
         print(f"No image available on {date}")
         return
