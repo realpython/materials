@@ -4,4 +4,4 @@ This folder contains supplementary code for the Real Python tutorial [What Are P
 
 ## Setup
 
-No special setup is required for this tutorial. The code snippets were produced using Python 3.11
+No special setup is required for this tutorial. The code snippets were produced using Python 3.15. You need Python 3.8 or later to run them.
