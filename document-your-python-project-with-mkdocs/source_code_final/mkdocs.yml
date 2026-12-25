@@ -4,6 +4,7 @@ theme:
   name: "material"
 
 plugins:
+  - search
   - mkdocstrings
 
 nav:
@@ -12,4 +13,3 @@ nav:
   - How-To Guides: how-to-guides.md
   - reference.md
   - explanation.md
-  
