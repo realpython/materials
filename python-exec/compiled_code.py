@@ -6,7 +6,6 @@ print(sum_of_even_squares(numbers))
 """
 
 compiled_code = compile(string_input, "<string>", "exec")
-exec(compiled_code)
 
 numbers = [2, 3, 7, 4, 8]
 exec(compiled_code)
