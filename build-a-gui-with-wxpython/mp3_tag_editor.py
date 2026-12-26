@@ -6,7 +6,7 @@ import wx
 
 class EditDialog(wx.Dialog):
     def __init__(self, mp3):
-        title = 'Editing "{title}"'.format(title=mp3.tag.title)
+        title = f'Editing "{mp3.tag.title}"'
         super().__init__(parent=None, title=title)
 
         self.mp3 = mp3
@@ -60,7 +60,6 @@ class Mp3Panel(wx.Panel):
         self.list_ctrl.InsertColumn(0, "Artist", width=140)
         self.list_ctrl.InsertColumn(1, "Album", width=140)
         self.list_ctrl.InsertColumn(2, "Title", width=200)
-        self.list_ctrl.InsertColumn(3, "Year", width=200)
         main_sizer.Add(self.list_ctrl, 0, wx.ALL | wx.EXPAND, 5)
 
         edit_button = wx.Button(self, label="Edit")
