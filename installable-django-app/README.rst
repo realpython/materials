@@ -47,13 +47,13 @@ Finally, add the models to your database:
 
 .. code-block:: bash
 
-    $ ./manage.py makemigrations receipts
+    $ python manage.py migrate receipts
 
 
 The "before" project
 --------------------
 
-The `before folder <https://github.com/realpython/django-receipts/000_before>`_ shows the "before" case -- the Django project before the app was made installable.
+The `before folder <https://github.com/realpython/django-receipts/tree/master/000_before>`_ shows the "before" case -- the Django project before the app was made installable.
 
 
 Docs & Source
