@@ -1,4 +1,4 @@
-;; .emacs.d/init.el
+;; .emacs.d/init.el  -*- lexical-binding: t -*-
 
 ;; ===================================
 ;; MELPA Package Support
@@ -67,6 +67,9 @@
 
 ;; Enable autopep8
 ;; (require 'py-autopep8)
-;; (add-hook 'elpy-mode-hook 'py-autopep8-enable-on-save)
+;; (add-hook 'elpy-mode-hook 'py-autopep8-mode)
+
+;; Enable Black
+;; (add-hook 'elpy-mode-hook 'blacken-mode)
 
 ;; User-Defined init.el ends here
