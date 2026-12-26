@@ -1,0 +1,21 @@
+[project]
+name = "bandit-python"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml==6.0.3",
+    "requests==2.34.2",
+]
+
+[dependency-groups]
+dev = [
+    "bandit==1.9.4",
+    "pre-commit==4.7.0",
+    "ruff==0.17.7",
+]
+
+# Keeps the realpython/materials repository's linter off the deliberately
+# insecure starter code. In Step 1, the guide replaces everything from here
+# down with the Ruff settings that you'll use.
+[tool.ruff]
+extend-exclude = ["helpers.py"]
