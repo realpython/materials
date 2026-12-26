@@ -37,7 +37,7 @@ async def test_mcp_server_connection():
     tool_names = [tool.name for tool in tools]
     tool_descriptions = [tool.description for tool in tools]
 
-    print("\nYour server has the follow tools:")
+    print("\nYour server has the following tools:")
     for tool_name, tool_description in zip(
         tool_names, tool_descriptions, strict=False
     ):
