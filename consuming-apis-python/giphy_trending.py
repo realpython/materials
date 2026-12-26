@@ -8,7 +8,7 @@ endpoint = "https://api.giphy.com/v1/gifs/trending"
 # In the query parameters you can define:
 # 1. The number of GIFs to return using the `limit` parameter.
 # 2. The accepted rating of the GIFs returned using the `rating` parameter
-# https://developers.giphy.com/docs/optional-settings#rating
+# https://developers.giphy.com/branch/master/docs/optional-settings/#rating
 params = {"api_key": API_KEY, "limit": 3, "rating": "g"}
 
 # The response will contain a list with all the GIFs that match your query.
@@ -19,4 +19,4 @@ for gif in response["data"]:
     title = gif["title"]
     trending_date = gif["trending_datetime"]
     url = gif["url"]
-    print("%s | %s | %s" % (title, trending_date, url))
+    print(f"{title} | {trending_date}\n{url}\n")
