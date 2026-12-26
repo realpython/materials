@@ -57,9 +57,7 @@ Then start the HTTPS server. uWSGI asks for the server key's pass phrase, which 
 ```sh
 (venv) $ uwsgi \
     --master \
-    --https localhost:5683,\
-            server-public-key.pem,\
-            server-private-key.pem \
+    --https localhost:5683,server-public-key.pem,server-private-key.pem \
     --mount /=server:app
 ```
 
