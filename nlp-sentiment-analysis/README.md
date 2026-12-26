@@ -1,6 +1,6 @@
 # Use Sentiment Analysis With Python to Classify Reviews
 
-Resources and materials for Real Python's [Use Sentiment Analysis With Python to Classify Reviews](https://realpython.com/use-sentiment-analysis-python-classify-movie-reviews/) tutorial.
+Resources and materials for Real Python's [Use Sentiment Analysis With Python to Classify Reviews](https://realpython.com/sentiment-analysis-python/) tutorial.
 
 ## Installation
 
@@ -17,10 +17,12 @@ Install Python dependencies into the active virtual environment:
 (.venv) $ python -m pip install -r requirements.txt
 ```
 
-Download English model for spaCy:
+Install the English language model for spaCy:
 
 ```shell
-(.venv) $ python -m spacy download en_core_web_sm
+(.venv) $ python -m pip install \
+    https://github.com/explosion/spacy-models/releases/download/\
+en_core_web_sm-2.3.1/en_core_web_sm-2.3.1.tar.gz
 ```
 
 Download and extract the [Large Movie Review Dataset](https://ai.stanford.edu/~amaas/data/sentiment/) compiled by [Andrew Maas](http://www.andrew-maas.net/):
