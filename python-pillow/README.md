@@ -1,6 +1,38 @@
-# Image Repository For Tutorial 'Image Processing With The Python Pillow Library'
+# Image Processing With the Python Pillow Library
 
-This image repository accompanies [Image Processing With The Python Pillow Library](https://realpython.com/image-processing-with-the-python-pillow-library/). It contains images you'll need while exploring the code explained in the tutorial.
+This folder accompanies the Real Python tutorial [Image Processing With the Python Pillow Library](https://realpython.com/image-processing-with-the-python-pillow-library/). It contains the code from the tutorial and the images you'll need while exploring it.
+
+## Setup
+
+You need Python 3.12 or later. Create and activate a virtual environment, then install the dependencies:
+
+```console
+$ python -m venv venv
+$ source venv/bin/activate
+(venv) $ python -m pip install -r requirements.txt
+```
+
+## Usage
+
+Run the scripts from inside this folder so that they can find the images:
+
+```console
+(venv) $ python basic_operations.py
+```
+
+| Script | What it does |
+| --- | --- |
+| `basic_operations.py` | Opens, crops, resizes, saves, flips, and rotates an image |
+| `bands_and_modes.py` | Converts between modes, then splits and merges bands |
+| `tile.py` | Defines `tile()`, which shows several images side by side |
+| `image_filters.py` | Blurs, sharpens, smooths, and embosses an image, and finds its edges |
+| `erosion_dilation.py` | Defines `erode()` and `dilate()` and tries them on `dot_and_hole.jpg` |
+| `cat_monastery.py` | Segments the cat, pastes it into the courtyard, and adds a watermark |
+| `spot_the_difference.py` | Subtracts one image from another with NumPy |
+| `create_images.py` | Creates grayscale and color images from NumPy arrays |
+| `create_animation.py` | Saves a GIF animation to `animation.gif` |
+
+Most scripts call `.show()`, which opens each image in your default image viewer, so expect several windows.
 
 ## Image Credits
 
