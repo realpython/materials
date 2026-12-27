@@ -15,9 +15,11 @@ $ source venv/bin/activate
 2. Install `rplife` in editable mode:
 
 ```sh
-(venv) $ cd rplife
-(venv) $ pip install -e .
+(venv) $ cd source_code_final
+(venv) $ python -m pip install -e .
 ```
+
+On Windows, this command also installs [`windows-curses`](https://pypi.org/project/windows-curses/) because Python for Windows doesn't include the `curses` module. Its current release, 2.4.2, supports Python 3.6 to 3.14.
 
 ## Execution
 
