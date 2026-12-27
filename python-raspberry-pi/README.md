@@ -4,7 +4,7 @@ This folder provides the code examples for the Real Python tutorial [Build Physi
 
 ## Setup
 
-The scripts use the [gpiozero](https://gpiozero.readthedocs.io/en/stable/) library, which comes preinstalled on Raspberry Pi OS. The tutorial was tested with gpiozero 2.0.1 on Raspberry Pi OS Trixie, so on a Raspberry Pi you don't need to install anything.
+The scripts use the [gpiozero](https://gpiozero.readthedocs.io/en/stable/) library, which comes preinstalled on Raspberry Pi OS. The code was tested with gpiozero 2.0.1, which is the version that ships with Raspberry Pi OS Trixie, so on a Raspberry Pi you don't need to install anything.
 
 If you want to run the scripts in a virtual environment, then create it with `--system-site-packages` so that the preinstalled gpiozero and its pin drivers stay importable:
 
