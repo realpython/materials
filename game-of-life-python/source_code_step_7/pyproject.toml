@@ -10,10 +10,14 @@ readme = "README.md"
 authors = [{ name = "Real Python", email = "info@realpython.com" }]
 dependencies = [
     'tomli; python_version < "3.11"',
+    'windows-curses; sys_platform == "win32"',
 ]
 
 [project.scripts]
 rplife = "rplife.__main__:main"
+
+[tool.setuptools.package-data]
+rplife = ["patterns.toml"]
 
 [tool.setuptools.dynamic]
 version = {attr = "rplife.__version__"}
