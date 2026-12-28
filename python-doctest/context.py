@@ -8,7 +8,7 @@ def decrement_by(number):
     >>> local_total
     50
 
-    Changes to total don't affect the code's global scope
+    This docstring's shallow copy of total doesn't change
     >>> total
     100
     """
@@ -20,7 +20,7 @@ def decrement_by(number):
 def increment_by(number):
     """Increment the global total variable by a given number.
 
-    The initial value of total's shallow copy is 50
+    The module's global total is 50 at this point
     >>> increment_by(10)
     60
 
