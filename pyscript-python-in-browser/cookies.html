@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookies</title>
+  <link rel="stylesheet"
+    href="https://pyscript.net/releases/2022.05.1/pyscript.css" />
+  <script defer
+    src="https://pyscript.net/releases/2022.05.1/pyscript.js"></script>
+</head>
+<body>
+  <py-script>
+from datetime import timedelta
+from http.cookies import SimpleCookie
+
+cookies = SimpleCookie()
+cookies["dark_theme"] = "true"
+cookies["dark_theme"] |= {
+    "expires": int(timedelta(days=365).total_seconds()),
+    "samesite": "Lax"
+}
+
+document.cookie = cookies["dark_theme"].OutputString()
+
+for cookie in SimpleCookie(document.cookie).values():
+    print(f"🍪 {cookie.key} = {cookie.value}")
+
+cookies = SimpleCookie()
+cookies["session_id"] = "1ddb897c43fc5f1b773cc5af6cfbe4cf"
+cookies["session_id"] |= {
+    "httponly": True,
+    "secure": True,
+    "samesite": "Strict",
+    "domain": "your-domain.org",
+    "path": "/",
+    "max-age": str(int(timedelta(hours=8).total_seconds())),
+}
+
+print(cookies["session_id"])
+  </py-script>
+</body>
+</html>

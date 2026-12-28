@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login With the Fetch API</title>
+  <link rel="stylesheet"
+    href="https://pyscript.net/releases/2022.05.1/pyscript.css" />
+  <script defer
+    src="https://pyscript.net/releases/2022.05.1/pyscript.js"></script>
+</head>
+<body>
+  <py-script>
+# Run this using "asyncio"
+
+import json
+
+from pyodide.http import pyfetch
+from pyodide import JsException
+
+async def login(email, password):
+    try:
+        response = await pyfetch(
+            url="https://reqres.in/api/login",
+            method="POST",
+            headers={"Content-Type": "application/json"},
+            body=json.dumps({"email": email, "password": password})
+        )
+        if response.ok:
+            data = await response.json()
+            return data.get("token")
+    except JsException:
+        return None
+
+token = await loop.run_until_complete(
+    login("eve.holt@reqres.in", "cityslicka")
+)
+print(token)
+  </py-script>
+</body>
+</html>

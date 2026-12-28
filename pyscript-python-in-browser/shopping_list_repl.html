@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM API in PyScript</title>
+  <link rel="stylesheet"
+    href="https://pyscript.net/releases/2022.05.1/pyscript.css" />
+  <script defer
+    src="https://pyscript.net/releases/2022.05.1/pyscript.js"></script>
+  <style>
+    .crossed {
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+<body>
+  <div id="shopping-list">
+    <p>Shopping List</p>
+    <ul>
+      <li class="crossed">milk</li>
+      <li class="crossed">eggs</li>
+      <li>bread</li>
+    </ul>
+    <input id="new-item" type="text" placeholder="Add new item">
+    <button>Add</button>
+  </div>
+  <py-repl></py-repl>
+</body>
+</html>
