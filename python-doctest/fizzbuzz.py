@@ -60,8 +60,8 @@ def fizzbuzz(numbers):
     >>> fizzbuzz([15, 30, 45])
     ['fizz buzz', 'fizz buzz', 'fizz buzz']
 
-    >>> fizzbuzz([3, 6, 5, 10, 15, 30])
-    ['fizz', 'fizz', 'buzz', 'buzz', 'fizz buzz', 'fizz buzz']
+    >>> fizzbuzz([3, 6, 5, 2, 15, 30])
+    ['fizz', 'fizz', 'buzz', 2, 'fizz buzz', 'fizz buzz']
     """
     result = []
     for number in numbers:

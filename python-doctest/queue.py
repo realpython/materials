@@ -2,21 +2,22 @@ from collections import deque
 
 
 class Queue:
+    """Implement a Queue data type.
+
+    >>> Queue()
+    Queue([])
+
+    >>> numbers = Queue()
+    >>> numbers
+    Queue([])
+
+    >>> for number in range(1, 4):
+    ...     numbers.enqueue(number)
+    >>> numbers
+    Queue([1, 2, 3])
+    """
+
     def __init__(self):
-        """Implement a Queue data type.
-
-        >>> Queue()
-        Queue([])
-
-        >>> numbers = Queue()
-        >>> numbers
-        Queue([])
-
-        >>> for number in range(1, 4):
-        ...     numbers.enqueue(number)
-        >>> numbers
-        Queue([1, 2, 3])
-        """
         self._elements = deque()
 
     def enqueue(self, element):
@@ -55,5 +56,5 @@ class Queue:
         """
         return self._elements.popleft()
 
-    def __repr__(self) -> str:
+    def __repr__(self):
         return f"{type(self).__name__}({list(self._elements)})"
