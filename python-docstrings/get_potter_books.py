@@ -1,3 +1,3 @@
-from multiline_docstring import get_harry_potter_books
+from multiline_docstring import get_harry_potter_book
 
-print(get_harry_potter_books.__doc__)
+print(get_harry_potter_book.__doc__)
