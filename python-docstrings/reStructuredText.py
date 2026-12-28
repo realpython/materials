@@ -12,7 +12,8 @@ def cast_spell(wand, incantation, target=None):
     :return: A string describing the result of the spell.
     :rtype: str
 
-    :raises ValueError: If the incantation is unknown or the wand fails to work.
+    :raises ValueError: If the incantation is unknown or the wand fails
+        to work.
     """
     valid_incantations = ["Lumos", "Alohomora", "Expelliarmus"]
     if not wand:
