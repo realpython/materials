@@ -1,6 +1,6 @@
 import re
 
-shopping_mess = "Apple  :::::3:Orange  |  2|||Lemon --1-Date   :: 10"
-shopping_list = re.split(r"\s*[:|-]+\s*", shopping_mess)
+shopping_list = "Apple  :::::3:Orange  |  2|||Lemon --1 AND Date :: 10"
+pattern = r"\s*(?:[:|\-]+|AND)\s*"
 
-print(shopping_list)
+print(re.split(pattern, shopping_list))
