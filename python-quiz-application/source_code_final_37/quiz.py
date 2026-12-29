@@ -27,7 +27,7 @@ def run_quiz():
 
 
 def prepare_questions(path, num_questions):
-    topic_info = tomllib.loads(path.read_text())
+    topic_info = tomllib.loads(path.read_text(encoding="utf-8"))
     topics = {
         topic["label"]: topic["questions"] for topic in topic_info.values()
     }
@@ -68,9 +68,7 @@ def ask_question(question):
 
 def get_answers(question, alternatives, num_choices=1, hint=None):
     print(f"{question}?")
-    labeled_alternatives = dict(
-        zip(ascii_lowercase, alternatives, strict=False)
-    )
+    labeled_alternatives = dict(zip(ascii_lowercase, alternatives))
     if hint:
         labeled_alternatives["?"] = "Hint"
 
