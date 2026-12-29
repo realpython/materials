@@ -23,7 +23,7 @@ answer       = "None"
 alternatives = ["key", "True", "False"]
 
 [[questions]]
-question = "How do you iterate over both the indices and elements in an iterable"
+question = "How do you iterate over both indices and elements in an iterable"
 answer = "enumerate(iterable)"
 alternatives = [
     "enumerate(iterable, start=1)",
