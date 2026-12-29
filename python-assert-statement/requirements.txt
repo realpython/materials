@@ -1,0 +1,5 @@
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+pygments==2.21.1
+pytest==9.2.0
