@@ -23,7 +23,7 @@ answers      = ["None"]
 alternatives = ["key", "True", "False"]
 
 [[questions]]
-question = "How do you iterate over both the indices and elements in an iterable"
+question = "How do you iterate over both indices and elements in an iterable"
 answers = ["enumerate(iterable)"]
 alternatives = [
     "enumerate(iterable, start=1)",
@@ -81,9 +81,9 @@ alternatives = [
 hint = "PEPs are used to evolve Python."
 explanation = """
     Python Enhancement Proposals (PEPs) are design documents that provide
-    information to the Python community. PEPs are used to propose new features
-    for the Python language, to collect community input on an issue, and to
-    document design decisions made about the language.
+    information to the Python community. PEPs are used to propose new
+    features for the Python language, to collect community input on an
+    issue, and to document design decisions made about the language.
 """
 
 [[questions]]
@@ -100,9 +100,9 @@ hint = "They are parsed from your code and stored on the function object."
 explanation = """
     Docstrings document functions and other Python objects. A docstring is a
     string literal that occurs as the first statement in a module, function,
-    class, or method definition. Such a docstring becomes the .__doc__ special
-    attribute of that object. See PEP 257 for more information.
+    class, or method definition. Such a docstring becomes the .__doc__
+    special attribute of that object. See PEP 257 for more information.
 
-    There is no built-in @docstring decorator. Many functions naturally return
-    strings. Such a feature can therefore not be used for docstrings.
+    There is no built-in @docstring decorator. Many functions naturally
+    return strings. Such a feature can therefore not be used for docstrings.
 """
