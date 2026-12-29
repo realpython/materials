@@ -22,7 +22,7 @@ def main():
                     if _ is not None:
                         print(_)
                 case statement if valid(statement, "exec"):
-                    exec(statement)
+                    exec(statement, globals())
                 case _:
                     print("Please type a command or valid Python")
         except KeyboardInterrupt:
