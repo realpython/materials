@@ -9,4 +9,4 @@ def get_all_items(root: pathlib.Path, exclude=SKIP_DIRS):
             continue
         yield item
         if item.is_dir():
-            yield from get_all_items(item)
+            yield from get_all_items(item, exclude)

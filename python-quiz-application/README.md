@@ -2,7 +2,7 @@
 
 This repository holds the code for the Real Python [Build a Quiz Application With Python](https://realpython.com/python-quiz-application/) tutorial.
 
-The tutorial uses the [walrus operator](https://realpython.com/python-walrus-operator/), which was introduced in [Python 3.8](https://realpython.com/python38-new-features/). The [`source_code_final_37`](source_code_final/) directory shows a quiz application version that doesn't use the walrus operator and runs on [Python 3.7](https://realpython.com/python37-new-features/).
+The tutorial uses the [walrus operator](https://realpython.com/python-walrus-operator/), which was introduced in [Python 3.8](https://realpython.com/python38-new-features/). The [`source_code_final_37`](source_code_final_37/) directory shows a quiz application version that doesn't use the walrus operator and runs on [Python 3.7](https://realpython.com/python37-new-features/).
 
 ## Dependencies
 
@@ -16,8 +16,10 @@ $ source venv/bin/activate
 You can then install `tomli` with `pip`:
 
 ```console
-(venv) $ python -m pip install tomli
+(venv) $ python -m pip install tomli==2.5.0
 ```
+
+On Python 3.7, install `tomli==2.0.1` instead, as later versions of `tomli` require Python 3.8 or later.
 
 If you're running Python 3.11 or later, then `tomllib` provides TOML support in the standard library. In this case, you don't need to create a virtual environment or install any third-party dependencies.
 
