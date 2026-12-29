@@ -6,7 +6,7 @@ CANNON_STEP = 3
 LASER_LENGTH = 20
 LASER_SPEED = 10
 ALIEN_SPAWN_INTERVAL = 1.2  # Seconds
-ALIEN_SPEED = 1.5
+ALIEN_SPEED = 2
 
 window = turtle.Screen()
 window.tracer(0)
