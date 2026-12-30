@@ -1,10 +1,10 @@
-# -----------------------------
-# Using the PdfFileMerger Class
-# -----------------------------
+# -------------------------------------
+# Adding Whole PDF Files With PdfWriter
+# -------------------------------------
 
-from pypdf import PdfMerger
+from pypdf import PdfWriter
 
-pdf_merger = PdfMerger()
+pdf_writer = PdfWriter()
 
 # ---------------------------------
 # Concatenating PDFs With .append()
@@ -27,12 +27,12 @@ expense_reports = sorted(reports_dir.glob("*.pdf"))
 for path in expense_reports:
     print(path.name)
 
-pdf_merger = PdfMerger()
+pdf_writer = PdfWriter()
 
 for path in expense_reports:
-    pdf_merger.append(path)
+    pdf_writer.append(path)
 
-pdf_merger.write("expense_reports.pdf")
+pdf_writer.write("expense_reports.pdf")
 
 
 # --------------------------
@@ -41,7 +41,7 @@ pdf_merger.write("expense_reports.pdf")
 
 from pathlib import Path  # noqa
 
-from pypdf import PdfMerger  # noqa
+from pypdf import PdfWriter  # noqa
 
 report_dir = (
     Path.home()
@@ -53,9 +53,9 @@ report_dir = (
 report_path = report_dir / "report.pdf"
 toc_path = report_dir / "toc.pdf"
 
-pdf_merger = PdfMerger()
-pdf_merger.append(report_path)
+pdf_writer = PdfWriter()
+pdf_writer.append(report_path)
 
-pdf_merger.merge(1, toc_path)
+pdf_writer.merge(1, toc_path)
 
-pdf_merger.write("full_report.pdf")
+pdf_writer.write("full_report.pdf")
