@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wheels-demo"
+version = "1.0.0"
+description = "A tiny pure-Python project for practicing wheel builds"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Real Python", email = "info@realpython.com" }]
+
+[project.urls]
+Tutorial = "https://realpython.com/python-wheels/"
