@@ -21,9 +21,8 @@ def to_string(template):
     return "".join(parts)
 
 
-# Uncomment in Python 3.14+
-# price = 234.8765
-# print(to_string(t"The price is ${price:.2f}"))
-#
-# header = "Report"
-# print(to_string(t"{header:=^20}"))
+price = 234.8765
+print(to_string(t"The price is ${price:.2f}"))
+
+header = "Report"
+print(to_string(t"{header:=^20}"))
