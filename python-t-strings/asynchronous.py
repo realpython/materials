@@ -7,8 +7,7 @@ async def main():
 
 
 async def greeting_template():
-    """Uncomment in Python 3.14+"""
-    # return t"Hello, {await get_name()}!"
+    return t"Hello, {await get_name()}!"
 
 
 async def get_name():
