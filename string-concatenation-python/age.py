@@ -3,7 +3,7 @@ def age_group(age):
         result = "a Child!"
     elif 9 < age <= 18:
         result = "an Adolescent!"
-    elif 19 < age <= 65:
+    elif 18 < age <= 65:
         result = "an Adult!"
     else:
         result = "in your Golden Years!"

@@ -1,3 +1,6 @@
-mypy==1.5.1
-mypy-extensions==1.0.0
-typing_extensions==4.8.0
+ast-serialize==0.13.1
+librt==0.17.0
+mypy==2.5.0
+mypy-extensions==1.2.0
+pathspec==1.1.1
+typing_extensions==4.16.0
