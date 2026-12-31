@@ -37,10 +37,9 @@ class TypedValueMixin:
 
     def __setitem__(self, key, value):
         if not isinstance(value, self.__type):
-            if not isinstance(value, self.__type):
-                raise TypeError(
-                    f"value must be {self.__type} but was {type(value)}"
-                )
+            raise TypeError(
+                f"value must be {self.__type} but was {type(value)}"
+            )
         super().__setitem__(key, value)
 
 
