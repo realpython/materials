@@ -1,3 +1,2 @@
-django==3.2.*
-gunicorn==20.1.*
-django-csp==3.7
+django==6.1.4
+gunicorn==27.0.1

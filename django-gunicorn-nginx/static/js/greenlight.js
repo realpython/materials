@@ -1,3 +1,4 @@
+// Enlarge the #changeme element in green when hovered over
 (function () {
     "use strict";
     function enlarge() {
