@@ -1,0 +1,5 @@
+PySimpleGUI==6.5
+matplotlib==3.11.2
+numpy==2.6.0
+opencv-python==5.1.0.95
+pyinstaller==6.22.3
