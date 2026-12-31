@@ -1,5 +1,5 @@
 import textwrap
-from typing import Iterable
+from collections.abc import Iterable
 
 from tic_tac_toe.game.renderers import Renderer
 from tic_tac_toe.logic.models import GameState
@@ -10,7 +10,7 @@ class ConsoleRenderer(Renderer):
         clear_screen()
         if game_state.winner:
             print_blinking(game_state.grid.cells, game_state.winning_cells)
-            print(f"{game_state.winner} wins \N{PARTY POPPER}")
+            print(f"{game_state.winner.value} wins \N{PARTY POPPER}")
         else:
             print_solid(game_state.grid.cells)
             if game_state.tie:

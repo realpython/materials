@@ -4,9 +4,7 @@ def typed_dict(key_type=object, value_type=object):
 
         def __setitem__(self, key, value):
             if not isinstance(key, key_type):
-                raise TypeError(
-                    f"value must be {key_type} but was {type(key)}"
-                )
+                raise TypeError(f"key must be {key_type} but was {type(key)}")
 
             if not isinstance(value, value_type):
                 raise TypeError(
