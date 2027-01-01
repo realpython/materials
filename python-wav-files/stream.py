@@ -21,10 +21,10 @@ class RadioStream:
 
 def get_metadata(container):
     (audio_stream,) = container.streams.audio
-    num_channels = audio_stream.channels
-    bytes_per_sample = audio_stream.format.bytes // num_channels
+    num_channels = audio_stream.cctx.channels
+    bytes_per_sample = audio_stream.cctx.format.bytes // num_channels
     return WAVMetadata(
         encoding=PCMEncoding(bytes_per_sample),
-        frames_per_second=audio_stream.rate,
+        frames_per_second=audio_stream.cctx.rate,
         num_channels=num_channels,
     )
