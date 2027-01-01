@@ -1,6 +1,6 @@
 # Prompts
 
-This file includes the prompts mentioned and used in the associated Real Python tutorial called [ChatGPT: Your Personal Python Coding Mentor](https://realpython.com/chatgpt-coding-mentor-python/).
+This file includes the prompts mentioned and used in the associated Real Python tutorial called [Use ChatGPT to Learn Python Programming](https://realpython.com/chatgpt-coding-mentor-python/).
 
 ## Beware of Incorrect and Irrelevant Information
 
@@ -16,7 +16,7 @@ You are an expert Python developer with years of experience writing Python code 
 ```
 I'd want to have a concise cheat sheet reference of Python's syntax that I can print out on a single page of paper.
 
-Please, generate a Markdown formatted table with Python's most important syntax. The table should list variables, conditionals, loops, functions, classes, imports, exception handling, Boolean operators, math operators, comparison operators, and comprehensions.
+Please generate a Markdown formatted table with Python's most important syntax. The table should list variables, conditionals, loops, functions, classes, imports, exception handling, Boolean operators, math operators, comparison operators, and comprehensions.
 
 It should include the syntax elements, a short explanation of it, and a concise example code snippet that explains it.
 
@@ -25,7 +25,7 @@ For example, here's how the list could begin:
     ```markdown
     | Syntax | Example | Description |
     | --- | --- | --- |
-    | Comments | `# Comment` | Notes or explanations in the code and are not executed by the interpreter |
+    | Comments | `# Comment` | Notes or explanations in the code that are not executed by the interpreter |
     ```
 
 Please continue this list and make sure to show the most important syntax elements. You can mix HTML into the Markdown to improve the presentation.
@@ -43,11 +43,11 @@ TypeError: can only concatenate str (not "int") to str
 ```
 
 ```
->>> 3 plus 4
-  File "<stdin>", line 1
-    3 plus 4
-      ^^^^
-SyntaxError: invalid syntax
+>>> 3 : 4
+  File "<input>", line 1
+    3 : 4
+    ^
+SyntaxError: illegal target for annotation
 ```
 
 ```
@@ -70,7 +70,7 @@ def fizzbuzz(number):
         return number
 ```
 
-## Pair-Program With ChatGPT and Write Better Code
+## Pair Program With ChatGPT and Write Better Code
 
 ```
 import random
@@ -85,7 +85,7 @@ while i != num:
     elif i > num:
         print("Too high")
     else:
-        print("Correct!)
+        print("Correct!")
 
 How can I improve this code?
 ```
@@ -103,7 +103,7 @@ while i != num:
     elif i > num:
         print("Too high")
     else:
-        print("Correct!)
+        print("Correct!")
 
 How can I improve variable naming in this code example?
 ```
@@ -130,7 +130,7 @@ def fizzbuzz(number):
 What are alternative implementations of this problem?
 ```
 
-## Get Answers to Your Programming Question
+## Get Answers to Your Programming Questions
 
 1. What's the difference between a list and a tuple in Python?
 2. What's the difference between mutable vs immutable types?
