@@ -1,0 +1,4 @@
+SpeechRecognition==3.18.0
+PyAudio==0.2.14
+faster-whisper==1.2.1
+soundfile==0.14.0
