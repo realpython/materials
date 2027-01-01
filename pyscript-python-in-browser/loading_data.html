@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading Data</title>
+  <link rel="stylesheet"
+    href="https://pyscript.net/releases/2022.05.1/pyscript.css" />
+  <script defer
+    src="https://pyscript.net/releases/2022.05.1/pyscript.js"></script>
+</head>
+<body>
+  <py-env>
+    - paths:
+        - data/people.csv
+        - data/people.sql
+  </py-env>
+  <py-script>
+with open("people.csv") as file:
+    print(file.read())
+  </py-script>
+  <py-script>
+import sqlite3
+
+with sqlite3.connect("people.sql") as connection:
+    cursor = connection.cursor()
+    cursor.execute("SELECT * FROM people")
+    for row in cursor.fetchall():
+        print(row)
+  </py-script>
+</body>
+</html>

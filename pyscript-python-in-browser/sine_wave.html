@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sine Wave</title>
+  <link rel="stylesheet"
+    href="https://pyscript.net/releases/2022.05.1/pyscript.css" />
+  <script defer
+    src="https://pyscript.net/releases/2022.05.1/pyscript.js"></script>
+</head>
+<body>
+  <py-env>
+    - matplotlib
+    - numpy
+  </py-env>
+  <py-script>
+import matplotlib.pyplot as plt
+import numpy as np
+
+time = np.linspace(0, 2 * np.pi, 100)
+plt.plot(time, np.sin(time))
+plt
+  </py-script>
+</body>
+</html>

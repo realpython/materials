@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download an Image</title>
+  <link rel="stylesheet"
+    href="https://pyscript.net/releases/2022.05.1/pyscript.css" />
+  <script defer
+    src="https://pyscript.net/releases/2022.05.1/pyscript.js"></script>
+</head>
+<body>
+  <img alt="A random cat">
+  <py-script>
+# Run this using "asyncio"
+
+from pathlib import Path
+
+from pyodide.http import pyfetch
+from pyodide import JsException
+
+async def download(url, filename=None):
+    filename = filename or Path(url).name
+    try:
+        response = await pyfetch(url)
+        if response.ok:
+            with open(filename, mode="wb") as file:
+                file.write(await response.bytes())
+    except JsException:
+        return None
+    else:
+        return filename
+
+filename = await loop.run_until_complete(
+    download("https://cataas.com/cat", "cats.jpg")
+)
+
+import base64
+
+data = base64.b64encode(open(filename, "rb").read()).decode("utf-8")
+src = f"data:image/jpeg;charset=utf-8;base64,{data}"
+document.querySelector("img").setAttribute("src", src)
+  </py-script>
+</body>
+</html>

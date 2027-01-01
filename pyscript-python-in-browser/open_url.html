@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fetch Data Synchronously</title>
+  <link rel="stylesheet"
+    href="https://pyscript.net/releases/2022.05.1/pyscript.css" />
+  <script defer
+    src="https://pyscript.net/releases/2022.05.1/pyscript.js"></script>
+</head>
+<body>
+  <py-script>
+from pyodide.http import open_url
+
+peps_url = "https://raw.githubusercontent.com/python/peps/main/peps"
+pep8_url = f"{peps_url}/pep-0008.rst"
+pep8_text = open_url(pep8_url).getvalue()
+
+import json
+user = json.load(open_url("https://jsonplaceholder.typicode.com/users/2"))
+
+svg = open_url("https://www.w3.org/Icons/SVG/svg-logo-v.svg")
+print(svg.getvalue())
+  </py-script>
+</body>
+</html>

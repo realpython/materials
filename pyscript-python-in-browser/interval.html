@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changing Background</title>
+  <link rel="stylesheet"
+    href="https://pyscript.net/releases/2022.05.1/pyscript.css" />
+  <script defer
+    src="https://pyscript.net/releases/2022.05.1/pyscript.js"></script>
+</head>
+<body>
+  <py-script>
+from random import randint
+
+from js import alert, setInterval, setTimeout, clearInterval
+from pyodide import create_once_callable, create_proxy
+
+def callback():
+    r, g, b = randint(0, 255), randint(0, 255), randint(0, 255)
+    document.body.style.backgroundColor = f"rgb({r}, {b}, {b})"
+
+interval_id = setInterval(create_proxy(callback), 1000)
+
+_ = setTimeout(
+    create_once_callable(
+        lambda: clearInterval(interval_id)
+    ),
+    10_000
+)
+  </py-script>
+</body>
+</html>
