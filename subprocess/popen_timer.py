@@ -11,7 +11,8 @@ with subprocess.Popen(
 
     def poll_and_read():
         print(f"Output from poll: {process.poll()}")
-        print(f"Output from stdout: {process.stdout.read1().decode('utf-8')}")
+        output = process.stdout.read1().decode("utf-8")
+        print(f"Output from stdout: {output}")
 
     poll_and_read()
     sleep(3)
