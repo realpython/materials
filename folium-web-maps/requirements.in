@@ -1,2 +1,2 @@
-folium
-pandas
+folium==1.0.0
+pandas==3.1.2

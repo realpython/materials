@@ -7,7 +7,11 @@ political_countries_url = (
     "http://geojson.xyz/naturalearth-3.3.0/ne_50m_admin_0_countries.geojson"
 )
 
-m = folium.Map(location=(30, 10), zoom_start=3, tiles="cartodb positron")
+m = folium.Map(
+    location=(30, 10),
+    zoom_start=3,
+    tiles="esri worldgraycanvas",
+)
 folium.Choropleth(
     geo_data=political_countries_url,
     data=eco_footprints,
