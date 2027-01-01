@@ -1,2 +1,4 @@
-pandas==1.1.2
-spacy==2.3.2
+numpy==1.26.4
+pandas==2.3.3
+setuptools==80.10.2
+spacy==2.3.9
