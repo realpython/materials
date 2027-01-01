@@ -8,7 +8,7 @@ from waveio.metadata import WAVMetadata
 
 def reshape(shape):
     if shape not in ("rows", "columns"):
-        raise ValueError("Shape must be either 'rows' or 'columns'")
+        raise ValueError("shape must be either 'rows' or 'columns'")
 
     def decorator(method):
         if inspect.isgeneratorfunction(method):
