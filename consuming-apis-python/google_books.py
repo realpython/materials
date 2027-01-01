@@ -19,8 +19,8 @@ for book in response["items"]:
 
     # You can fetch these and other attributes from the book using
     # the specific volume
-    title = volume["title"]
-    published = volume["publishedDate"]
-    description = volume["description"]
+    title = volume.get("title", "")
+    published = volume.get("publishedDate", "")
+    description = volume.get("description", "")
 
-    print("%s (%s) | %s" % (title, published, description))
+    print(f"{title} ({published})\n{description}\n")
