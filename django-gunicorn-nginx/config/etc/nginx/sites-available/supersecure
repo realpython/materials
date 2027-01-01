@@ -1,12 +1,18 @@
-server_tokens             off;
+# File: /etc/nginx/sites-available/supersecure
+# This file inherits from the http directive of /etc/nginx/nginx.conf
+# Note: set "server_tokens off;" in /etc/nginx/nginx.conf
+
+# Use site-specific access and error logs
 access_log                /var/log/nginx/supersecure.access.log;
 error_log                 /var/log/nginx/supersecure.error.log;
 
+# Return 444 status code & close connection if no Host header present
 server {
   listen                  80 default_server;
   return                  444;
 }
 
+# Redirect HTTP to HTTPS
 server {
   server_name             .supersecure.codes;
   listen                  80;
@@ -15,6 +21,7 @@ server {
 
 server {
 
+  # Pass on requests to Gunicorn listening at http://localhost:8000
   location / {
     proxy_pass            http://localhost:8000;
     proxy_set_header      Host $host;
@@ -23,6 +30,7 @@ server {
     proxy_redirect        off;
   }
 
+  # Serve static files directly
   location /static {
     autoindex             on;
     alias                 /var/www/supersecure.codes/static/;
