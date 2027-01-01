@@ -2,7 +2,7 @@
 
 This set of examples is intended to accompany the [Real Python](https://realpython.com/) tutorial [Brython: Python in Your Browser](https://realpython.com/brython-python-in-browser).
 
-Most of the examples are found in the article and others are extras that did not fit in the scope of the article.
+Most of the examples are found in the article and others are extras that did not fit in the scope of the article. The examples load Brython 3.15.1 and were tested with Python 3.15.
 
 ## async
 
@@ -66,19 +66,21 @@ Examples demonstrating how to access the DOM API starting from an app that takes
 
 ### hello_js
 
-* Example of a JavaScript Google Chrome extension
+* Example of a JavaScript Google Chrome extension (Manifest V3)
 * In the tutorial: https://realpython.com/brython-python-in-browser/#hello-world-extension-in-js
 
 ### hello_py
 
 * Same example as hello_js using Brython
+* Manifest V3 doesn't allow `eval()` on regular extension pages, so `popup.html` embeds the sandboxed page `sandbox.html`, which loads Brython and `popup.py`
+* `brython.min.js` is Brython 3.15.1, downloaded from the CDN
 * In the tutorial: https://realpython.com/brython-python-in-browser/#hello-world-extension-in-python
 
 ## console
 
 * Brython console as an iframe embedded in an HTML file. Does not require to run a local web server. Opening `index.html` with a browser is sufficient to test it.
 * This is an extra not described in the tutorial.
-* Check out https://brython.info/console.html to see it online.
+* Check out https://brython.info/tests/console.html to see it online.
 
 ## github_install
 
@@ -100,20 +102,20 @@ Examples demonstrating how to access the DOM API starting from an app that takes
 
 ## import_js
 
-* Expands on the `import` example by allowing the creation of `brython_module.js` generated with `brython-cli --modules`.
-* This requires a Python virtual environment with Brython installed (`python -m pip install brython==3.9.1`) to have `brython-cli` available in the PATH. The generated files are available in the sub-directory `dist_example`.
+* Expands on the `import` example by allowing the creation of `brython_modules.js` generated with `brython-cli make_modules`.
+* This requires a Python virtual environment with Brython installed (`python -m pip install brython==3.15.1`) to have `brython-cli` available in the PATH. The generated files are available in the sub-directory `dist_example`.
 * You can open `dist_example/index.html` with a browser, without the need for a webserver to run locally, because the dependencies are only JS files (`brython.js` and `brython_modules.js`).
 * You can read more about this approach in the tutorial at https://realpython.com/brython-python-in-browser/#reduce-import-size
 
 ## npm_install
 
-* Example of a Brython project installed with npm. See the corresponding tutorial section for more details.
-* Tutorial section: https://realpython.com/brython-python-in-browser/#npm-install
+* Example of a Brython project installed with npm (`npm install brython@3.15.1`). See the corresponding tutorial section for more details.
+* Tutorial section: https://realpython.com/brython-python-in-browser/#npm-installation
 
 ## pip_install
 
-* Example of a Brython project installed with `pip`.
-* Tutorial section: https://realpython.com/brython-python-in-browser/#pypi-install
+* Example of a Brython project installed with `pip` (`python -m pip install brython==3.15.1`) and created with `brython-cli install`.
+* Tutorial section: https://realpython.com/brython-python-in-browser/#pypi-installation
 
 ## sha256
 
@@ -128,11 +130,11 @@ Examples demonstrating how to access the DOM API starting from an app that takes
 ## wasm
 
 * An example demonstrating the generation of a WASM file, the loading of the file, and usage of the function from Brython. The source code of the WASM file is Rust.
-* This requires you to have the Rust compiler installed on a local machine. Check the details in the Brython tutorial. A local web server is needed as it requires loading the wasm file.
+* This requires you to have the Rust compiler installed on a local machine (the crate uses the Rust 2024 edition). Check the details in the Brython tutorial. A local web server is needed as it requires loading the wasm file.
 * The web server can be started in the directory `wasm/op/web`. The debug wasm file is included. This is only for demonstration. The `add` function does not handle negative and big integers.
 * Documented in the tutorial at https://realpython.com/brython-python-in-browser/#webassembly
 
 ## zero_install
 
 * An example demonstrating a minimum Brython project. The Brython engine is fetched from a CDN, and the Python code is embedded on the page. No need for a local web server, no need for a local Python environment either, just a browser with JavaScript enabled :-)
-* In the tutorial at https://realpython.com/brython-python-in-browser/#cdn-server-install
+* In the tutorial at https://realpython.com/brython-python-in-browser/#cdn-installation
