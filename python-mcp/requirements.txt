@@ -1,37 +1,57 @@
-annotated-types==0.7.0
-anyio==4.10.0
-attrs==25.3.0
-certifi==2025.8.3
-click==8.2.1
-h11==0.16.0
-httpcore==1.0.9
-httpx==0.28.1
-httpx-sse==0.4.1
-idna==3.10
-iniconfig==2.1.0
-jsonschema==4.25.1
+annotated-doc==0.0.6 ; python_full_version < '3.11'
+annotated-doc==0.0.7 ; python_full_version >= '3.11'
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+backports-asyncio-runner==1.2.0 ; python_full_version < '3.11'
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+click==8.5.1 ; sys_platform != 'emscripten'
+colorama==0.4.6 ; sys_platform == 'win32'
+cryptography==51.0.1
+exceptiongroup==1.3.2 ; python_full_version < '3.11'
+h11==0.16.0 ; sys_platform != 'emscripten'
+httpcore2==2.14.0 ; python_full_version < '3.11' and sys_platform != 'emscripten'
+httpcore2==2.18.1 ; python_full_version >= '3.11' and sys_platform != 'emscripten'
+httpx2==2.14.0 ; python_full_version < '3.11'
+httpx2==2.18.1 ; python_full_version >= '3.11'
+httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscripten'
+idna==3.22
+iniconfig==2.3.1
+jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-markdown-it-py==4.0.0
-mcp==1.14.0
+markdown-it-py==4.4.0
+mcp==2.3.0
+mcp-types==2.3.0
 mdurl==0.1.2
-packaging==25.0
-pluggy==1.6.0
-pydantic==2.11.9
-pydantic-settings==2.10.1
-pydantic_core==2.33.2
-Pygments==2.19.2
-pytest==8.4.2
-pytest-asyncio==1.2.0
-python-dotenv==1.1.1
-python-multipart==0.0.20
-referencing==0.36.2
-rich==14.1.0
-rpds-py==0.27.1
+opentelemetry-api==1.46.2
+packaging==26.4
+pluggy==1.7.0
+pycparser==3.11 ; python_full_version < '3.11' and implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+pycparser==3.12 ; python_full_version >= '3.11' and implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+pydantic==2.14.4
+pydantic-core==2.50.5
+pygments==2.21.0
+pyjwt==2.15.1
+pytest==9.2.0
+pytest-asyncio==1.5.0
+python-dotenv==1.2.4
+python-multipart==0.0.32 ; python_full_version < '3.11'
+python-multipart==0.0.36 ; python_full_version >= '3.11'
+pywin32==312 ; sys_platform == 'win32'
+referencing==0.37.0
+rich==15.0.0
+rpds-py==0.30.0 ; python_full_version < '3.11'
+rpds-py==2026.9.1 ; python_full_version >= '3.11'
 shellingham==1.5.4
-sniffio==1.3.1
-sse-starlette==3.0.2
-starlette==0.48.0
-typer==0.17.4
-typing-inspection==0.4.1
-typing_extensions==4.15.0
-uvicorn==0.35.0
+sse-starlette==3.5.1 ; python_full_version < '3.11'
+sse-starlette==4.0.1 ; python_full_version >= '3.11'
+starlette==1.7.0 ; python_full_version < '3.11'
+starlette==1.10.0 ; python_full_version >= '3.11'
+tomli==2.5.0 ; python_full_version < '3.11'
+truststore==0.10.5 ; sys_platform != 'emscripten'
+typer==0.29.1 ; python_full_version < '3.11'
+typer==0.29.4 ; python_full_version >= '3.11'
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+uvicorn==0.54.0 ; python_full_version < '3.11' and sys_platform != 'emscripten'
+uvicorn==0.58.0 ; python_full_version >= '3.11' and sys_platform != 'emscripten'
