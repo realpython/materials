@@ -3,4 +3,4 @@
 dataset[["first_name", "last_name"]] = dataset["full_name"].str.split(
     n=1, expand=True
 )
-dataset.drop(columns=["full_name"], inplace=True)
+dataset = dataset.drop(columns=["full_name"])

@@ -7,7 +7,7 @@
 # Paste or type your script code here:
 import matplotlib.pyplot as plt
 
-plt.style.use("seaborn")
+plt.style.use("seaborn-v0_8")
 
 series = dataset[dataset["color"] != ""]["color"].value_counts()
 series.plot(kind="bar", color=series.index, edgecolor="black")
