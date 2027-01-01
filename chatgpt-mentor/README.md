@@ -1,6 +1,6 @@
-# ChatGPT: Your Personal Python Coding Mentor
+# Use ChatGPT to Learn Python Programming
 
-This repository holds the code used in the Real Python [ChatGPT: Your Personal Python Coding Mentor](https://realpython.com/chatgpt-coding-mentor-python/) tutorial, along with a few additional files.
+This repository holds the code used in the Real Python [Use ChatGPT to Learn Python Programming](https://realpython.com/chatgpt-coding-mentor-python/) tutorial, along with a few additional files.
 
 ## Run the Scripts
 
