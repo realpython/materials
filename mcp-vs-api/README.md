@@ -11,15 +11,15 @@ This folder contains the sample code for the Real Python tutorial [MCP vs API Ca
 
 ## Setup
 
-Create a virtual environment and install the dependencies:
+You need Python 3.11 or later. Create a virtual environment and install the dependencies:
 
 ```console
 $ python -m venv .venv
 $ source .venv/bin/activate
-(.venv) $ python -m pip install anthropic==1.4.0 mcp==2.1.1
+(.venv) $ python -m pip install anthropic==2.25.0 mcp==2.4.1
 ```
 
-The examples use the Anthropic client, which requires an API key. Create a key in the [Anthropic Console](https://console.anthropic.com/), scope it to a single workspace, and export it:
+The examples use the Anthropic client, which requires an API key. Create a key in the [Claude Platform](https://platform.claude.com/keys/api-keys), scope it to a single workspace, and export it:
 
 ```console
 (.venv) $ export ANTHROPIC_API_KEY="your-api-key-here"

@@ -21,4 +21,5 @@ def outer_func():
     inner_func()
 
 
-outer_func()
+if __name__ == "__main__":
+    outer_func()

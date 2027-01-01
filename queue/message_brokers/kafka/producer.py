@@ -1,6 +1,6 @@
 # producer.py
 
-from kafka3 import KafkaProducer
+from kafka import KafkaProducer
 
 producer = KafkaProducer(bootstrap_servers="localhost:9092")
 while True:

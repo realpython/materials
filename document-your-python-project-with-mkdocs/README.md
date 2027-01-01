@@ -24,7 +24,7 @@ $ source venv/bin/activate
 ```powershell
 PS> cd source_code_final
 PS> python -m venv venv
-PS> venv\bin\Activate.ps1
+PS> venv\Scripts\activate
 (venv) PS> python -m pip install -r requirements.txt
 ```
 

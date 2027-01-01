@@ -21,7 +21,7 @@ class UserSummary(BaseModel):
 
 
 agent = Agent(
-    "google:gemini-2.5-flash",
+    "google:gemini-3.5-flash-lite",
     output_type=UserSummary,
     deps_type=UserDatabase,
     instructions=(

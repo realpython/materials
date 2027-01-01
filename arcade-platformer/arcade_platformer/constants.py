@@ -7,12 +7,12 @@ SCREEN_WIDTH = 1000
 SCREEN_HEIGHT = 650
 SCREEN_TITLE = "Arcade Platformer"
 
-# Viewport margins
-# How close do we have to be to scroll the viewport?
-LEFT_VIEWPORT_MARGIN = 50
-RIGHT_VIEWPORT_MARGIN = 300
-TOP_VIEWPORT_MARGIN = 150
-BOTTOM_VIEWPORT_MARGIN = 150
+# Camera margins
+# How close do we have to be to scroll the camera?
+LEFT_CAMERA_MARGIN = 50
+RIGHT_CAMERA_MARGIN = 300
+TOP_CAMERA_MARGIN = 150
+BOTTOM_CAMERA_MARGIN = 150
 
 # Scaling Constants
 MAP_SCALING = 1.0
@@ -28,5 +28,5 @@ PLAYER_START_Y = 300
 
 PLAYER_LIVES = 3
 
-# Joystick control
+# Controller input
 DEAD_ZONE = 0.1

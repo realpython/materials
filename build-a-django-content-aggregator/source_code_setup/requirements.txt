@@ -1,4 +1,4 @@
-Django==3.2.6
-django-apscheduler==0.6.0
-feedparser==6.0.8
-python-dateutil==2.8.2
+Django==6.1.4
+django-apscheduler==0.7.0
+feedparser==6.0.14
+python-dateutil==4.0.0

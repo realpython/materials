@@ -1,13 +1,14 @@
 """
 Arcade Platformer
 
-Demonstrating the capbilities of arcade in a platformer game
+Demonstrating the capabilities of arcade in a platformer game
 Supporting the Arcade Platformer article on https://realpython.com
 
-All game artwork from www.kenney.nl
+All game artwork from kenney.nl
 Game sounds and tile maps by author
 """
 
+import math
 import pathlib
 
 import arcade
@@ -18,7 +19,7 @@ SCREEN_WIDTH = 1000
 SCREEN_HEIGHT = 650
 SCREEN_TITLE = "Arcade Platformer"
 
-# Scaling Constants
+# Scaling constants
 MAP_SCALING = 1.0
 
 # Player constants
@@ -28,15 +29,70 @@ PLAYER_START_Y = 256
 PLAYER_MOVE_SPEED = 10
 PLAYER_JUMP_SPEED = 20
 
-# Viewport margins
-# How close do we have to be to scroll the viewport?
-LEFT_VIEWPORT_MARGIN = 50
-RIGHT_VIEWPORT_MARGIN = 300
-TOP_VIEWPORT_MARGIN = 150
-BOTTOM_VIEWPORT_MARGIN = 150
+# Camera margins
+# How close do we have to be to scroll the camera?
+LEFT_CAMERA_MARGIN = 50
+RIGHT_CAMERA_MARGIN = 300
+TOP_CAMERA_MARGIN = 150
+BOTTOM_CAMERA_MARGIN = 150
 
 # Assets path
 ASSETS_PATH = pathlib.Path(__file__).resolve().parent.parent / "assets"
+
+
+class WalkingSprite(arcade.Sprite):
+    """A sprite that animates as it walks and climbs"""
+
+    def __init__(self, center_x: float = 0, center_y: float = 0) -> None:
+        super().__init__(center_x=center_x, center_y=center_y)
+
+        # Which way is the sprite facing?
+        self.state = arcade.FACE_RIGHT
+
+        # The textures for each activity
+        self.stand_right_texture = None
+        self.stand_left_texture = None
+        self.walk_right_textures = []
+        self.walk_left_textures = []
+        self.climb_textures = []
+
+        # Track the animation
+        self.cur_texture_index = 0
+        self.texture_change_distance = 20
+        self.last_texture_change_position = (center_x, center_y)
+
+    def update_animation(self, delta_time: float = 1 / 60) -> None:
+        """Picks the next texture based on how the sprite is moving"""
+
+        # Figure out which way the sprite is facing
+        if self.change_x > 0:
+            self.state = arcade.FACE_RIGHT
+        elif self.change_x < 0:
+            self.state = arcade.FACE_LEFT
+
+        # A sprite that isn't moving just stands there
+        if self.change_x == 0 and self.change_y == 0:
+            if self.state == arcade.FACE_RIGHT:
+                self.texture = self.stand_right_texture
+            else:
+                self.texture = self.stand_left_texture
+            return
+
+        # Pick the texture list for the current activity
+        if self.change_x == 0 and self.climb_textures:
+            textures = self.climb_textures
+        elif self.state == arcade.FACE_RIGHT:
+            textures = self.walk_right_textures
+        else:
+            textures = self.walk_left_textures
+
+        # Only switch textures after the sprite has moved far enough
+        distance = math.dist(self.position, self.last_texture_change_position)
+        if distance >= self.texture_change_distance:
+            self.last_texture_change_position = self.position
+            self.cur_texture_index += 1
+
+        self.texture = textures[self.cur_texture_index % len(textures)]
 
 
 class Platformer(arcade.Window):
@@ -65,14 +121,17 @@ class Platformer(arcade.Window):
 
         # Load up our sounds here
         self.coin_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "coin.wav")
+            ASSETS_PATH / "sounds" / "coin.wav"
         )
         self.jump_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "jump.wav")
+            ASSETS_PATH / "sounds" / "jump.wav"
         )
         self.victory_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "victory.wav")
+            ASSETS_PATH / "sounds" / "victory.wav"
         )
+
+        # A camera that scrolls around the game world
+        self.camera = arcade.Camera2D()
 
     def setup(self) -> None:
         """Sets up the game for the current level"""
@@ -89,38 +148,30 @@ class Platformer(arcade.Window):
         ladders_layer = "ladders"
 
         # Load the current map
-        game_map = arcade.tilemap.read_tmx(str(map_path))
+        game_map = arcade.load_tilemap(map_path, scaling=MAP_SCALING)
 
         # Load the layers
-        self.background = arcade.tilemap.process_layer(
-            game_map, layer_name=background_layer, scaling=MAP_SCALING
-        )
-        self.goals = arcade.tilemap.process_layer(
-            game_map, layer_name=goal_layer, scaling=MAP_SCALING
-        )
-        self.walls = arcade.tilemap.process_layer(
-            game_map, layer_name=wall_layer, scaling=MAP_SCALING
-        )
-        self.ladders = arcade.tilemap.process_layer(
-            game_map, layer_name=ladders_layer, scaling=MAP_SCALING
-        )
-        self.coins = arcade.tilemap.process_layer(
-            game_map, layer_name=coin_layer, scaling=MAP_SCALING
+        self.background = game_map.sprite_lists[background_layer]
+        self.goals = game_map.sprite_lists[goal_layer]
+        self.walls = game_map.sprite_lists[wall_layer]
+        self.coins = game_map.sprite_lists[coin_layer]
+
+        # Not every level has ladders, so use an empty list if there are none
+        self.ladders = game_map.sprite_lists.get(
+            ladders_layer, arcade.SpriteList()
         )
 
         # Set the background color
         background_color = arcade.color.FRESH_AIR
         if game_map.background_color:
             background_color = game_map.background_color
-        arcade.set_background_color(background_color)
+        self.background_color = background_color
 
-        # Find the edge of the map to control viewport scrolling
-        self.map_width = (
-            game_map.map_size.width - 1
-        ) * game_map.tile_size.width
+        # Find the edge of the map to control camera scrolling
+        self.map_width = game_map.width * game_map.tile_width
 
-        # Create the player sprite, if they're not already setup
-        if not self.player:
+        # Create the player sprite if they're not already set up
+        if self.player is None:
             self.player = self.create_player_sprite()
 
         # Move the player sprite back to the beginning
@@ -129,28 +180,28 @@ class Platformer(arcade.Window):
         self.player.change_x = 0
         self.player.change_y = 0
 
-        # Reset the viewport
+        # Reset the camera
         self.view_left = 0
         self.view_bottom = 0
 
         # Load the physics engine for this map
         self.physics_engine = arcade.PhysicsEnginePlatformer(
             player_sprite=self.player,
-            platforms=self.walls,
+            walls=self.walls,
             gravity_constant=GRAVITY,
             ladders=self.ladders,
         )
 
-    def create_player_sprite(self) -> arcade.AnimatedWalkingSprite:
+    def create_player_sprite(self) -> WalkingSprite:
         """Creates the animated player sprite
 
         Returns:
-            The properly setup player sprite
+            The properly set up player sprite
         """
         # Where are the player images stored?
         texture_path = ASSETS_PATH / "images" / "player"
 
-        # Setup the appropriate textures
+        # Set up the appropriate textures
         walking_paths = [
             texture_path / f"alienGreen_walk{x}.png" for x in (1, 2)
         ]
@@ -164,41 +215,28 @@ class Platformer(arcade.Window):
             arcade.load_texture(texture) for texture in walking_paths
         ]
         walking_left_textures = [
-            arcade.load_texture(texture, mirrored=True)
-            for texture in walking_paths
+            texture.flip_left_right() for texture in walking_right_textures
         ]
-
-        walking_up_textures = [
+        climbing_textures = [
             arcade.load_texture(texture) for texture in climbing_paths
         ]
-        walking_down_textures = [
-            arcade.load_texture(texture) for texture in climbing_paths
-        ]
-
-        standing_right_textures = [arcade.load_texture(standing_path)]
-
-        standing_left_textures = [
-            arcade.load_texture(standing_path, mirrored=True)
-        ]
+        standing_right_texture = arcade.load_texture(standing_path)
+        standing_left_texture = standing_right_texture.flip_left_right()
 
         # Create the sprite
-        player = arcade.AnimatedWalkingSprite()
+        player = WalkingSprite(
+            center_x=PLAYER_START_X, center_y=PLAYER_START_Y
+        )
 
         # Add the proper textures
-        player.stand_left_textures = standing_left_textures
-        player.stand_right_textures = standing_right_textures
-        player.walk_left_textures = walking_left_textures
+        player.stand_right_texture = standing_right_texture
+        player.stand_left_texture = standing_left_texture
         player.walk_right_textures = walking_right_textures
-        player.walk_up_textures = walking_up_textures
-        player.walk_down_textures = walking_down_textures
-
-        # Set the player defaults
-        player.center_x = PLAYER_START_X
-        player.center_y = PLAYER_START_Y
-        player.state = arcade.FACE_RIGHT
+        player.walk_left_textures = walking_left_textures
+        player.climb_textures = climbing_textures
 
         # Set the initial texture
-        player.texture = player.stand_right_textures[0]
+        player.texture = standing_right_texture
 
         return player
 
@@ -208,7 +246,7 @@ class Platformer(arcade.Window):
         modifiers -- Which modifiers were down at the time
         """
 
-        # Check for player left/right movement
+        # Check for player left or right movement
         if key in [arcade.key.LEFT, arcade.key.J]:
             self.player.change_x = -PLAYER_MOVE_SPEED
         elif key in [arcade.key.RIGHT, arcade.key.L]:
@@ -222,7 +260,7 @@ class Platformer(arcade.Window):
             if self.physics_engine.is_on_ladder():
                 self.player.change_y = -PLAYER_MOVE_SPEED
 
-        # Check if we can jump
+        # Check if player can jump
         elif key == arcade.key.SPACE:
             if self.physics_engine.can_jump():
                 self.player.change_y = PLAYER_JUMP_SPEED
@@ -235,7 +273,7 @@ class Platformer(arcade.Window):
         modifiers -- Which modifiers were down at the time
         """
 
-        # Check for player left/right movement
+        # Check for player left or right movement
         if key in [
             arcade.key.LEFT,
             arcade.key.J,
@@ -253,6 +291,48 @@ class Platformer(arcade.Window):
         ]:
             if self.physics_engine.is_on_ladder():
                 self.player.change_y = 0
+
+    def scroll_camera(self) -> None:
+        """Scrolls the camera when the player gets close to the edges"""
+        # Scroll left
+        # Find the current left boundary
+        left_boundary = self.view_left + LEFT_CAMERA_MARGIN
+
+        # Are we to the left of this boundary? Then we should scroll left.
+        if self.player.left < left_boundary:
+            self.view_left -= left_boundary - self.player.left
+            # But don't scroll past the left edge of the map
+            if self.view_left < 0:
+                self.view_left = 0
+
+        # Scroll right
+        # Find the current right boundary
+        right_boundary = self.view_left + SCREEN_WIDTH - RIGHT_CAMERA_MARGIN
+
+        # Are we to the right of this boundary? Then we should scroll right.
+        if self.player.right > right_boundary:
+            self.view_left += self.player.right - right_boundary
+            # Don't scroll past the right edge of the map
+            if self.view_left > self.map_width - SCREEN_WIDTH:
+                self.view_left = self.map_width - SCREEN_WIDTH
+
+        # Scroll up
+        top_boundary = self.view_bottom + SCREEN_HEIGHT - TOP_CAMERA_MARGIN
+        if self.player.top > top_boundary:
+            self.view_bottom += self.player.top - top_boundary
+
+        # Scroll down
+        bottom_boundary = self.view_bottom + BOTTOM_CAMERA_MARGIN
+        if self.player.bottom < bottom_boundary:
+            self.view_bottom -= bottom_boundary - self.player.bottom
+
+        # Only scroll to integers. Otherwise we end up with pixels that
+        # don't line up on the screen.
+        self.view_bottom = int(self.view_bottom)
+        self.view_left = int(self.view_left)
+
+        # Do the scrolling
+        self.camera.bottom_left = (self.view_left, self.view_bottom)
 
     def on_update(self, delta_time: float) -> None:
         """Updates the position of all game objects
@@ -295,62 +375,18 @@ class Platformer(arcade.Window):
             # Play the victory sound
             self.victory_sound.play()
 
-            # Setup the next level
+            # Set up the next level
             self.level += 1
             self.setup()
 
-        # Set the viewport, scrolling if necessary
-        self.scroll_viewport()
-
-    def scroll_viewport(self) -> None:
-        """Scrolls the viewport when the player gets close to the edges"""
-        # Scroll left
-        # Find the current left boundary
-        left_boundary = self.view_left + LEFT_VIEWPORT_MARGIN
-
-        # Are we to the left of this boundary? Then we should scroll left
-        if self.player.left < left_boundary:
-            self.view_left -= left_boundary - self.player.left
-            # But don't scroll past the left edge of the map
-            if self.view_left < 0:
-                self.view_left = 0
-
-        # Scroll right
-        # Find the current right boundary
-        right_boundary = self.view_left + SCREEN_WIDTH - RIGHT_VIEWPORT_MARGIN
-
-        # Are we right of this boundary? Then we should scroll right
-        if self.player.right > right_boundary:
-            self.view_left += self.player.right - right_boundary
-            # Don't scroll past the right edge of the map
-            if self.view_left > self.map_width - SCREEN_WIDTH:
-                self.view_left = self.map_width - SCREEN_WIDTH
-
-        # Scroll up
-        top_boundary = self.view_bottom + SCREEN_HEIGHT - TOP_VIEWPORT_MARGIN
-        if self.player.top > top_boundary:
-            self.view_bottom += self.player.top - top_boundary
-
-        # Scroll down
-        bottom_boundary = self.view_bottom + BOTTOM_VIEWPORT_MARGIN
-        if self.player.bottom < bottom_boundary:
-            self.view_bottom -= bottom_boundary - self.player.bottom
-
-        # Only scroll to integers. Otherwise we end up with pixels that
-        # don't line up on the screen
-        self.view_bottom = int(self.view_bottom)
-        self.view_left = int(self.view_left)
-
-        # Do the scrolling
-        arcade.set_viewport(
-            left=self.view_left,
-            right=SCREEN_WIDTH + self.view_left,
-            bottom=self.view_bottom,
-            top=SCREEN_HEIGHT + self.view_bottom,
-        )
+        # Set the camera, scrolling if necessary
+        self.scroll_camera()
 
     def on_draw(self) -> None:
-        arcade.start_render()
+        self.clear()
+
+        # Draw the game world through the scrolling camera
+        self.camera.use()
 
         # Draw all the sprites
         self.background.draw()
@@ -358,7 +394,7 @@ class Platformer(arcade.Window):
         self.coins.draw()
         self.goals.draw()
         self.ladders.draw()
-        self.player.draw()
+        arcade.draw_sprite(self.player)
 
 
 if __name__ == "__main__":

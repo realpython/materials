@@ -1,0 +1,5 @@
+>>> def test_add():
+...     import calculations
+...     return calculations.add(2, 4)
+>>> test_add()
+6.0

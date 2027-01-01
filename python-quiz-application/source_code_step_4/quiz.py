@@ -27,7 +27,7 @@ def run_quiz():
 
 
 def prepare_questions(path, num_questions):
-    questions = tomllib.loads(path.read_text())["questions"]
+    questions = tomllib.loads(path.read_text(encoding="utf-8"))["questions"]
     num_questions = min(num_questions, len(questions))
     return random.sample(questions, k=num_questions)
 
@@ -48,9 +48,7 @@ def ask_question(question):
 
 def get_answer(question, alternatives):
     print(f"{question}?")
-    labeled_alternatives = dict(
-        zip(ascii_lowercase, alternatives, strict=False)
-    )
+    labeled_alternatives = dict(zip(ascii_lowercase, alternatives))
     for label, alternative in labeled_alternatives.items():
         print(f"  {label}) {alternative}")
 

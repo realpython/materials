@@ -1,4 +1,4 @@
-FROM python:3.11.2-slim-bullseye
+FROM python:3.15.3-slim-trixie
 
 RUN apt-get update && \
     apt-get upgrade --yes

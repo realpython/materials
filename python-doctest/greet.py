@@ -1,8 +1,8 @@
-def greet_with_bank_line(name="World"):
+def greet_with_blank_line(name="World"):
     """Print a greeting.
 
     Usage examples:
-    >>> greet("Pythonista")
+    >>> greet_with_blank_line("Pythonista")
     Hello, Pythonista!
     <BLANKLINE>
     How have you been?
@@ -16,7 +16,7 @@ def greet_with_raw_docstring(name="World"):
     r"""Print a greeting.
 
     Usage examples:
-    >>> greet("Pythonista")
+    >>> greet_with_raw_docstring("Pythonista")
     /== Hello, Pythonista! ==\
     \== How have you been? ==/
     """
@@ -24,11 +24,11 @@ def greet_with_raw_docstring(name="World"):
     print("\\== How have you been? ==/")
 
 
-def greet_with_scaped_backslash(name="World"):
+def greet_with_escaped_backslash(name="World"):
     """Print a greeting.
 
     Usage examples:
-    >>> greet("Pythonista")
+    >>> greet_with_escaped_backslash("Pythonista")
     /== Hello, Pythonista! ==\\
     \\== How have you been? ==/
     """

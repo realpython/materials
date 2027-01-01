@@ -15,5 +15,5 @@ print(sales_data.dropna())
 clean_sales_data = sales_data.dropna()
 print(clean_sales_data)
 
-sales_data.dropna(inplace=True)
+sales_data = sales_data.dropna()
 print(sales_data)

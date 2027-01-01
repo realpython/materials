@@ -16,6 +16,12 @@ For development, consider installing the code in editable mode:
 (venv) $ python -m pip install --editable .
 ```
 
+To use the exact NetworkX version that the tutorial was tested with, install the pinned dependencies as well. Note that this version requires Python 3.12 or later:
+
+```sh
+(venv) $ python -m pip install -r requirements.txt
+```
+
 ## Running
 
 To run the maze solver, use the `solve` command and provide the path to a maze file:

@@ -56,18 +56,8 @@ body {
     box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.18);
 }
 
-.Select-control {
+.dropdown {
     width: 256px;
-    height: 48px;
-}
-
-.Select--single>.Select-control .Select-value,
-.Select-placeholder {
-    line-height: 48px;
-}
-
-.Select--multi .Select-value-label {
-    line-height: 32px;
 }
 
 .menu-title {

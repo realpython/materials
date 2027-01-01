@@ -1,0 +1,4 @@
+cryptography==51.0.1
+hiredis==3.5.0
+PyYAML==6.0.4
+redis==8.2.0

@@ -34,7 +34,9 @@ class WindowRenderer(Renderer):
         ):
             button.config(text=label)
         if game_state.winner:
-            self.window.title(f"{game_state.winner} wins \N{PARTY POPPER}")
+            self.window.title(
+                f"{game_state.winner.value} wins \N{PARTY POPPER}"
+            )
             bold_style = ttk.Style()
             bold_style.configure("Bold.TButton", font=(None, 9, "bold"))
             for i in game_state.winning_cells:

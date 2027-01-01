@@ -1,6 +1,6 @@
 # Split Your Dataset With scikit-learn's `train_test_split()`
 
-The `train_test_split()` function in `sklearn` is a useful tool to prepare your dataset for machine learning tasks. This folder contains the code examples from the tutorial on [splitting your dataset with scikit-learn's `train_test_split()`]().
+The `train_test_split()` function in `sklearn` is a useful tool to prepare your dataset for machine learning tasks. This folder contains the code examples from the tutorial on [splitting your dataset with scikit-learn's `train_test_split()`](https://realpython.com/train-test-split-python-data/).
 
 ## Installation
 

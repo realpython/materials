@@ -33,6 +33,7 @@ This project works with environment variables that the application expects in a 
 Create a `.env` file with this content:
 
 ```
+ENVIRONMENT="Development"
 FLASK_SECRET_KEY="mysecretkey"
 FLASK_DATABASE="board.sqlite"
 ```
@@ -48,7 +49,7 @@ If you need to create cryptographically sound data like a Flask secret key, then
 ```pycon
 >>> import secrets
 >>> secrets.token_hex()
-'2e9ac41b1e0b66a8d93d66400e2300c4b4c2953f'
+'d0606137001d7ae102c733a93537f8a7b0cbc578e8b45ef53450d3a6b604172b'
 ```
 
 The `.token_hex()` method returns a [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal) string containing random numbers and letters from `0` to `9` and `a` to `f`. Use the value that `secrets.token_hex()` outputs for you and add it to your Flask project's `.env` file:
@@ -56,12 +57,13 @@ The `.token_hex()` method returns a [hexadecimal](https://en.wikipedia.org/wiki/
 ```
 # .env
 
-FLASK_SECRET_KEY="2e9ac41b1e0b66a8d93d66400e2300c4b4c2953f"
+ENVIRONMENT="Development"
+FLASK_SECRET_KEY="d0606137001d7ae102c733a93537f8a7b0cbc578e8b45ef53450d3a6b604172b"
 FLASK_DATABASE="board.sqlite"
 
 ```
 
-To avoid saving the secret key directly in your code, it may be a good idea to work with [environment variables](https://12factor.net/config). You can learn more about that in the Flask documentation on [configuration handling](https://flask.palletsprojects.com/en/2.3.x/config/).
+To avoid saving the secret key directly in your code, it may be a good idea to work with [environment variables](https://12factor.net/config). You can learn more about that in the Flask documentation on [configuration handling](https://flask.palletsprojects.com/en/stable/config/).
 
 ### Database
 

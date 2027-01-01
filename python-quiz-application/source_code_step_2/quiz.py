@@ -71,7 +71,6 @@ for num, (question, alternatives) in enumerate(questions, start=1):
         zip(
             ascii_lowercase,
             random.sample(alternatives, k=len(alternatives)),
-            strict=False,
         )
     )
     for label, alternative in labeled_alternatives.items():

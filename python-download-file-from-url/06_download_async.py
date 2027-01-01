@@ -13,7 +13,7 @@ async def download_file(url):
                 filename = url.split("/")[-1]
             with open(filename, mode="wb") as file:
                 while True:
-                    chunk = await response.content.read()
+                    chunk = await response.content.read(10 * 1024)
                     if not chunk:
                         break
                     file.write(chunk)

@@ -34,9 +34,8 @@ three_takers["name"] = [
 
 # Aggregate the total three-point attempts and makes for each player
 three_takers = (
-    three_takers.groupby("name")
+    three_takers.groupby("name")[["play3PA", "play3PM"]]
     .sum()
-    .loc[:, ["play3PA", "play3PM"]]
     .sort_values("play3PA", ascending=False)
 )
 
@@ -48,7 +47,7 @@ three_takers["pct3PM"] = three_takers["play3PM"] / three_takers["play3PA"]
 
 
 ####################################################################
-# phi_gm_stats: Used in Linking Axes and Selections
+# phi_gm_stats: Used in Linking Axes
 
 # Isolate relevant data
 phi_gm_stats = (
@@ -56,7 +55,17 @@ phi_gm_stats = (
         (team_stats["teamAbbr"] == "PHI")
         & (team_stats["seasTyp"] == "Regular")
     ]
-    .loc[:, ["gmDate", "teamPTS", "teamTRB", "teamAST", "teamTO", "opptPTS"]]
+    .loc[
+        :,
+        [
+            "gmDate",
+            "teamPTS",
+            "teamTRB",
+            "teamAST",
+            "teamTO",
+            "opptPTS",
+        ],
+    ]
     .sort_values("gmDate")
 )
 
@@ -76,7 +85,7 @@ for _, row in phi_gm_stats.iterrows():
 phi_gm_stats["winLoss"] = win_loss
 
 ####################################################################
-# phi_gm_stats_2: Used in Linking Axes and Selections
+# phi_gm_stats_2: Used in Linking Selections
 
 # Isolate relevant data
 phi_gm_stats_2 = (

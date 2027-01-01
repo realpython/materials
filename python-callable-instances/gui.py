@@ -7,4 +7,4 @@ class MainWindow:
 
 
 window = MainWindow()
-window.show()  # Or just window()
+window()  # Or window.show()

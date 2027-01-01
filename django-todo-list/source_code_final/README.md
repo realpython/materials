@@ -6,7 +6,7 @@ This folder contains project code for the _Real Python_ step-by-step project for
 
 These instructions have been tested in Ubuntu Linux and macOS. They should also work in Windows, but note that you'll need to use a different command to activate your virtual environment as described in Step 3. Please consult the [`venv` documentation](https://docs.python.org/3/library/venv.html#creating-virtual-environments) for greater detail on the use of virtual environments.
 
-1. Navigate into the project directory (`source_code/`).
+1. Navigate into the project directory (`source_code_final/`).
 2. Create a virtual environment in a `venv/` folder by typing `python -m venv venv` in your console.
 3. Activate the venv using `source venv/bin/activate` (Linux, MacOS) or `venv\Scripts\activate.bat` (Windows).
 4. Install the dependencies with `python -m pip install -r requirements.txt`

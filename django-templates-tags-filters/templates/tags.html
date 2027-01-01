@@ -1,0 +1,36 @@
+<!-- templates/tags.html -->
+{% extends "base.html" %}
+{% load django_simple_tags %}
+
+{% block content %}
+  <table>
+    {% for movie in movies %}
+      <tr class="{% cycle 'row1' 'row2' %}">
+        <td>{{movie}}</td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  {% comment "Hidden from the browser" %}
+    Nothing to see here!
+  {% endcomment %}
+
+  <pre>
+{% autoescape on %}
+    Escaped: {{ my_text }}
+{% endautoescape %}
+{% autoescape off %}
+    Not Escaped: {{ my_text }}
+{% endautoescape %}
+  </pre>
+
+  {% verbatim %}
+    Django uses mustaches braces to render variables: {{ is_scary }}.
+  {% endverbatim %}
+
+  <p><a href="{% url 'listing' %}">Movie listing</a></p>
+
+  <p>Current value of DEBUG is {% get_setting "DEBUG" %}</p>
+
+  <p>Copyright 2012-{% now "Y" %}</p>
+{% endblock content %}

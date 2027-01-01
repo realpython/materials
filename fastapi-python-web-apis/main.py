@@ -18,7 +18,9 @@ tags_metadata = [
 
 app = FastAPI(
     title="Randomizer API",
-    description="Shuffle lists, pick random items, generate random numbers.",
+    description=(
+        "Shuffle lists, pick random items, and generate random numbers."
+    ),
     version="1.0.0",
     openapi_tags=tags_metadata,
 )
@@ -64,12 +66,12 @@ class ItemDeleteResponse(BaseModel):
 
 
 @app.get("/", tags=["Random Playground"])
-def home():
+async def home():
     return {"message": "Welcome to the Randomizer API"}
 
 
 @app.get("/random/{max_value}", tags=["Random Playground"])
-def get_random_number(max_value: int):
+async def get_random_number(max_value: int):
     return {"max": max_value, "random_number": random.randint(1, max_value)}
 
 

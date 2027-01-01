@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p>Price: ${{ "%.2f" | format(product.price) }}</p>
+<script src="{{ url_for('.static', filename='view.js') }}"></script>
+{% endblock %}

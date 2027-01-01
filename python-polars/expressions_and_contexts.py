@@ -22,11 +22,11 @@ print(after_2015.shape)
 print(after_2015.select(pl.col("year").min()))
 
 print(
-    buildings.groupby("building_type").agg(
+    buildings.group_by("building_type").agg(
         [
             pl.mean("sqft").alias("mean_sqft"),
             pl.median("year").alias("median_year"),
-            pl.count(),
+            pl.len(),
         ]
     )
 )

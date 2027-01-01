@@ -1,0 +1,9 @@
+<ul>
+  {% for user in users %}
+  <li>{{ user.username }}</li>
+  {% endfor %}
+</ul>
+
+{% if perms.auth.delete_user %}
+<button>Delete user!</button>
+{% endif %}

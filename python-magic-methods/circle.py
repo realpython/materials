@@ -19,7 +19,9 @@ class Circle:
         print(f"__getattr__ called for '{name}'")
         if name == "diameter":
             return self.radius * 2
-        return super().__getattr__(name)
+        raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
 
     def __setattr__(self, name, value):
         print(f"__setattr__ called for '{name}'")

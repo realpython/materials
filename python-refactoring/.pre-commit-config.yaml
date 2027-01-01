@@ -1,0 +1,9 @@
+repos:
+-   repo: local
+    hooks:
+    -   id: wily
+        name: wily
+        entry: wily diff
+        verbose: true
+        language: python
+        additional_dependencies: [wily==1.25.0]
