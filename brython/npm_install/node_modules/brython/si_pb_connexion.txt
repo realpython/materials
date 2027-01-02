@@ -1,0 +1,6 @@
+Si la connection échoue, désactiver IPv6...
+Paramètres > Réseau et Internet > Centre Réseau et Partage > (sous Internet, ex Wifi Livebox-0094)
+> Propriétés
+
+Si message "is not in this registry", faire d'abord "npm login"
+user name : kervarker
