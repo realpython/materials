@@ -1,0 +1,4 @@
+keras==3.16.0
+numpy==2.5.5
+tensorflow==2.22.1
+torch==2.16.0
