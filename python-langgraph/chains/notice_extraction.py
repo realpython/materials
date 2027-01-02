@@ -86,19 +86,24 @@ info_parse_prompt = ChatPromptTemplate.from_messages(
             "system",
             """
             Parse the date of notice, sending entity name, sending entity
-            phone, sending entity email, project id, site location, violation
-            type, required changes, compliance deadline, and maximum potential
-            fine from the message. If any of the fields aren't present, don't
-            populate them. Try to cast dates into the YYYY-mm-dd format. Don't
-            populate fields if they're not present in the message.
+            phone, sending entity email, project id, site location,
+            violation type, required changes, compliance deadline, and
+            maximum potential fine from the message. If any of the fields
+            aren't present, don't populate them. Try to cast dates into
+            the YYYY-mm-dd format. Don't populate fields if they're not
+            present in the message.
+
             Here's the notice message:
+
             {message}
             """,
         )
     ]
 )
 
-notice_parser_model = ChatOpenAI(model="gpt-5.4-nano", temperature=0)
+notice_parser_model = ChatOpenAI(
+    model="gpt-6-luna", reasoning_effort="none", temperature=0
+)
 
 NOTICE_PARSER_CHAIN = (
     info_parse_prompt
