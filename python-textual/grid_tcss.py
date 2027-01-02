@@ -3,7 +3,7 @@ from textual.containers import Grid
 from textual.widgets import Static
 
 
-class GridLayoutAppWithTCSS(App):
+class GridLayoutWithTCSS(App):
     CSS_PATH = "grid.tcss"
 
     def compose(self):
@@ -14,5 +14,5 @@ class GridLayoutAppWithTCSS(App):
 
 
 if __name__ == "__main__":
-    app = GridLayoutAppWithTCSS()
+    app = GridLayoutWithTCSS()
     app.run()

@@ -4,10 +4,10 @@ A sample GUI application that shows how to create and use menus, toolbars, and s
 
 ## How to Run this Application
 
-To run this application, you need to [install `PyQt5`](https://realpython.com/python-pyqt-gui-calculator/#installing-pyqt) on your Python environment. To do that, you can run the following commands in a terminal or command prompt:
+To run this application, you need Python 3.8 or later and [`PyQt5`](https://realpython.com/python-pyqt-gui-calculator/#installing-pyqt) installed in your Python environment. To install the pinned version of PyQt5, you can run the following command in a terminal or command prompt:
 
 ```sh
-$ pip3 install PyQt5
+$ python -m pip install -r requirements.txt
 ```
 
 Once you have [PyQt](https://www.riverbankcomputing.com/static/Docs/PyQt5/) installed, you can run the application by executing the following command:

@@ -1,0 +1,5 @@
+feedparser==6.0.14
+html2text==2025.4.15
+pex==2.109.4
+shiv==1.0.8
+tomli==2.5.0; python_version < "3.11"

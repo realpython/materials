@@ -16,7 +16,7 @@ class Tutorial(Document):
 tutorial1 = Tutorial(
     title="Beautiful Soup: Build a Web Scraper With Python",
     author="Martin",
-    contributors=["Aldren", "Geir", "Jaya", "Joanna", "Mike"],
+    contributors=["Aldren", "Geir Arne", "Jaya", "Joanna", "Mike"],
     url="https://realpython.com/beautiful-soup-web-scraper-python/",
 )
 tutorial1.save()  # Insert the new tutorial

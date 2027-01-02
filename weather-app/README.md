@@ -10,20 +10,20 @@ Follow the tutorial to [Build This Weather CLI App with Python](https://realpyth
 
 ## Requirements
 
-To run this CLI app, you need a modern installation of [Python](https://www.python.org/) >= 3.6.
+To run this CLI app, you need a modern installation of [Python](https://www.python.org/) >= 3.8.
 
-**Note:** This app was developed on macOS for the [Zsh](https://www.zsh.org) shell. Your mileage with some of the color display and emojis may vary depending on your setup. On Windows, [PowerShell](https://docs.microsoft.com/en-us/powershell/) on [Windows Terminal](https://github.com/microsoft/terminal) displays the formatting reasonably well.
+**Note:** This app was developed on macOS for the [Zsh](https://www.zsh.org) shell. Your mileage with some of the color display and emojis may vary depending on your setup. On Windows, [PowerShell](https://learn.microsoft.com/en-us/powershell/) on [Windows Terminal](https://github.com/microsoft/terminal) displays the formatting reasonably well.
 
 You also need an [API key for OpenWeather's API](https://openweathermap.org/appid). After signing up and generating your API key, add it to the `secrets.ini` config file:
 
 ```
-[openweathermap]
-api_key = <YOUR-OPENWEATHERAPP-API-KEY>
+[openweather]
+api_key=<YOUR-OPENWEATHER-API-KEY>
 ```
 
 **Note:** Make sure that `secrets.ini` is not tracked by your version control system, to avoid leaking your API key to the public.
 
-For more information on the OpenWeather API used in this CLI app, check out the [documentation on the city name endpoint](https://openweathermap.org/current#name).
+For more information on the OpenWeather API used in this CLI app, check out the [documentation on the city name endpoint](https://openweathermap.org/api/current#name).
 
 ## Usage example
 
@@ -45,7 +45,7 @@ _For more examples and usage, please refer to the [associated Real Python tutori
 
 ## Development setup
 
-To run and continue development on this CLI project, you need to have **Python>=3.6** installed on your system.
+To run and continue development on this CLI project, you need to have **Python>=3.8** installed on your system.
 
 ## Release History
 

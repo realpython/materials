@@ -4,9 +4,9 @@ import pika
 
 QUEUE_NAME = "mailbox"
 
-with pika.BlockingConnection() as connection:
+with pika.Connection(pika.ConnectionParameters()) as connection:
     channel = connection.channel()
-    channel.queue_declare(queue=QUEUE_NAME)
+    channel.queue_declare(queue=QUEUE_NAME, durable=True)
     while True:
         message = input("Message: ")
         channel.basic_publish(

@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <title>Message Board - {% block title %}{% endblock title %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
 <h1>Message Board</h1>
@@ -13,7 +14,7 @@
   </header>
   <main>
     {% block content %}<p>No messages.</p>{% endblock content %}
-  <main>
+  </main>
 </section>
 </body>
 </html>

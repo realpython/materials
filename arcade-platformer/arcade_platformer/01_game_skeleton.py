@@ -1,10 +1,10 @@
 """
 Arcade Platformer
 
-Demonstrating the capbilities of arcade in a platformer game
+Demonstrating the capabilities of arcade in a platformer game
 Supporting the Arcade Platformer article on https://realpython.com
 
-All game artwork from www.kenney.nl
+All game artwork from kenney.nl
 Game sounds and tile maps by author
 """
 

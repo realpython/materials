@@ -27,7 +27,7 @@ $ source venv/bin/activate
 (venv) $ python3 rprenamer.py
 ```
 
-**Note:** This application was coded and tested with Python 3.8.5 and PyQt 5.15.2.
+**Note:** This application was coded and tested with Python 3.14 and PyQt 5.15.11.
 
 ## Release History
 

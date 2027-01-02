@@ -1,0 +1,2 @@
+click==8.5.1
+prompt_toolkit==3.0.53

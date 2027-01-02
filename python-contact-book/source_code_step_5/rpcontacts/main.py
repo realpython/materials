@@ -21,4 +21,4 @@ def main():
     win = Window()
     win.show()
     # Run the event loop
-    sys.exit(app.exec_())
+    sys.exit(app.exec())

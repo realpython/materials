@@ -22,7 +22,7 @@ lazy_query = (
 )
 print(lazy_query)
 
-lazy_query.show_graph()
+lazy_query.show_graph(plan_stage="ir")
 
 print(lazy_query.explain())
 

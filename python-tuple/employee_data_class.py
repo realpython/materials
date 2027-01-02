@@ -2,7 +2,7 @@ import csv
 from dataclasses import dataclass
 
 
-@dataclass(frozen=True)
+@dataclass
 class Employee:
     name: str
     age: int

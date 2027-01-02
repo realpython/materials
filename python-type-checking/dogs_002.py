@@ -1,9 +1,7 @@
 # dogs.py
 
 from datetime import date
-from typing import Type, TypeVar
-
-TAnimal = TypeVar("TAnimal", bound="Animal")
+from typing import Self
 
 
 class Animal:
@@ -12,10 +10,10 @@ class Animal:
         self.birthday = birthday
 
     @classmethod
-    def newborn(cls: Type[TAnimal], name: str) -> TAnimal:
+    def newborn(cls, name: str) -> Self:
         return cls(name, date.today())
 
-    def twin(self: TAnimal, name: str) -> TAnimal:
+    def twin(self, name: str) -> Self:
         cls = self.__class__
         return cls(name, self.birthday)
 

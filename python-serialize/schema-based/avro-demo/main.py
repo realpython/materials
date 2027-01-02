@@ -4,7 +4,7 @@ from models import User
 
 
 def main():
-    serialize("users.avro", "user.asvc")
+    serialize("users.avro", "user.avsc")
     for user in deserialize("users.avro"):
         print(user)
 

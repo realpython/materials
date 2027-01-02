@@ -1,0 +1,19 @@
+<!-- templates/filters.html -->
+{% extends "base.html" %}
+
+{% block content %}
+  <pre>{{elephant}} becomes *{{ elephant|center:"16" }}*</pre>
+  <pre>*{{motel}}* becomes *{{ motel|cut:" " }}*</pre>
+
+  <p>{{ goodies|first }}</p>
+  <p>{{ goodies|last }}</p>
+  <p>{{ goodies|join:", " }}</p>
+
+  <p>You have {{num_boxes}} box{{num_boxes|pluralize:"es"}}.</p>
+  <p>You have {{num_cherries}} cherr{{num_cherries|pluralize:"y,ies"}}.</p>
+
+  <p> {{release_date|date:"Y-m-d"}}</p>
+  <p> {{showing_at|time:"H:i"}}</p>
+  <p> {{release_date|timesince}}</p>
+  <p> {{premiere|timesince:release_date}}</p>
+{% endblock content %}

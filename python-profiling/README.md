@@ -58,34 +58,33 @@ Then, you can run the sample script while you're still in the same virtual envir
 
 ```shell
 (venv) $ python profile_pyinstrument.py 
-n = 10         [2.8, 2.8, 2.8, 3.2, 2.4]
-n = 100        [3.04, 3.28, 3.24, 2.92, 3.24]
-n = 1,000      [3.176, 3.192, 3.188, 3.076, 3.132]
-n = 10,000     [3.1376, 3.1328, 3.172, 3.1292, 3.1376]
-n = 100,000    [3.14636, 3.13424, 3.15104, 3.14212, 3.14612]
-n = 1,000,000  [3.141736, 3.141708, 3.14168, 3.141828, 3.140708]
-n = 10,000,000 [3.14143, 3.1403824, 3.1411704, 3.1408808, 3.1420068]
+n = 10         [2.4, 4.0, 2.4, 3.2, 2.8]
+n = 100        [3.0, 3.08, 3.36, 3.4, 3.12]
+n = 1,000      [3.232, 3.236, 3.24, 3.148, 3.116]
+n = 10,000     [3.1652, 3.1564, 3.1456, 3.1384, 3.1224]
+n = 100,000    [3.14624, 3.14944, 3.14312, 3.15296, 3.13664]
+n = 1,000,000  [3.141892, 3.144464, 3.142312, 3.141688, 3.14666]
+n = 10,000,000 [3.141908, 3.1420804, 3.1410588, 3.1421388, 3.1410916]
 
-  _     ._   __/__   _ _  _  _ _/_   Recorded: 11:49:03  Samples:  243
- /_//_/// /_\ / //_// / //_'/ //     Duration: 24.334    CPU time: 24.298
-/   _/                      v4.5.0
+  _     ._   __/__   _ _  _  _ _/_   Recorded: 02:43:12  Samples:  160
+ /_//_/// /_\ / //_// / //_'/ //     Duration: 16.048    CPU time: 15.994
+/   _/                      v5.1.4
 
-Program: profile_pyinstrument.py
+Profile at /home/realpython/python-profiling/profile_pyinstrument.py:24
 
-24.300 <module>  profile_pyinstrument.py:1
-└─ 24.300 estimate_pi  profile_pyinstrument.py:6
-   ├─ 23.200 <genexpr>  profile_pyinstrument.py:7
-   │  ├─ 15.200 point  profile_pyinstrument.py:14
-   │  │  ├─ 7.700 Random.uniform  random.py:520
-   │  │  │     [4 frames hidden]  random, <built-in>
-   │  │  │        6.200 [self]  None
-   │  │  └─ 7.500 [self]  None
-   │  ├─ 4.600 [self]  None
-   │  └─ 3.400 hits  profile_pyinstrument.py:10
-   │     ├─ 2.400 [self]  None
-   │     └─ 1.000 abs  None
-   │           [2 frames hidden]  <built-in>
-   └─ 1.100 [self]  None
+16.0 <module>  profile_pyinstrument.py:1
+└─ 16.0 estimate_pi  profile_pyinstrument.py:6
+   ├─ 15.4 <genexpr>  profile_pyinstrument.py:7
+   │  ├─ 10.3 point  profile_pyinstrument.py:14
+   │  │  ├─ 5.4 [self]  profile_pyinstrument.py
+   │  │  └─ 4.9 Random.uniform  random.py:500
+   │  │     ├─ 3.9 [self]  random.py
+   │  │     └─ 1.0 Random.random  <built-in>
+   │  ├─ 3.3 [self]  profile_pyinstrument.py
+   │  └─ 1.8 hits  profile_pyinstrument.py:10
+   │     ├─ 1.1 [self]  profile_pyinstrument.py
+   │     └─ 0.7 abs  <built-in>
+   └─ 0.6 [self]  profile_pyinstrument.py
 ```
 
 ## Profiler 5: `perf`

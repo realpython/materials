@@ -1,0 +1,2 @@
+django==6.1.4
+mistune==3.4.0

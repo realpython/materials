@@ -1,0 +1,18 @@
+[project]
+name = "acme-support"
+version = "0.1.0"
+description = "A Python RAG app for practicing prompt injection defenses"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain-core==1.7.0",
+    "langchain-openai==1.7.2",
+    "numpy==2.5.4",
+]
+
+[project.scripts]
+attack = "acme_support.attack:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"

@@ -99,9 +99,7 @@ def ask_question(question, alternatives):
 
 def get_answer(question, alternatives):
     print(f"{question}?")
-    labeled_alternatives = dict(
-        zip(ascii_lowercase, alternatives, strict=False)
-    )
+    labeled_alternatives = dict(zip(ascii_lowercase, alternatives))
     for label, alternative in labeled_alternatives.items():
         print(f"  {label}) {alternative}")
 

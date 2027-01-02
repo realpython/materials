@@ -8,7 +8,7 @@ def main():
     print(data)
     print(pickle.dumps(data))
     print(pickle.loads(b"\x80\x05K\xff."))
-    print(pickle.loads(array.array("B", [128, 4, 75, 255, 46])))
+    print(pickle.loads(array.array("B", [128, 5, 75, 255, 46])))
 
 
 def serialize(data, filename):

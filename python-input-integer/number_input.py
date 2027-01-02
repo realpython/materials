@@ -6,18 +6,17 @@ integers and floats.
 """
 
 
-def get_integer(prompt: str, error_message: str = None) -> int:
+def get_integer(prompt: str, error_message: str = "") -> int:
     """Prompts the user for an integer value.
 
-    If the input is invalid, prints error_message (if specified) and then
-    repeats the prompt.
+    If the input is invalid, prints error_message (an empty line by default)
+    and then repeats the prompt.
     """
     while True:
         try:
             return int(input(prompt))
         except ValueError:
-            if error_message:
-                print(error_message)
+            print(error_message)
 
 
 def get_float(prompt: str, error_message: str = None) -> float:

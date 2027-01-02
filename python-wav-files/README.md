@@ -14,7 +14,7 @@ $ source venv/bin/activate
 Install the required dependencies:
 
 ```
-(wave) $ python -m pip install -r requirements.txt -c constraints.txt
+(wave) $ python -m pip install -r requirements.txt
 ```
 
 ## Usage

@@ -10,7 +10,7 @@ tooltips = [
 ]
 
 # Add the HoverTool to the figure
-fig.add_tools(HoverTool(tooltips=tooltips))  # noqa
+fig.add_tools(HoverTool(tooltips=tooltips))  # noqa: F821
 
 # Visualize
-show(fig)  # noqa
+show(fig)  # noqa: F821

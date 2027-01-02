@@ -14,7 +14,7 @@ RADIUS = 150
 
 
 class Welcome(arcade.Window):
-    """Our main welcome window"""
+    """Main welcome window"""
 
     def __init__(self):
         """Initialize the window"""
@@ -26,14 +26,17 @@ class Welcome(arcade.Window):
         arcade.set_background_color(arcade.color.WHITE)
 
     def on_draw(self):
-        """Called whenever we need to draw our window"""
+        """Called whenever you need to draw your window"""
 
         # Clear the screen and start drawing
-        arcade.start_render()
+        self.clear()
 
         # Draw a blue circle
         arcade.draw_circle_filled(
-            SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, RADIUS, arcade.color.BLUE
+            SCREEN_WIDTH / 2,
+            SCREEN_HEIGHT / 2,
+            RADIUS,
+            arcade.color.BLUE,
         )
 
 

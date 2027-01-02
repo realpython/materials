@@ -1,4 +1,4 @@
-import matplotlib.cm
+import matplotlib
 from mandelbrot_03 import MandelbrotSet
 from PIL import Image
 from viewport import Viewport
@@ -20,7 +20,7 @@ def denormalize(palette):
 if __name__ == "__main__":
     print("This might take a while...")
 
-    colormap = matplotlib.cm.get_cmap("twilight").colors
+    colormap = matplotlib.colormaps["twilight"].colors
     palette = denormalize(colormap)
 
     mandelbrot_set = MandelbrotSet(max_iterations=512, escape_radius=1000)

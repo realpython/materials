@@ -1,10 +1,10 @@
 """
 Arcade Platformer
 
-Demonstrating the capbilities of arcade in a platformer game
+Demonstrating the capabilities of arcade in a platformer game
 Supporting the Arcade Platformer article on https://realpython.com
 
-All game artwork from www.kenney.nl
+All game artwork from kenney.nl
 Game sounds and tile maps by author
 """
 
@@ -48,29 +48,33 @@ class Platformer(arcade.Window):
 
         # Load up our sounds here
         self.coin_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "coin.wav")
+            ASSETS_PATH / "sounds" / "coin.wav"
         )
         self.jump_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "jump.wav")
+            ASSETS_PATH / "sounds" / "jump.wav"
         )
         self.victory_sound = arcade.load_sound(
-            str(ASSETS_PATH / "sounds" / "victory.wav")
+            ASSETS_PATH / "sounds" / "victory.wav"
         )
 
-    def setup(self):
+    def setup(self) -> None:
         """Sets up the game for the current level"""
         pass
 
     def on_key_press(self, key: int, modifiers: int):
-        """Arguments:
-        key {int} -- Which key was pressed
-        modifiers {int} -- Which modifiers were down at the time
+        """Processes key presses
+
+        Arguments:
+            key {int} -- Which key was pressed
+            modifiers {int} -- Which modifiers were down at the time
         """
 
     def on_key_release(self, key: int, modifiers: int):
-        """Arguments:
-        key {int} -- Which key was released
-        modifiers {int} -- Which modifiers were down at the time
+        """Processes key releases
+
+        Arguments:
+            key {int} -- Which key was released
+            modifiers {int} -- Which modifiers were down at the time
         """
 
     def on_update(self, delta_time: float):

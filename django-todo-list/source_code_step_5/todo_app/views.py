@@ -16,7 +16,7 @@ class ItemListView(ListView):
     def get_queryset(self):
         return ToDoItem.objects.filter(todo_list_id=self.kwargs["list_id"])
 
-    def get_context_data(self):
-        context = super().get_context_data()
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
         context["todo_list"] = ToDoList.objects.get(id=self.kwargs["list_id"])
         return context

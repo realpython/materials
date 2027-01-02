@@ -6,12 +6,12 @@ import sys
 
 
 def parse(puzzle_input):
-    """Parse input"""
+    """Parse input."""
     return [int(line) for line in puzzle_input.split()]
 
 
 def part1(numbers):
-    """Solve part 1"""
+    """Solve part 1."""
     for num1 in numbers:
         for num2 in numbers:
             if num1 < num2 and num1 + num2 == 2020:
@@ -19,11 +19,11 @@ def part1(numbers):
 
 
 def part2(numbers):
-    """Solve part 2"""
+    """Solve part 2."""
 
 
 def solve(puzzle_input):
-    """Solve the puzzle for the given input"""
+    """Solve the puzzle for the given input."""
     data = parse(puzzle_input)
     solution1 = part1(data)
     solution2 = part2(data)

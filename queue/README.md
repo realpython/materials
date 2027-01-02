@@ -9,7 +9,7 @@ To get started, create and activate a new virtual environment, and then install 
 ```shell
 $ python3 -m venv venv/ --prompt=queue
 $ source venv/bin/activate
-(queue) $ python -m pip install -r requirements.txt -c constraints.txt
+(queue) $ python -m pip install -r requirements.txt
 ```
 
 ## Usage
@@ -181,7 +181,7 @@ Change directory to `src/` and run the script with a mandatory MD5 hash value an
 
 ```shell
 (queue) $ cd src/
-(queue) $ python async_queues.py a9d1cbf71942327e98b40cf5ef38a960 -m 6 -w 4
+(queue) $ python multiprocess_queue.py a9d1cbf71942327e98b40cf5ef38a960 -m 6 -w 4
 ```
 
 **Parameters:**
@@ -233,11 +233,11 @@ You can have as many publishers and subscribers as you like.
 
 #### Apache Kafka
 
-Change directory to `message_brokers/kafka/` and start an Apache Kafka cluster with Docker Compose:
+Change directory to `message_brokers/kafka/` and start an Apache Kafka broker with Docker Compose:
 
 ```shell
 $ cd message_brokers/kafka/
-$ docker-compose up
+$ docker compose up
 ```
 
 Open separate terminal windows, activate your virtual environment, change directory to `message_brokers/kafka/`, and run your producer and consumer scripts:  

@@ -1,0 +1,9 @@
+body {
+  font-family: sans-serif;
+  max-width: 40rem;
+  margin: 2rem auto;
+}
+
+nav a {
+  margin-right: 1rem;
+}

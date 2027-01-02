@@ -25,13 +25,18 @@ print([token.text for token in introduction_doc])
 # %% Reading text from a file instead
 
 file_name = "introduction.txt"
-introduction_file_text = pathlib.Path(file_name).read_text()
+introduction_file_text = pathlib.Path(file_name).read_text(encoding="utf-8")
 introduction_file_doc = nlp(introduction_file_text)
 
 # %% Extracting tokens and reading on one line
 
 # Extract tokens for the given doc
-print([token.text for token in nlp(pathlib.Path(file_name).read_text())])
+print(
+    [
+        token.text
+        for token in nlp(pathlib.Path(file_name).read_text(encoding="utf-8"))
+    ]
+)
 
 # %% Extracting sentences
 
@@ -55,7 +60,7 @@ print(type(sentences))
 
 @Language.component("set_custom_boundaries")
 def set_custom_boundaries(doc):
-    """Adds support to use `...` as the delimiter for sentence detection"""
+    """Add support to use `...` as a delimiter for sentence detection"""
     for token in doc[:-1]:
         if token.text == "...":
             doc[token.i + 1].is_sent_start = True
@@ -107,7 +112,7 @@ for token in about_doc:
 
 custom_about_text = (
     "Gus Proto is a Python developer currently"
-    " working for a London@based London-based Fintech"
+    " working for a London@based Fintech"
     " company. He is interested in learning"
     " Natural Language Processing."
 )
@@ -220,13 +225,13 @@ print(
 
 # %% Part-of-speech tagging
 
-for token in about_doc[:5]:
+for token in about_doc:
     print(
         f"""
-        TOKEN: {str(token)}
-        =====
-        TAG: {str(token.tag_):10} POS: {token.pos_}
-        EXPLANATION: {spacy.explain(token.tag_)}"""
+TOKEN: {str(token)}
+=====
+TAG: {str(token.tag_):10} POS: {token.pos_}
+EXPLANATION: {spacy.explain(token.tag_)}"""
     )
 
 # %% Categorizing words based on their POS
@@ -234,11 +239,10 @@ for token in about_doc[:5]:
 nouns = []
 adjectives = []
 for token in about_doc:
+    if token.pos_ == "NOUN":
+        nouns.append(token)
     if token.pos_ == "ADJ":
         adjectives.append(token)
-
-    elif token.pos_ == "NOUN":
-        nouns.append(token)
 
 print(f"{nouns = }")
 
@@ -294,18 +298,17 @@ matcher = Matcher(nlp.vocab)
 
 def extract_full_name(nlp_doc):
     pattern = [{"POS": "PROPN"}, {"POS": "PROPN"}]
-    matcher.add("FULL_NAME", patterns=[pattern])
+    matcher.add("FULL_NAME", [pattern])
     matches = matcher(nlp_doc)
     for _, start, end in matches:
         span = nlp_doc[start:end]
-        return span.text
+        yield span.text
 
 
-print(extract_full_name(about_doc))
+print(next(extract_full_name(about_doc)))
 
 # %% Extracting phone numbers from text with patterns
 
-matcher = Matcher(nlp.vocab)
 conference_org_text = (
     "There is a developer conference"
     " happening on 21 July 2019 in London. It is titled"
@@ -322,9 +325,10 @@ def extract_phone_number(nlp_doc):
         {"ORTH": ")"},
         {"SHAPE": "ddd"},
         {"ORTH": "-", "OP": "?"},
-        {"SHAPE": "ddd"},
+        {"SHAPE": "dddd"},
     ]
-    matcher.add("PHONE_NUMBER", patterns=[pattern])
+    matcher = Matcher(nlp.vocab)
+    matcher.add("PHONE_NUMBER", [pattern])
     matches = matcher(nlp_doc)
     for _, start, end in matches:
         span = nlp_doc[start:end]
@@ -399,8 +403,9 @@ for chunk in conference_doc.noun_chunks:
 # %% Verb phrase detection
 
 about_talk_text = (
-    "In this talk, the speaker will introduce the audience to the use"
-    " cases of Natural Language Processing in Fintech, making use of"
+    "The talk will introduce reader about use"
+    " cases of Natural Language Processing in"
+    " Fintech, making use of"
     " interesting examples along the way."
 )
 
@@ -434,7 +439,7 @@ for ent in piano_class_doc.ents:
 {ent.start_char = }
 {ent.end_char = }
 {ent.label_ = }
-{spacy.explain(ent.label_) = }"""
+spacy.explain('{ent.label_}') = {spacy.explain(ent.label_)}"""
     )
 
 displacy.serve(piano_class_doc, style="ent")

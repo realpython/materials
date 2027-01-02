@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-np.warnings.filterwarnings("ignore")
+np.seterr(all="ignore")
 
 
 def complex_matrix(xmin, xmax, ymin, ymax, pixel_density):

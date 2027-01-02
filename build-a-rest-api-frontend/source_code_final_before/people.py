@@ -16,7 +16,7 @@ def create(person):
 
 
 def read_one(person_id):
-    person = Person.query.get(person_id)
+    person = db.session.get(Person, person_id)
 
     if person is not None:
         return person_schema.dump(person)
@@ -25,7 +25,7 @@ def read_one(person_id):
 
 
 def update(person_id, person):
-    existing_person = Person.query.get(person_id)
+    existing_person = db.session.get(Person, person_id)
 
     if existing_person:
         update_person = person_schema.load(person, session=db.session)
@@ -38,7 +38,7 @@ def update(person_id, person):
 
 
 def delete(person_id):
-    existing_person = Person.query.get(person_id)
+    existing_person = db.session.get(Person, person_id)
 
     if existing_person:
         db.session.delete(existing_person)

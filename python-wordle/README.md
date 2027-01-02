@@ -16,7 +16,7 @@ $ source venv/bin/activate
 You can then install `rich` with `pip`:
 
 ```console
-(venv) $ python -m pip install rich
+(venv) $ python -m pip install rich==15.0.0
 ```
 
 ## Run the Application

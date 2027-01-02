@@ -3,19 +3,19 @@ import sys
 
 
 def parse(puzzle_input):
-    """Parse input"""
+    """Parse input."""
 
 
 def part1(data):
-    """Solve part 1"""
+    """Solve part 1."""
 
 
 def part2(data):
-    """Solve part 2"""
+    """Solve part 2."""
 
 
 def solve(puzzle_input):
-    """Solve the puzzle for the given input"""
+    """Solve the puzzle for the given input."""
     data = parse(puzzle_input)
     solution1 = part1(data)
     solution2 = part2(data)

@@ -1,0 +1,8 @@
+audioop-lts==0.2.2; python_version >= "3.13"
+numpy==2.5.5
+PyAudio==0.2.14
+pydub==0.25.1
+scipy==1.18.1
+sounddevice==0.5.6
+soundfile==0.14.0
+wavio==0.0.9
