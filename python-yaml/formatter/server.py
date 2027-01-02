@@ -1,6 +1,6 @@
 """
 Running the backend:
-$ uvicorn formatter:app
+$ uvicorn server:app
 
 Viewing the frontend:
 http://127.0.0.1:8000/
