@@ -12,10 +12,10 @@ def data(name):
 
 def path(name):
     """Find the path to a data file."""
-    for resource in resources.files(__package__).iterdir():
-        if resource.stem == name:
+    for resource in resources.files(__spec__.parent).iterdir():
+        if resource.is_file() and resource.stem == name:
             return resource
-    raise FileNotFoundError(f"{name} not found in {__package__}")
+    raise FileNotFoundError(f"{name} not found in {__spec__.parent}")
 
 
 def csv(data_path):

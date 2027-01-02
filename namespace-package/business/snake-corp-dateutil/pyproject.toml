@@ -1,5 +1,5 @@
 [build-system]
-requires      = ["setuptools", "setuptools-scm"]
+requires      = ["setuptools>=77.0.3", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
@@ -11,4 +11,4 @@ namespaces = true
 name        = "snake-corp-dateutil"
 version     = "1.0.3"
 description = "Date Utilities for the Snake Corporation"
-license     = { text = "Snake Corp Software License Agreement" }
+license     = "LicenseRef-Snake-Corp-Software-License-Agreement"

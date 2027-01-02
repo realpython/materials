@@ -1,5 +1,5 @@
 [build-system]
-requires      = ["setuptools", "setuptools-scm"]
+requires      = ["setuptools>=77.0.3", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
@@ -14,6 +14,6 @@ description     = "A namespace provider for distributed data repositories"
 readme          = "README.md"
 requires-python = ">=3.7"
 keywords        = ["data", "namespace"]
-license         = { text = "BSD-3-Clause" }
+license         = "BSD-3-Clause"
 classifiers     = ["Programming Language :: Python :: 3"]
 dependencies    = ["pandas"]
