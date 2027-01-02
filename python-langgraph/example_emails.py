@@ -1,5 +1,5 @@
 EMAILS = [
-    # Email 1
+    # Email 0
     """
     Date: May 15, 2026
     From: Occupational Safety and Health Administration (OSHA)
@@ -27,13 +27,13 @@ EMAILS = [
     Contact: For questions or to confirm compliance, please reach out to the OSHA
     regional office at (555) 123-4567 or email compliance.osha@osha.gov.
     """,
-    # Email 2
+    # Email 1
     """
     From: debby@stack.com
     Hey Betsy,
     Here's your invoice for $1000 for the cookies you ordered.
     """,
-    # Email 3
+    # Email 2
     """
     From: tdavid@companyxyz.com
     Hi Paul,
@@ -42,7 +42,7 @@ EMAILS = [
     Thanks,
     Terrance
     """,
-    # Email 4
+    # Email 3
     """
     Date: June 10, 2026
     From: City of Los Angeles Building and Safety Department

@@ -13,16 +13,14 @@ from utils.logging_config import LOGGER
 @tool
 def forward_email(email_message: str, send_to_email: str) -> bool:
     """
-    Forward an email_message to the address of sent_to_email. Returns
-    true if the email was successful otherwise it wil return false. Note
+    Forward an email_message to the address of send_to_email. Returns
+    true if the email was successful otherwise it will return false. Note
     that this tool only forwards the email to an internal department -
     it does not reply to the sender.
     """
-
     LOGGER.info(f"Forwarding the email to {send_to_email}...")
     time.sleep(2)
     LOGGER.info("Email forwarded!")
-
     return True
 
 
@@ -52,13 +50,13 @@ def extract_notice_data(
     This should be used when the email message comes from
     a regulatory body or auditor regarding a property or
     construction site that the company works on.
+
     escalation_criteria is a description of which kinds of
     notices require immediate escalation.
+
     After calling this tool, you don't need to call any others.
     """
-
     LOGGER.info("Calling the email notice extraction graph...")
-
     initial_state = {
         "notice_message": email,
         "notice_email_extract": None,
@@ -80,25 +78,24 @@ def determine_email_action(email: str) -> str:
     relevant for the email task. Do not call this tool if
     you've already called extract_notice_data.
     """
-
-    instructions = """
+    return """
     If the email appears to be an invoice of any kind or related to
     billing, forward the email to the billing and invoices team:
-    billing@company.com
-    and send a wrong email notice back to the sender. The correct department is
-    billing@company.com.
-    If the email appears to be from a customer, forward to support@company.com,
-    cdetuma@company.com, and ctu@abc.com. Be sure to forward it to all three
-    emails listed.
+    billing@company.com and send a wrong email notice back to the
+    sender. The correct department is billing@company.com.
+
+    If the email appears to be from a customer, forward to
+    support@company.com, cdetuma@company.com, and ctu@abc.com.
+    Be sure to forward it to all three emails listed.
     Send a wrong email notice back to the
-    customer and let them know the correct department is support@company.com.
-    For any other emails, please send a wrong email notification and try to
-    infer the correct department from one of billing@company.com,
-    support@company.com,
+    customer and let them know the correct department is
+    support@company.com.
+
+    For any other emails, please send a wrong email notification
+    and try to infer the correct department from one of
+    billing@company.com, support@company.com,
     humanresources@company.com, and it@company.com.
     """
-
-    return instructions
 
 
 tools = [
@@ -109,9 +106,12 @@ tools = [
 ]
 tool_node = ToolNode(tools)
 
-EMAIL_AGENT_MODEL = ChatOpenAI(model="gpt-5.4-nano", temperature=0).bind_tools(
-    tools
-)
+EMAIL_AGENT_MODEL = ChatOpenAI(
+    model="gpt-6-luna",
+    reasoning_effort="none",
+    temperature=0,
+    use_responses_api=False,
+).bind_tools(tools)
 
 
 def call_agent_model_node(state: MessagesState) -> dict[str, list[AIMessage]]:

@@ -27,22 +27,20 @@ def create_legal_ticket(
 
     follow_ups = [
         None,
-        """Does this message mention the states of Texas, Georgia, or
-        New Jersey?""",
-        "Did this notice involve an issue with FakeAirCo's HVAC system?",
+        """Does this message mention the states of Texas,
+        Georgia, or New Jersey?""",
+        """Did this notice involve an issue with FakeAirCo's
+        HVAC system?""",
     ]
 
     if current_follow_ups:
         follow_ups = [
             f for f in follow_ups if f not in current_follow_ups.keys()
         ]
-
     follow_up = random.choice(follow_ups)
-
     if not follow_up:
         LOGGER.info("Legal ticket created!")
         return follow_up
 
     LOGGER.info("Follow-up is required before creating this ticket")
-
     return follow_up

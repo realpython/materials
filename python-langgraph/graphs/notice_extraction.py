@@ -104,15 +104,13 @@ def answer_follow_up_question_node(state: GraphState) -> GraphState:
 
 
 def route_escalation_status_edge(state: GraphState) -> str:
-    """Determine whether to send an escalation email or create
-    a legal ticket"""
-
+    """Determine whether to send an escalation email or
+    create a legal ticket"""
     if state["requires_escalation"]:
         LOGGER.info("Escalation needed!")
         return "send_escalation_email"
 
     LOGGER.info("No escalation needed")
-
     return "create_legal_ticket"
 
 
