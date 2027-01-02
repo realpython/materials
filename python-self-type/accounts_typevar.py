@@ -5,6 +5,9 @@ from typing import TypeVar
 # Create TBankAccount type bound by the BankAccount class
 TBankAccount = TypeVar("TBankAccount", bound="BankAccount")
 
+# Create TSavingsAccount type bound by the SavingsAccount class
+TSavingsAccount = TypeVar("TSavingsAccount", bound="SavingsAccount")
+
 
 @dataclass
 class BankAccount:
@@ -34,8 +37,10 @@ class SavingsAccount(BankAccount):
 
     @classmethod
     def from_application(
-        cls: type[TBankAccount], deposit: float = 0, interest_rate: float = 1
-    ) -> TBankAccount:
+        cls: type[TSavingsAccount],
+        deposit: float = 0,
+        interest_rate: float = 1,
+    ) -> TSavingsAccount:
         # Generate a random seven-digit bank account number
         account_number = random.randint(1000000, 9999999)
         return cls(account_number, deposit, interest_rate)
@@ -43,7 +48,7 @@ class SavingsAccount(BankAccount):
     def calculate_interest(self) -> float:
         return self.balance * self.interest_rate / 100
 
-    def add_interest(self: TBankAccount) -> TBankAccount:
+    def add_interest(self: TSavingsAccount) -> TSavingsAccount:
         self.deposit(self.calculate_interest())
         return self
 

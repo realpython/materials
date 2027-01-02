@@ -4,12 +4,12 @@ from importlib import import_module, resources
 def collect():
     print("Collecting readers")
     readers = {}
-    for item in resources.files(f"{__package__}.readers").iterdir():
-        if item.stem == "__pycache__":
+    for item in resources.files(f"{__spec__.parent}.readers").iterdir():
+        if item.name == "__pycache__":
             continue
         try:
             read_function = import_module(
-                f"{__package__}.readers.{item.stem}"
+                f"{__spec__.parent}.readers.{item.stem}"
             ).read
             if callable(read_function):
                 readers[item.stem] = read_function
@@ -33,11 +33,11 @@ def data(name):
 
 def path(name):
     """Find the path to a data file."""
-    for resource in resources.files(__package__).iterdir():
-        if resource.stem == name:
+    for resource in resources.files(__spec__.parent).iterdir():
+        if resource.is_file() and resource.stem == name:
             return resource
 
-    raise FileNotFoundError(f"{name} not found in {__package__}")
+    raise FileNotFoundError(f"{name} not found in {__spec__.parent}")
 
 
 readers = collect()

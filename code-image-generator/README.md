@@ -65,4 +65,4 @@ app.secret_key = "2e9ac41b1e0b66a8d93d66400e2300c4b4c2953f"
 # ...
 ```
 
-To avoid saving the secret key directly in your code, it may be a good idea to work with [environment variables](https://12factor.net/config). You can learn more about that in the Flask documentation on [configuration handling](https://flask.palletsprojects.com/en/2.3.x/config/).
+To avoid saving the secret key directly in your code, it may be a good idea to work with [environment variables](https://12factor.net/config). You can learn more about that in the Flask documentation on [configuration handling](https://flask.palletsprojects.com/en/stable/config/).

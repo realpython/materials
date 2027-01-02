@@ -1,11 +1,10 @@
 [package]
 name = "op"
 version = "0.1.0"
-authors = ["Andre <andre.burgaud@gmail.com>"]
-edition = "2018"
+edition = "2024"
 
 [lib]
-crate-type=["cdylib"]
+crate-type = ["cdylib"]
 
 [dependencies]
 
