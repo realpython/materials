@@ -1,12 +1,13 @@
+<!-- popup.html -->
 <!DOCTYPE html>
 <html>
   <head>
-    <script src="brython.min.js" defer></script>
-    <script src="init_brython.js" defer></script>
-    <script src="popup.py" type="text/python" defer></script>
+    <style>
+      body { margin: 0; width: 200px; height: 100px; }
+      iframe { border: none; width: 100%; height: 100%; }
+    </style>
   </head>
   <body>
-    <button id="hello-btn">Hello Py</button>
-    <div id="hello"></div>
+    <iframe src="sandbox.html"></iframe>
   </body>
 </html>

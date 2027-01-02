@@ -11,7 +11,7 @@ class HTTPStatusCode(IntEnum):
 
 
 # def process_response(response):
-#     match response.getcode():
+#     match response.status:
 #         case 200:
 #             print("Success!")
 #         case 201:
@@ -27,7 +27,7 @@ class HTTPStatusCode(IntEnum):
 
 
 def process_response(response):
-    match response.getcode():
+    match response.status:
         case HTTPStatusCode.OK:
             print("Success!")
         case HTTPStatusCode.CREATED:
